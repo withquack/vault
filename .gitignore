@@ -28,3 +28,7 @@ pnpm-debug.log*
 
 # Visual Studio Code
 .vscode/
+
+# Generated files
+package-lock.json
+pnpm-lock.yaml
