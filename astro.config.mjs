@@ -19,9 +19,13 @@ export default defineConfig({
         "@fontsource/ibm-plex-sans/600.css",
         "./src/styles/custom.css",
       ],
-      social: {
-        github: "https://github.com/withquack/vault",
-      },
+      social: [
+        {
+          icon: "github",
+          label: "GitHub",
+          href: "https://github.com/withquack/vault",
+        },
+      ],
       pagination: false,
       head: [
         {
@@ -36,15 +40,15 @@ export default defineConfig({
       sidebar: [
         {
           label: "Client Portal",
-          autogenerate: { directory: "client-portal" },
+          items: [{ autogenerate: { directory: "client-portal" } }],
         },
         {
           label: "Minecraft (Bedrock Edition)",
-          autogenerate: { directory: "minecraft/bedrock-edition" },
+          items: [{ autogenerate: { directory: "minecraft/bedrock-edition" } }],
         },
         {
           label: "Minecraft (Java Edition)",
-          autogenerate: { directory: "minecraft/java-edition" },
+          items: [{ autogenerate: { directory: "minecraft/java-edition" } }],
         },
       ],
     }),
