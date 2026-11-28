@@ -1,0 +1,92 @@
+---
+title: Installing Add-Ons
+description: Learn how to install behavior packs and resource packs on your Bedrock Edition server.
+head:
+  - tag: title
+    content: QuackVault / Installing Add-Ons
+---
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+Add-ons are packs made by third-party developers that change Bedrock Edition.
+
+They allow you to add new features and content to your Minecraft server, such as new creatures, items, blocks, textures and much more.
+
+In this guide we'll walk you through finding, unpacking, and installing add-ons.
+
+### Finding Add-Ons
+You can find add-ons for your Minecraft server by visiting one of the distribution platforms below.
+
+[MCPEDL](https://mcpedl.com) / [CurseForge](https://www.curseforge.com/minecraft-bedrock)
+
+Add-ons bought from the Minecraft Marketplace are locked to your account, and can't be installed on a server.
+
+### Unpacking Add-Ons
+An add-on is made of up to two packs:
+
+- A **behavior pack**, which changes how the game works.
+- A **resource pack**, which changes how the game looks and sounds.
+
+Add-ons usually come as a `.mcaddon` or `.mcpack` file. Both are `.zip` files with a different name, so rename them to end in `.zip` and extract them. A `.mcaddon` file contains one or more `.mcpack` files, which you extract the same way.
+
+Each pack you end up with is a folder containing a `manifest.json` file. If its `modules` include `"type": "data"` or `"type": "script"`, it's a behavior pack. If they include `"type": "resources"`, it's a resource pack.
+
+### Installing Add-Ons
+<Steps>
+
+1. Stop your Minecraft server.
+
+2. Upload the behavior pack folder to the `behavior_packs` folder in your Minecraft server's root file directory, and the resource pack folder to the `resource_packs` folder. QuackPlane's file manager can't upload folders, so zip each pack folder first, upload the `.zip` files, then right-click each one and select **Unarchive**. Delete the `.zip` files once they're unpacked, and check that each `manifest.json` sits directly inside its pack folder. You can also upload the folders as-is over SFTP.
+
+   <FileTree>
+
+   - **behavior_packs/**
+     - geese-mzing-bp/ behavior pack you uploaded
+       - manifest.json
+   - **resource_packs/**
+     - geese-mzing-rp/ resource pack you uploaded
+       - manifest.json
+   - worlds/
+     - quackcraft/ your world, named after `level-name`
+       - **world_behavior_packs.json**
+       - **world_resource_packs.json**
+   - server.properties
+
+   </FileTree>
+
+3. Open each pack's `manifest.json` and note down the `uuid` and `version` in its `header` section. Use the ones in `header`, not the ones in `modules`.
+
+   ```json title="manifest.json" {5-6}
+   {
+     "format_version": 2,
+     "header": {
+       "name": "Geese-mzing",
+       "uuid": "c0ffee00-1234-4abc-9def-000000000001",
+       "version": [1, 0, 0]
+     }
+   }
+   ```
+
+4. In your world's folder, create a file called `world_behavior_packs.json` (or edit it, if it's already there) and add your behavior pack's `uuid` and `version`.
+
+   ```json title="world_behavior_packs.json"
+   [
+     {
+       "pack_id": "c0ffee00-1234-4abc-9def-000000000001",
+       "version": [1, 0, 0]
+     }
+   ]
+   ```
+
+   Installing more than one pack? Add an entry for each one, separated by a comma. Double-check your commas and brackets, as a mistake in this file stops your server from starting.
+
+5. Do the same for your resource pack in `world_resource_packs.json`.
+
+6. Start your Minecraft server, and you're done.
+
+</Steps>
+
+To make every player download your resource packs when they join, set `texturepack-required=true` in `server.properties`.
+
+:::note
+Many add-ons need experimental features turned on. Your Minecraft server can't turn those on by itself, so turn them on for the world in your own game, under **Experiments** in the world settings, and then [upload that world](/minecraft/bedrock-edition/worlds/) to your server.
+:::
