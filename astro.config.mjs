@@ -32,8 +32,8 @@ export default defineConfig({
           tag: "script",
           attrs: {
             defer: true,
-            src: "https://cloud.umami.is/script.js",
-            "data-website-id": "62ae3417-a60d-4d17-af3e-7187e2c9d8b0",
+            src: "https://umami.quack.host/script.js",
+            "data-website-id": "17e64893-7ebd-4a76-a5c5-8b0aa2190c6d",
           },
         },
       ],
