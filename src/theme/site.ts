@@ -5,6 +5,7 @@
  * read as one family.
  */
 import bedrock from './art/bedrock.svg?url';
+import hytale from './art/hytale.svg?url';
 import java from './art/java.svg?url';
 
 /** Where the name in the navbar leads: the list of every guide. */
@@ -38,6 +39,7 @@ export interface Host {
 export const hosts: Record<string, Host> = {
 	'minecraft/java-edition': { art: java, tone: '#044317' },
 	'minecraft/bedrock-edition': { art: bedrock, tone: '#002d9c' },
+	hytale: { art: hytale, tone: '#491d8b' },
 };
 
 /** The folder a guide is in, from its address: "/a/b/guide/" gives "a/b". */

@@ -37,6 +37,10 @@ export default defineConfig({
           label: "Minecraft: Bedrock Edition",
           items: [{ autogenerate: { directory: "minecraft/bedrock-edition" } }],
         },
+        {
+          label: "Hytale",
+          items: [{ autogenerate: { directory: "hytale" } }],
+        },
       ],
     }),
   ],

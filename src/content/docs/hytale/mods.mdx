@@ -1,0 +1,51 @@
+---
+title: Installing Mods
+description: Install, update and remove mods on your Hytale server.
+summary: Add mods that every player gets without installing anything
+sidebar:
+  order: 1
+head:
+  - tag: title
+    content: QuackHost / Installing Mods
+---
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+Hytale's mods live on the server. A player who joins is sent whatever the mods need, so nobody has to install anything, and nobody can join with the wrong version.
+
+A mod comes as a single `.zip` or `.jar` file.
+
+## Finding mods
+[CurseForge](https://www.curseforge.com/hytale)
+
+Hytale is in early access and changes often. Check that a mod supports your server's version of Hytale before you install it, on the mod's download page.
+
+## Installing and updating mods
+<Steps>
+
+1. Download the mod's `.zip` or `.jar` file. Leave a `.zip` as it is: the server reads it without unpacking.
+
+2. Upload it to the `mods` folder in your Hytale server's root file directory. When updating a mod, delete its old file first, so there's only one version of each mod.
+
+   <FileTree>
+
+   - **mods/**
+     - geese-mzing.jar mod you uploaded
+
+   </FileTree>
+
+3. Restart your Hytale server.
+
+</Steps>
+
+## Removing a mod
+<Steps>
+
+1. Take a backup. A world that has been played with a mod can hold blocks and items that only that mod knows.
+
+2. Delete the mod's file from the `mods` folder.
+
+3. Restart your Hytale server.
+
+</Steps>
+
+If the server doesn't start after adding a mod, its console says which mod failed and why. Remove that mod's file and start the server again.
