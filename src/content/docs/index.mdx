@@ -8,47 +8,46 @@ pagefind: false
 
 import { LinkCard, CardGrid } from "@astrojs/starlight/components";
 
-Discover everything you need to ensure your Minecraft server runs seamlessly. Explore our curated topics below, use our search bar, or check out the quick start guide right below.
+Discover everything you need to ensure your Minecraft server runs seamlessly. Explore the guides below, or use our search bar to find what you're looking for.
 
-<LinkCard
-  title="Quick Start Guide"
-  href="/getting-started"
-  description="Set up your first Minecraft server in minutes with our step-by-step guide"
-/>
+Stuck on something? Don't hesitate to head over to our [Discord flock](https://discord.gg/asMbYVQkWA), where you can chat with fellow server administrators who're happy to share their insights and knowledge.
 
-Stuck on something? Don't hesitate heading over to our [Discord flock](https://discord.gg/asMbYVQkWA) where you can chat with fellow server administrators who're happy to share their insights and knowledge.
-
-## Explore Topics
+## Minecraft (Java Edition)
 
 <CardGrid>
   <LinkCard
-    title="Account & Billing"
-    href="/client-portal/index"
-    description="Manage payments, view invoices, and update account details"
+    title="Installing Custom Plugins"
+    href="/minecraft/java-edition/plugins/"
+    description="Add new features to your Paper or Spigot server"
   />
   <LinkCard
-    title="Plugin & Mod Library"
-    href="/plugins"
-    description="Enhance your server with carefully chosen plugins and mods"
+    title="Installing Custom Mods"
+    href="/minecraft/java-edition/mods/"
+    description="Add new blocks, items and creatures with Fabric, NeoForge or Forge"
   />
-
-{" "}
-<LinkCard
-  title="World Builder's Guide"
-  href="/worlds"
-  description="Create, import, and manage your Minecraft worlds"
-/>
-
-{" "}
-<LinkCard
-  title="Performance Optimization"
-  href="/performance"
-  description="Expert tips to maximize server speed and stability"
-/>
-
   <LinkCard
-    title="Security Essentials"
-    href="/security"
-    description="Best practices for protecting your server and community"
+    title="Uploading a Custom World"
+    href="/minecraft/java-edition/worlds/"
+    description="Bring your singleplayer world or a downloaded map to your server"
+  />
+  <LinkCard
+    title="Setting Up a Whitelist"
+    href="/minecraft/java-edition/whitelist/"
+    description="Choose exactly who can join your server"
+  />
+</CardGrid>
+
+## Minecraft (Bedrock Edition)
+
+<CardGrid>
+  <LinkCard
+    title="Installing Add-Ons"
+    href="/minecraft/bedrock-edition/addons/"
+    description="Add behavior packs and resource packs to your server"
+  />
+  <LinkCard
+    title="Uploading a Custom World"
+    href="/minecraft/bedrock-edition/worlds/"
+    description="Upload a world from your own game to your server"
   />
 </CardGrid>
