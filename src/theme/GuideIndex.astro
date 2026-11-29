@@ -250,10 +250,11 @@ const groups = Astro.locals.starlightRoute.sidebar
 
 	/*
 	 * The home page: the hosts' pictures side by side, each the whole of its
-	 * tile. Two fit across a phone, as in the picker on quack.host.
+	 * tile. Two to a row at every width, as in the picker on quack.host on a
+	 * phone: a third would squeeze them.
 	 */
 	.qv-home {
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.qv-home a.qv-head {
