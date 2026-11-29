@@ -1,0 +1,25 @@
+---
+/**
+ * Starlight's head, plus two things that keep a page still while it loads:
+ *
+ * - Preloads for the IBM Plex weights a guide uses (three of Sans, and
+ *   Mono for file names and step numbers), so the text is drawn in Plex
+ *   from the start instead of changing font, and width, a moment later.
+ * - A request that the browser draws nothing until it has read the page to
+ *   its end (the marker is the last thing in PageFrame.astro). Moving from
+ *   one guide to the next then swaps one finished page for another.
+ *   Browsers that do not know the request ignore it.
+ */
+import Default from '@astrojs/starlight/components/Head.astro';
+import plexLight from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-300-normal.woff2?url';
+import plexRegular from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import plexSemibold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
+import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+---
+
+<Default />
+<link rel="expect" href="#qv-end" blocking="render" />
+<link rel="preload" as="font" type="font/woff2" href={plexLight} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={plexRegular} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={plexSemibold} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={plexMono} crossorigin />

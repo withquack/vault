@@ -1,0 +1,216 @@
+---
+/**
+ * The skeleton of every page: the navbar across the top, then, inside the
+ * same container quack.host uses, the page's title from the left edge, and
+ * under it the guide list on the left with the text beside it. It is the
+ * arrangement of the legal documents on quack.host, column for column.
+ *
+ * The same boxes are laid out on every page, at the same sizes, whatever
+ * the page holds. That is what keeps the navbar and the guide list still
+ * when moving from one guide to another.
+ *
+ * On a narrow screen the guide list is the menu: it opens over the page
+ * from the button in the navbar. It uses the browser's popover, so it
+ * opens, closes on Escape and closes on a tap outside without any script;
+ * the script below only adds what the popover leaves out.
+ */
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="qv-page">
+	<header class="qv-header"><slot name="header" /></header>
+
+	<div class="qv-shell">
+		{
+			hasSidebar && (
+				<nav
+					id="qv-guides"
+					class="qv-side"
+					popover
+					aria-label="Guides"
+				>
+					<slot name="sidebar" />
+				</nav>
+			)
+		}
+		<div class="qv-main"><slot /></div>
+	</div>
+</div>
+<span id="qv-end" hidden></span>
+
+<script>
+	const menu = document.getElementById('qv-guides');
+	const wide = matchMedia('(min-width: 50rem)');
+
+	if (menu) {
+		// While the menu is open, the page behind it is out of reach.
+		menu.addEventListener('toggle', (event) => {
+			const open = (event as ToggleEvent).newState === 'open';
+			document.querySelector('.qv-main')?.toggleAttribute('inert', open);
+		});
+
+		// From 800px the list is a column of the page, never a menu.
+		wide.addEventListener('change', () => {
+			if (wide.matches && menu.matches(':popover-open')) menu.hidePopover();
+		});
+	}
+</script>
+
+<style>
+	.qv-page {
+		min-height: 100vh;
+	}
+
+	.qv-header {
+		position: sticky;
+		top: 0;
+		z-index: var(--sl-z-index-navbar);
+		height: var(--sl-nav-height);
+		background-color: var(--qv-nav);
+		color: var(--qv-nav-text);
+	}
+
+	/* quack.host's container: 1584px at most, with Carbon's outer margins. */
+	.qv-shell {
+		max-width: 99rem;
+		margin-inline: auto;
+		padding-inline: 1rem;
+	}
+
+	/*
+	 * The menu on a narrow screen: the whole screen under the navbar. These
+	 * rules also undo what a browser gives a popover by default (a border,
+	 * padding, a size that hugs its contents, centring).
+	 */
+	.qv-side {
+		position: fixed;
+		inset: var(--sl-nav-height) 0 0 0;
+		width: auto;
+		height: auto;
+		margin: 0;
+		border: 0;
+		flex-direction: column;
+		padding: 0 0 1rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background-color: var(--sl-color-bg);
+		color: inherit;
+	}
+
+	.qv-side:popover-open {
+		display: flex;
+	}
+
+	.qv-main {
+		min-width: 0;
+	}
+
+	@media (min-width: 42rem) {
+		.qv-shell {
+			padding-inline: 2rem;
+		}
+	}
+
+	@media (min-width: 50rem) {
+		/*
+		 * A grid of two rows: the title across the top, then the guide list
+		 * and the text. Starlight nests the title and the text inside boxes
+		 * of its own (the main element among them); those boxes are taken
+		 * out of the layout with "display: contents", so that the title and
+		 * the text themselves can be placed on this grid.
+		 */
+		.qv-shell {
+			display: grid;
+			grid-template-columns: 15rem minmax(0, 1fr);
+			column-gap: 2rem;
+			align-items: start;
+		}
+
+		.qv-main,
+		.qv-shell :global(main) {
+			display: contents;
+		}
+
+		.qv-shell :global(.content-panel:first-child) {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+
+		.qv-shell :global(.content-panel + .content-panel) {
+			grid-row: 2;
+			grid-column: 2;
+			padding-top: 3rem;
+			padding-bottom: 6rem;
+		}
+
+		/*
+		 * The guide list: a column under the title that stays in view while
+		 * the page scrolls. It is shown whatever the popover's state, and it
+		 * reaches 1rem into the margin so that the text of its rows, not
+		 * their fill, lines up with the title above.
+		 */
+		.qv-side {
+			display: flex;
+			position: sticky;
+			inset: auto;
+			top: 5rem;
+			grid-row: 2;
+			grid-column: 1;
+			max-height: calc(100vh - 5rem);
+			max-height: calc(100dvh - 5rem);
+			margin: 2.5rem 0 0 -1rem;
+			padding: 0 0 1rem;
+			scrollbar-width: thin;
+			background-color: transparent;
+		}
+	}
+
+	/* From here, quack.host's sixteen columns: four for the list, one left
+	   empty, and the text from the sixth. */
+	@media (min-width: 66rem) {
+		.qv-shell {
+			grid-template-columns: repeat(16, minmax(0, 1fr));
+		}
+
+		.qv-side {
+			grid-column: 1 / span 4;
+		}
+
+		.qv-shell :global(.content-panel + .content-panel) {
+			grid-column: 6 / -1;
+		}
+	}
+
+	/* With "On this page" in the last four columns, the text has the seven before them. */
+	@media (min-width: 76rem) {
+		:global(html[data-has-toc]) .qv-shell :global(.content-panel + .content-panel) {
+			grid-column: 6 / span 7;
+		}
+	}
+
+	@media (min-width: 99rem) {
+		.qv-shell {
+			padding-inline: 2.5rem;
+		}
+	}
+
+	@media print {
+		.qv-header,
+		.qv-side {
+			display: none;
+		}
+
+		.qv-shell {
+			display: block;
+		}
+	}
+</style>
+
+<style is:global>
+	/* The page behind the open menu does not scroll. */
+	@media (max-width: 49.99rem) {
+		html:has(#qv-guides:popover-open) {
+			overflow: hidden;
+		}
+	}
+</style>

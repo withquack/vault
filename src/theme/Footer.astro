@@ -1,0 +1,53 @@
+---
+/**
+ * The end of every guide: where to go when the guide did not get you
+ * there. The home page says the same in its opening lines, and the "not
+ * found" page has nothing to be stuck on, so those two go without it.
+ */
+import { discord } from './site';
+
+const { id } = Astro.locals.starlightRoute.entry;
+const isGuide = id !== '' && id !== 'index' && id !== '404';
+---
+
+{
+	isGuide && (
+		<footer class="not-content">
+			<p>
+				Stuck on something? Ask our <a href={discord}>Discord flock</a>, where fellow server
+				administrators are happy to help.
+			</p>
+		</footer>
+	)
+}
+
+<style>
+	footer {
+		margin-top: 4rem;
+		padding: 1.5rem;
+		background-color: var(--qv-layer);
+		color: var(--qv-text-2);
+	}
+
+	p {
+		max-width: 36rem;
+		text-wrap: pretty;
+	}
+
+	a {
+		color: var(--qv-link);
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+
+	a:hover {
+		color: var(--qv-link-hover);
+	}
+
+	@media print {
+		footer {
+			display: none;
+		}
+	}
+</style>

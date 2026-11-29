@@ -1,0 +1,318 @@
+---
+/**
+ * Every guide, grouped by what it is for: the body of the home page. With
+ * `host`, the guides of one folder only: the body of that folder's own
+ * page, where the page's title already names it.
+ *
+ * Nothing is listed by hand. The groups and their order come from the
+ * sidebar in astro.config.mjs, and each row's line of text from the
+ * guide's own `summary` (or, without one, its `description`). Add a guide's
+ * file and it appears here and in the guide list.
+ *
+ * A group whose folder is listed in site.ts gets the picture and colour it
+ * has in the picker on quack.host, so the same thing looks the same on
+ * both sites. Rows fill with that colour while pointed at.
+ *
+ * On the home page a host is one picture to press, with its name: the
+ * pictures stand side by side and lead to the hosts' own pages, where the
+ * guides are listed. (A host whose folder has no page of its own keeps
+ * its guides here, since there is nowhere else to send the reader.)
+ */
+import { getCollection } from 'astro:content';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import { folderOf, hostOf } from './site';
+
+type Entry = StarlightRouteData['sidebar'][number];
+type Link = Extract<Entry, { type: 'link' }>;
+
+/** The links in a group, including those in groups inside it. */
+const linksOf = (entries: Entry[]): Link[] =>
+	entries.flatMap((entry) => (entry.type === 'link' ? [entry] : linksOf(entry.entries)));
+
+interface Props {
+	/** A folder under src/content/docs, such as "minecraft/java-edition". */
+	host?: string;
+}
+
+const { host: only } = Astro.props;
+
+const docs = await getCollection('docs');
+const key = (path: string) => path.replace(/^\/+|\/+$/g, '');
+const textOf = (href: string) => {
+	const data = docs.find((doc) => key(doc.id) === key(href))?.data as
+		| { summary?: string; description?: string }
+		| undefined;
+	return data?.summary ?? data?.description;
+};
+
+const groups = Astro.locals.starlightRoute.sidebar
+	.filter((entry) => entry.type === 'group')
+	.map((group) => {
+		const guides = linksOf(group.entries);
+		const folder = guides[0] ? folderOf(guides[0].href) : '';
+		// The folder's own page, if it has one: where the group's name leads.
+		const page = docs.some((doc) => key(doc.id) === folder) ? `/${folder}/` : undefined;
+		return { label: group.label, guides, folder, page, host: guides[0] && hostOf(guides[0].href) };
+	})
+	.filter((group) => group.guides.length > 0 && (!only || group.folder === only));
+---
+
+<div class:list={['qv-index not-content', !only && 'qv-home']}>
+	{
+		groups.map((group) => (
+			<section style={group.host && `--tone: ${group.host.tone}`}>
+				{only ? (
+					group.host && (
+						<div class="qv-head">
+							<img src={group.host.art} alt="" width="250" height="260" decoding="async" />
+						</div>
+					)
+				) : group.page ? (
+					<a class="qv-head" href={group.page}>
+						{group.host && (
+							<img src={group.host.art} alt="" width="250" height="260" decoding="async" />
+						)}
+						<h2>{group.label}</h2>
+						<svg class="pixel-arrow" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+							<path d="M1 9h18v2H1zM15 7h2v2h-2zM13 5h2v2h-2zM11 3h2v2h-2zM15 11h2v2h-2zM13 13h2v2h-2zM11 15h2v2h-2z" />
+						</svg>
+					</a>
+				) : (
+					<div class="qv-head">
+						{group.host && (
+							<img src={group.host.art} alt="" width="250" height="260" decoding="async" />
+						)}
+						<h2>{group.label}</h2>
+					</div>
+				)}
+				{(only || !group.page) && <ul>
+					{group.guides.map((guide) => (
+						<li>
+							<a href={guide.href}>
+								<span class="words">
+									<span class="title">{guide.label}</span>
+									{textOf(guide.href) && <span class="text">{textOf(guide.href)}</span>}
+								</span>
+								<svg class="pixel-arrow" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+									<path d="M1 9h18v2H1zM15 7h2v2h-2zM13 5h2v2h-2zM11 3h2v2h-2zM15 11h2v2h-2zM13 13h2v2h-2zM11 15h2v2h-2z" />
+								</svg>
+							</a>
+						</li>
+					))}
+				</ul>}
+			</section>
+		))
+	}
+</div>
+
+<style>
+	.qv-index {
+		display: grid;
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+
+	section {
+		--tone: var(--qv-layer-2);
+
+		display: flex;
+		flex-direction: column;
+		background-color: var(--qv-layer);
+	}
+
+	/* The picture on the host's colour, with its name: dark and white in both themes. */
+	.qv-head {
+		display: flex;
+		flex-direction: column;
+		padding: 1.5rem;
+		background-color: var(--tone);
+		color: #ffffff;
+		text-decoration: none;
+	}
+
+	/*
+	 * Where the picture and name lead to the host's own page, the tile is
+	 * built as the same host's tile on quack.host is: picture, name, and an
+	 * arrow in the lower right corner. Pointed at, the colour lifts a little
+	 * and the arrow moves. No underline.
+	 */
+	a.qv-head:hover {
+		background-image: linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.08));
+	}
+
+	a.qv-head > svg {
+		align-self: flex-end;
+		margin-top: auto;
+		opacity: 1;
+		transition: translate 110ms var(--qv-ease);
+	}
+
+	a.qv-head:hover > svg {
+		translate: 0.25rem 0;
+	}
+
+	a.qv-head:focus-visible {
+		outline: 2px solid #ffffff;
+		outline-offset: -2px;
+	}
+
+	img {
+		align-self: center;
+		width: 100%;
+		max-width: 13rem;
+		height: auto;
+	}
+
+	h2 {
+		margin-top: 1.5rem;
+		font-size: 1.25rem;
+		font-weight: 400;
+		line-height: 1.4;
+	}
+
+	ul {
+		margin: 0;
+		padding: 1.5rem;
+		list-style: none;
+	}
+
+	/* Rows touch, parted by a hairline that belongs to the row below. */
+	li + li a {
+		border-top: 1px solid var(--qv-layer);
+	}
+
+	li a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		min-height: 4.5rem;
+		padding: 0.875rem 1.25rem;
+		background-color: var(--qv-layer-2);
+		color: var(--qv-text);
+		text-decoration: none;
+		transition:
+			background-color 70ms var(--qv-ease),
+			color 70ms var(--qv-ease);
+	}
+
+	.words {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+	}
+
+	.title {
+		font-weight: 600;
+	}
+
+	.text {
+		color: var(--qv-text-2);
+		font-size: 0.875rem;
+		line-height: 1.42857;
+		letter-spacing: 0.16px;
+		text-wrap: pretty;
+		transition: color 70ms var(--qv-ease);
+	}
+
+	svg {
+		flex: none;
+		opacity: 0;
+		transition:
+			opacity 70ms var(--qv-ease),
+			translate 110ms var(--qv-ease);
+	}
+
+	li a:hover,
+	li a:focus-visible {
+		background-color: var(--tone);
+		color: #ffffff;
+	}
+
+	li a:hover .text,
+	li a:focus-visible .text {
+		color: rgb(255 255 255 / 0.9);
+	}
+
+	li a:hover svg,
+	li a:focus-visible svg {
+		opacity: 1;
+	}
+
+	li a:hover svg {
+		translate: 0.25rem 0;
+	}
+
+	li a:focus-visible {
+		outline: 2px solid var(--qv-focus);
+		outline-offset: -2px;
+	}
+
+	/*
+	 * The home page: the hosts' pictures side by side, each the whole of its
+	 * tile. Two fit across a phone, as in the picker on quack.host.
+	 */
+	.qv-home {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	}
+
+	.qv-home a.qv-head {
+		flex: 1;
+		padding: 1rem;
+	}
+
+	.qv-home h2 {
+		margin-block: 1rem;
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+
+	@media (min-width: 42rem) {
+		.qv-home a.qv-head {
+			padding: 1.5rem;
+		}
+
+		.qv-home h2 {
+			margin-block: 1.5rem 1rem;
+			font-size: 1.25rem;
+			font-weight: 400;
+			line-height: 1.4;
+		}
+	}
+
+	/* Where there is room, the picture stands beside its guides. */
+	@media (min-width: 66rem) {
+		section {
+			flex-direction: row;
+		}
+
+		.qv-head {
+			flex: none;
+			justify-content: center;
+			width: 20rem;
+			padding: 2rem;
+		}
+
+		.qv-home a.qv-head {
+			flex: 1;
+			justify-content: flex-start;
+			width: auto;
+		}
+
+		ul {
+			flex: 1;
+			align-self: center;
+		}
+
+		h2,
+		.qv-home h2 {
+			font-size: 1.5rem;
+			line-height: 1.334;
+		}
+
+		ul {
+			padding: 2rem;
+		}
+	}
+</style>

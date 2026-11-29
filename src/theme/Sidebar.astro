@@ -1,0 +1,201 @@
+---
+/**
+ * The guide list: every guide, under the thing it is for.
+ *
+ * It is drawn from the sidebar in astro.config.mjs, so a new guide appears
+ * here as soon as its file exists. Groups are always open: with a list
+ * this short, folding a group away only hides guides. A group's title
+ * leads to the page for that group, where its folder has one (an
+ * index.mdx); otherwise it is a plain heading.
+ *
+ * A row looks the same on every page except for the mark on the current
+ * one, and that mark changes no sizes, so the list never moves between
+ * pages.
+ *
+ * Straight under the last guide is the light and dark switch: a setting
+ * for reading, kept beside what is read, as on quack.host's legal pages.
+ *
+ * On a narrow screen this is the menu.
+ */
+import { getCollection } from 'astro:content';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import ThemeToggle from './ThemeToggle.astro';
+import { folderOf } from './site';
+
+type Entries = StarlightRouteData['sidebar'];
+
+interface Props {
+	/** A group's entries, when this component draws a group inside itself. */
+	entries?: Entries;
+	/** The id of the heading that names those entries. */
+	labelledby?: string;
+}
+
+const { entries, labelledby } = Astro.props;
+const list = entries ?? Astro.locals.starlightRoute.sidebar;
+const top = !entries;
+
+// Where a group's title leads: the page of the folder its guides are in,
+// if that folder has one.
+const pages = new Set((await getCollection('docs')).map((doc) => doc.id.replace(/^\/+|\/+$/g, '')));
+const here = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const firstLink = (group: Entries): string | undefined => {
+	for (const entry of group) {
+		const found = entry.type === 'link' ? entry.href : firstLink(entry.entries);
+		if (found) return found;
+	}
+};
+const pageOf = (group: Entries) => {
+	const first = firstLink(group);
+	const folder = first ? folderOf(first) : '';
+	return folder && pages.has(folder) ? { href: `/${folder}/`, current: here === folder } : undefined;
+};
+
+const slug = (label: string) =>
+	'qv-group-' +
+	label
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
+---
+
+<ul class:list={['qv-list', top && 'qv-top']} aria-labelledby={labelledby}>
+	{
+		list.map((entry) =>
+			entry.type === 'link' ? (
+				<li>
+					<a href={entry.href} aria-current={entry.isCurrent ? 'page' : undefined} {...entry.attrs}>
+						{entry.label}
+						{entry.badge && <span class="qv-badge">{entry.badge.text}</span>}
+					</a>
+				</li>
+			) : (
+				<li class="qv-group">
+					{pageOf(entry.entries) ? (
+						<a
+							class="qv-label"
+							id={slug(entry.label)}
+							href={pageOf(entry.entries)!.href}
+							aria-current={pageOf(entry.entries)!.current ? 'page' : undefined}
+						>
+							{entry.label}
+						</a>
+					) : (
+						<span class="qv-label" id={slug(entry.label)}>
+							{entry.label}
+						</span>
+					)}
+					<Astro.self entries={entry.entries} labelledby={slug(entry.label)} />
+				</li>
+			)
+		)
+	}
+</ul>
+
+{
+	top && (
+		<div class="qv-foot">
+			<ThemeToggle />
+		</div>
+	)
+}
+
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* A row: the whole width is the link. 48px tall in the menu. */
+	a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		min-height: 3rem;
+		padding: 0.5rem 1rem;
+		color: var(--qv-text-2);
+		font-size: 1rem;
+		line-height: 1.5;
+		text-decoration: none;
+		transition:
+			background-color 70ms var(--qv-ease),
+			color 70ms var(--qv-ease);
+	}
+
+	a:hover {
+		background-color: var(--qv-layer);
+		color: var(--qv-text);
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--qv-focus);
+		outline-offset: -2px;
+	}
+
+	/*
+	 * The current page: the fill of a pointed-at row, kept, with the orange
+	 * rail QuackPlane puts on its current row. The weight stays the same,
+	 * so the text takes the same room whichever page is open.
+	 */
+	a[aria-current] {
+		background-color: var(--qv-layer);
+		box-shadow: var(--qv-rail);
+		color: var(--qv-text);
+	}
+
+	.qv-group + .qv-group,
+	.qv-top > li + .qv-group {
+		margin-top: 1.5rem;
+	}
+
+	/*
+	 * A group's title: the size of the rows under it, but semibold and in
+	 * the primary colour, where the rows are regular and a step quieter.
+	 * It has to read as the title at a glance, so it is never the smaller
+	 * or the dimmer of the two.
+	 */
+	.qv-label {
+		padding: 0.5rem 1rem;
+		color: var(--qv-text);
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+
+	span.qv-label {
+		display: block;
+	}
+
+	/* A group inside a group: one step in. */
+	.qv-group .qv-group .qv-label,
+	.qv-group .qv-group a {
+		padding-inline-start: 2rem;
+	}
+
+	.qv-badge {
+		flex: none;
+		padding: 0.125rem 0.5rem;
+		background-color: var(--qv-layer-2);
+		color: var(--qv-text);
+		font-size: 0.75rem;
+		line-height: 1.33333;
+		letter-spacing: 0.32px;
+	}
+
+	/* The switch follows the list, a step clear of the last guide. */
+	.qv-foot {
+		margin-top: 1.5rem;
+	}
+
+	/*
+	 * In the menu the first row starts straight under the navbar, as in the
+	 * menu on quack.host. A column of the page: tighter rows.
+	 */
+	@media (min-width: 50rem) {
+		a {
+			min-height: 2.5rem;
+		}
+	}
+</style>

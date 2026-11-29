@@ -1,0 +1,105 @@
+---
+/**
+ * The light and dark switch: one row at the foot of the guide list. Its
+ * picture and its word show the theme the page is in, a moon or a sun
+ * drawn from blocks, and a click changes to the other.
+ *
+ * It works with Starlight's own theme handling, not beside it: the choice
+ * is kept under the name Starlight uses, and Starlight's script in the
+ * page's head applies it before anything is drawn. Until someone clicks,
+ * the page follows the device's setting.
+ */
+---
+
+<button type="button" data-theme-toggle aria-label="Switch between dark and light theme">
+	<svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+		<g class="night">
+			<rect width="16" height="16" fill="#001d6c"></rect>
+			<path
+				fill="#fddc69"
+				d="M6 3h3v1H6zM5 4h3v1H5zM4 5h3v3H4zM4 8h4v1H4zM4 9h5v1H4zM11 9h1v1h-1zM5 10h7v1H5zM6 11h5v1H6z"
+			></path>
+			<path fill="#ffffff" d="M11 4h1v1h-1zM13 7h1v1h-1z"></path>
+		</g>
+		<g class="day">
+			<rect width="16" height="16" fill="#82cfff"></rect>
+			<path
+				fill="#ff9c20"
+				d="M6 6h4v4H6zM7 3h2v2H7zM7 11h2v2H7zM3 7h2v2H3zM11 7h2v2h-2zM4 4h1v1H4zM11 4h1v1h-1zM4 11h1v1H4zM11 11h1v1h-1z"
+			></path>
+		</g>
+	</svg>
+	<span class="night">Dark</span>
+	<span class="day">Light</span>
+</button>
+
+<script>
+	/** The name Starlight keeps the choice under. */
+	const key = 'starlight-theme';
+	const root = document.documentElement;
+
+	const chosen = () => {
+		try {
+			return localStorage.getItem(key);
+		} catch {
+			return null;
+		}
+	};
+
+	document.querySelectorAll('[data-theme-toggle]').forEach((button) =>
+		button.addEventListener('click', () => {
+			const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+			root.dataset.theme = next;
+			try {
+				localStorage.setItem(key, next);
+			} catch {}
+		})
+	);
+
+	// With no choice made, keep following the device when its setting changes.
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
+		if (!chosen()) root.dataset.theme = event.matches ? 'light' : 'dark';
+	});
+</script>
+
+<style>
+	/* A row like the guides above it: the whole width is the button. */
+	button {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		min-height: 3rem;
+		border: 0;
+		padding: 0.5rem 1rem;
+		background-color: transparent;
+		color: var(--qv-text-2);
+		font: inherit;
+		font-size: 1rem;
+		line-height: 1.375;
+		text-align: start;
+		cursor: pointer;
+		transition:
+			background-color 70ms var(--qv-ease),
+			color 70ms var(--qv-ease);
+	}
+
+	button:hover {
+		background-color: var(--qv-layer);
+		color: var(--qv-text);
+	}
+
+	button:focus-visible {
+		outline: 2px solid var(--qv-focus);
+		outline-offset: -2px;
+	}
+
+	svg {
+		flex: none;
+	}
+
+	:global(:root[data-theme='light']) .night,
+	:global(:root:not([data-theme='light'])) .day {
+		display: none;
+	}
+</style>

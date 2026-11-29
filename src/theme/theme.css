@@ -1,0 +1,694 @@
+/*
+ * QuackVault's look: quack.host's, carried over to a page made for reading.
+ *
+ * The foundation is IBM's Carbon in its Gray 100 theme (White for the
+ * light theme), IBM Plex, square corners and fills instead of lines. On
+ * top sit QuackHost's own marks: the orange of the mascot, and the orange
+ * rail that QuackPlane puts on a current row.
+ *
+ * Starlight's own styles are in cascade layers and these are not, so a
+ * rule here always wins, whatever its selector. For the same reason, what
+ * is set for the dark theme has to be set again for the light one.
+ *
+ * Order: colours and type, the page, a guide's text, then the pieces a
+ * guide is built from (steps, file trees, notes, code, cards), "On this
+ * page", and search.
+ */
+
+/* ---------------------------------------------------------------------
+ * Colours and type
+ * ------------------------------------------------------------------- */
+
+:root,
+::backdrop {
+	--sl-font: 'IBM Plex Sans';
+	--sl-font-mono: 'IBM Plex Mono';
+	--sl-nav-height: 3rem;
+	--sl-line-height: 1.5;
+	--sl-line-height-headings: 1.25;
+	/* A line of text holds about 75 characters at this width. The legal
+	   pages on quack.host use the same. */
+	--sl-content-width: 34rem;
+	--sl-content-gap-y: 1rem;
+	--sl-main-pad: 0 0 6rem;
+
+	/* Carbon Gray 100, on Starlight's names. */
+	--sl-color-white: #f4f4f4;
+	--sl-color-gray-1: #f4f4f4;
+	--sl-color-gray-2: #c6c6c6;
+	--sl-color-gray-3: #a8a8a8;
+	--sl-color-gray-4: #6f6f6f;
+	--sl-color-gray-5: #393939;
+	--sl-color-gray-6: #262626;
+	--sl-color-black: #161616;
+
+	--sl-color-accent-low: #2e1a00;
+	--sl-color-accent: #ff8d00;
+	--sl-color-accent-high: #ff9c20;
+	--sl-color-bg-sidebar: var(--sl-color-bg);
+	--sl-color-bg-inline-code: var(--sl-color-gray-6);
+
+	/* The same roles under quack.host's names, for this theme's own rules. */
+	--qv-text: var(--sl-color-white);
+	--qv-text-2: var(--sl-color-gray-2);
+	--qv-text-3: var(--sl-color-gray-3);
+	--qv-layer: var(--sl-color-gray-6);
+	--qv-layer-hover: #333333;
+	--qv-layer-2: var(--sl-color-gray-5);
+	--qv-link: #78a9ff;
+	--qv-link-hover: #a6c8ff;
+	--qv-brand: #ff9c20;
+	/* The orange rail on whatever is current: a guide, a section, a file. */
+	--qv-rail: inset 1px 0 0 var(--qv-brand);
+	--qv-focus: #ffffff;
+	--qv-ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+
+	/* Notes: Carbon's status colours. */
+	--qv-info: #4589ff;
+	--qv-tip: #a56eff;
+	--qv-caution: #f1c21b;
+	--qv-danger: #fa4d56;
+
+	/* The navbar keeps these in both themes. */
+	--qv-nav: #161616;
+	--qv-nav-text: #f4f4f4;
+}
+
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	/* Carbon White. */
+	--sl-color-white: #161616;
+	--sl-color-gray-1: #262626;
+	--sl-color-gray-2: #525252;
+	--sl-color-gray-3: #6f6f6f;
+	--sl-color-gray-4: #8d8d8d;
+	--sl-color-gray-5: #e0e0e0;
+	--sl-color-gray-6: #f4f4f4;
+	--sl-color-gray-7: #f4f4f4;
+	--sl-color-black: #ffffff;
+
+	--sl-color-accent-low: #ffe8cc;
+	--sl-color-accent: #ba4e00;
+	--sl-color-accent-high: #8a3800;
+
+	--qv-layer-hover: #e8e8e8;
+	--qv-link: #0f62fe;
+	--qv-link-hover: #0043ce;
+	--qv-focus: #0f62fe;
+
+	--qv-info: #0043ce;
+	--qv-tip: #6929c4;
+	--qv-caution: #8e6a00;
+	--qv-danger: #da1e28;
+}
+
+/* ---------------------------------------------------------------------
+ * The page
+ * ------------------------------------------------------------------- */
+
+/*
+ * Room for the scrollbar on every page, so a short page and a long one
+ * put everything in the same place, and opening search (which stops the
+ * page scrolling) moves nothing.
+ */
+html {
+	scrollbar-gutter: stable;
+	scroll-padding-top: 5rem;
+}
+
+body {
+	font-size: 1rem;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background-color: var(--qv-brand);
+	color: #161616;
+}
+
+:focus-visible {
+	outline: 2px solid var(--qv-focus);
+	outline-offset: 2px;
+}
+
+/*
+ * Starlight's two panels: the title, then the guide. No rule between them
+ * and no side padding (the container has its own); the text starts at the
+ * left of its column on every page, and the title sits just under the
+ * navbar, as page titles do on quack.host.
+ */
+.content-panel {
+	padding: 2rem 0 0;
+}
+
+.content-panel:first-child {
+	padding-top: 1rem;
+}
+
+.content-panel + .content-panel {
+	border-top: 0;
+}
+
+.content-panel > .sl-container {
+	margin-inline: 0;
+}
+
+/* The title may run the width of its column. The measure is for text that
+   is read line after line; a title is one line and should stay one. */
+.content-panel:first-child > .sl-container {
+	max-width: none;
+}
+
+/* The home page's tiles use the whole column; its sentences keep the reading width. */
+:root:has(.qv-index) .content-panel > .sl-container {
+	max-width: none;
+}
+
+.sl-markdown-content > :where(p, ul, ol, blockquote) {
+	max-width: var(--sl-content-width);
+}
+
+@media (min-width: 66rem) {
+	.content-panel:first-child {
+		padding-top: 0.75rem;
+	}
+}
+
+@media (min-width: 82rem) {
+	.content-panel:first-child {
+		padding-top: 0.625rem;
+	}
+}
+
+/* ---------------------------------------------------------------------
+ * A guide's text
+ * ------------------------------------------------------------------- */
+
+/*
+ * Text is set as in the legal documents on quack.host, so a document
+ * reads the same on both sites: the same measure, headings, lists and
+ * tables. Change one and change the other (layouts/legal.astro there).
+ */
+
+.sl-markdown-content p:not(:where(.not-content *)) {
+	text-wrap: pretty;
+}
+
+.sl-markdown-content strong:not(:where(.not-content *)) {
+	color: var(--qv-text);
+	font-weight: 600;
+}
+
+/*
+ * A section's heading (h2): regular, 28px, under a hairline that parts it
+ * from the section before. Anything below that is a small semibold title.
+ */
+.sl-markdown-content :is(h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+	font-weight: 400;
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h2,
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	font-size: 1.75rem;
+	line-height: 1.28572;
+}
+
+.sl-markdown-content :is(.sl-heading-wrapper.level-h3, .sl-heading-wrapper.level-h4, .sl-heading-wrapper.level-h5, .sl-heading-wrapper.level-h6),
+.sl-markdown-content :is(h3, h4, h5, h6):not(:where(.not-content *)) {
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+/* A new section starts well clear of the one before, under its hairline. */
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+	margin-top: 4rem;
+	border-top: 1px solid var(--qv-layer-2);
+	padding-top: 1.5rem;
+}
+
+.sl-markdown-content :is(.sl-heading-wrapper.level-h3, .sl-heading-wrapper.level-h4, .sl-heading-wrapper.level-h5, .sl-heading-wrapper.level-h6) {
+	margin-top: 2rem;
+}
+
+.sl-markdown-content .sl-heading-wrapper + :not(.sl-heading-wrapper) {
+	margin-top: 1rem;
+}
+
+/* Lists: square marks in the helper colour, with a little air between items. */
+.sl-markdown-content ul:not(:where(.not-content *, .sl-steps, starlight-file-tree *)) {
+	padding-inline-start: 1.25rem;
+	list-style: square;
+}
+
+.sl-markdown-content ol:not(:where(.not-content *, .sl-steps)) {
+	padding-inline-start: 1.25rem;
+}
+
+.sl-markdown-content li + li:not(:where(.not-content *, .sl-steps > li, starlight-file-tree *)) {
+	margin-top: 0.5rem;
+}
+
+.sl-markdown-content li:not(:where(.not-content *, starlight-file-tree *))::marker {
+	color: var(--qv-text-3);
+}
+
+/* Links: Carbon's link blue, always underlined, as on quack.host. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--qv-link);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	transition: color 70ms var(--qv-ease);
+}
+
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+	color: var(--qv-link-hover);
+}
+
+/* The link icon beside a heading keeps the heading's colour. */
+.sl-markdown-content .sl-anchor-link {
+	color: var(--qv-text-3);
+	text-decoration: none;
+}
+
+.sl-markdown-content .sl-anchor-link:hover {
+	color: var(--qv-text);
+}
+
+/* A file name or a command inside a sentence: a small tile. */
+.sl-markdown-content code:not(:where(.not-content *)) {
+	margin-block: 0;
+	padding: 0.0625rem 0.375rem;
+	background-color: var(--qv-layer);
+	color: var(--qv-text);
+	font-size: 0.875em;
+}
+
+.sl-markdown-content :is(.starlight-aside, .qv-on-layer) code:not(:where(.not-content *)) {
+	background-color: var(--qv-layer-2);
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+	border-inline-start: 0.1875rem solid var(--qv-layer-2);
+	color: var(--qv-text-2);
+}
+
+.sl-markdown-content hr:not(:where(.not-content *)) {
+	border-bottom-color: var(--qv-layer-2);
+}
+
+/* Tables: a filled header row, rows parted by a hairline, in 14px. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.875rem;
+	line-height: 1.42857;
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	border-bottom: 1px solid var(--qv-layer-2);
+	padding: 0.75rem 1rem;
+	vertical-align: top;
+}
+
+.sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
+	padding-inline-start: 1rem;
+}
+
+.sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
+	padding-inline-end: 1rem;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+	background-color: var(--qv-layer);
+	color: var(--qv-text);
+	font-weight: 600;
+}
+
+.sl-markdown-content details:not(:where(.not-content *)) {
+	border-inline-start-width: 0.1875rem;
+	--sl-details-border-color: var(--qv-layer-2);
+	--sl-details-border-color--hover: var(--qv-brand);
+}
+
+.sl-markdown-content kbd:not(:where(.not-content *)) {
+	border-radius: 0;
+}
+
+/* ---------------------------------------------------------------------
+ * Steps: numbered tiles down the left, joined by a line.
+ * ------------------------------------------------------------------- */
+
+.sl-steps {
+	--bullet-size: 1.75rem;
+	--bullet-margin: 0.5rem;
+}
+
+.sl-steps > li {
+	padding-inline-start: calc(var(--bullet-size) + 1.25rem);
+}
+
+.sl-steps > li + li {
+	margin-top: 0.5rem;
+}
+
+.sl-steps > li::before {
+	border-radius: 0;
+	background-color: var(--qv-layer);
+	box-shadow: none;
+	color: var(--qv-text);
+	font-family: var(--__sl-font-mono);
+	font-size: 0.875rem;
+	font-weight: 400;
+}
+
+.sl-steps > li::after {
+	bottom: 0;
+	background-color: var(--qv-layer);
+}
+
+/* The last step has nothing to lead on to. */
+.sl-steps > li:last-child::after {
+	display: none;
+}
+
+/* ---------------------------------------------------------------------
+ * File trees, drawn like the file manager in QuackPlane: a filled panel
+ * of rows, the one being talked about marked with the orange rail.
+ * ------------------------------------------------------------------- */
+
+starlight-file-tree {
+	--x-space: 1.5rem;
+	--y-space: 0.25rem;
+
+	border: 0;
+	padding: 1rem 1.25rem;
+	background-color: var(--qv-layer);
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+
+starlight-file-tree ul {
+	border-inline-start-color: var(--qv-layer-2);
+}
+
+starlight-file-tree .directory > details > summary:hover,
+starlight-file-tree .directory > details > summary:hover .tree-icon {
+	color: var(--qv-text);
+}
+
+starlight-file-tree .directory > details > summary::marker,
+starlight-file-tree .directory > details > summary::-webkit-details-marker {
+	color: var(--qv-text-3);
+}
+
+starlight-file-tree svg {
+	fill: var(--qv-text-3);
+}
+
+starlight-file-tree .comment,
+starlight-file-tree .empty {
+	color: var(--qv-text-3);
+}
+
+starlight-file-tree .highlight,
+starlight-file-tree .directory > details > summary:hover .highlight {
+	border-radius: 0;
+	padding-inline: 0.5rem;
+	background-color: var(--qv-layer-2);
+	box-shadow: var(--qv-rail);
+	color: var(--qv-text);
+}
+
+starlight-file-tree .highlight svg.tree-icon,
+starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
+	color: var(--qv-text);
+	fill: currentColor;
+}
+
+/* ---------------------------------------------------------------------
+ * Notes (:::note, :::tip, :::caution, :::danger): a filled tile with a
+ * rail in the note's colour, like Carbon's inline notification.
+ * ------------------------------------------------------------------- */
+
+.starlight-aside {
+	border-inline-start-width: 0.1875rem;
+	padding: 1rem 1.25rem;
+	background-color: var(--qv-layer);
+	color: var(--qv-text-2);
+}
+
+.starlight-aside--note {
+	--sl-color-asides-text-accent: var(--qv-info);
+	--sl-color-asides-border: var(--qv-info);
+}
+
+.starlight-aside--tip {
+	--sl-color-asides-text-accent: var(--qv-tip);
+	--sl-color-asides-border: var(--qv-tip);
+}
+
+.starlight-aside--caution {
+	--sl-color-asides-text-accent: var(--qv-caution);
+	--sl-color-asides-border: var(--qv-caution);
+}
+
+.starlight-aside--danger {
+	--sl-color-asides-text-accent: var(--qv-danger);
+	--sl-color-asides-border: var(--qv-danger);
+}
+
+.starlight-aside__title {
+	color: var(--qv-text);
+	font-size: 1rem;
+}
+
+.starlight-aside__icon {
+	color: var(--sl-color-asides-text-accent);
+}
+
+.sl-markdown-content .starlight-aside__content a:not(:where(.not-content *)) {
+	color: var(--qv-link);
+}
+
+/* ---------------------------------------------------------------------
+ * Code blocks. Their frame colours follow the page's (see index.js); this
+ * only squares off what the frame leaves round.
+ * ------------------------------------------------------------------- */
+
+.sl-markdown-content pre:not(:where(.not-content *)) {
+	border: 0;
+}
+
+.expressive-code .frame.is-terminal .header::before {
+	opacity: 0.4;
+}
+
+/* ---------------------------------------------------------------------
+ * Cards (<Card>, <LinkCard>, <CardGrid>), for a guide that wants them:
+ * filled tiles, square, lighter while pointed at.
+ * ------------------------------------------------------------------- */
+
+.card-grid {
+	gap: 1rem;
+}
+
+.sl-markdown-content .card {
+	border: 0;
+	border-radius: 0;
+	background-color: var(--qv-layer);
+}
+
+.sl-link-card {
+	border: 0;
+	border-radius: 0;
+	padding: 1rem 1.25rem;
+	background-color: var(--qv-layer);
+	box-shadow: none;
+	transition: background-color 70ms var(--qv-ease);
+}
+
+.sl-link-card:hover {
+	background-color: var(--qv-layer-hover);
+}
+
+.sl-link-card .title {
+	font-weight: 400;
+}
+
+.sl-link-card .description {
+	color: var(--qv-text-2);
+}
+
+.sl-link-card a:focus-visible {
+	outline: 0;
+}
+
+.sl-link-card:has(a:focus-visible) {
+	outline: 2px solid var(--qv-focus);
+	outline-offset: -2px;
+}
+
+.sl-markdown-content :is(.sl-badge, .sl-link-button) {
+	border-radius: 0;
+}
+
+/* ---------------------------------------------------------------------
+ * "On this page"
+ * ------------------------------------------------------------------- */
+
+.qv-toc h2 {
+	padding-inline-start: 1rem;
+	color: var(--qv-text);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.42857;
+	letter-spacing: 0.16px;
+}
+
+.qv-toc ul {
+	margin-top: 0.5rem;
+}
+
+.qv-toc ul ul {
+	margin-top: 0;
+}
+
+/* One flat list: these guides are a handful of sections, not a tree. */
+.qv-toc a {
+	display: block;
+	border-radius: 0;
+	padding: 0.375rem 0 0.375rem 1rem;
+	color: var(--qv-text-2);
+	font-size: 0.875rem;
+	line-height: 1.42857;
+	letter-spacing: 0.16px;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	transition: color 70ms var(--qv-ease);
+}
+
+.qv-toc a:hover {
+	color: var(--qv-text);
+}
+
+.qv-toc a:focus-visible {
+	outline-offset: -2px;
+}
+
+/*
+ * The section being read: the same rail as the current guide in the list.
+ *
+ * Which section that is, is worked out by a script once the page has
+ * loaded. Until it has, the first one is marked, which is what the script
+ * will say on a page opened at its top. So the list is drawn once, marked,
+ * instead of bare first and marked a moment later.
+ */
+.qv-toc:not(:has(a[aria-current='true'])) nav > ul > li:first-child > a,
+.qv-toc a[aria-current='true'] {
+	box-shadow: var(--qv-rail);
+	color: var(--qv-text);
+}
+
+/* ---------------------------------------------------------------------
+ * Search: Starlight's window in QuackHost's own terms. Square and flat,
+ * a fill one step lighter than the page, which is dimmed behind it and
+ * not blurred. Nothing in it is orange: orange is for the one main action
+ * on a page, and this is a tool.
+ * ------------------------------------------------------------------- */
+
+site-search dialog {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background-color: var(--qv-layer);
+}
+
+site-search dialog::backdrop {
+	background-color: rgb(0 0 0 / 0.6);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+site-search dialog:focus-visible {
+	outline: 0;
+}
+
+site-search #starlight__search {
+	--sl-search-corners: 0;
+	--pagefind-ui-border-radius: 0;
+	border-radius: 0;
+}
+
+/* The field: the focus ring every other control has, drawn inside its edge. */
+site-search #starlight__search input:focus {
+	--pagefind-ui-border: var(--qv-focus);
+	outline: 1px solid var(--qv-focus);
+	outline-offset: -2px;
+}
+
+site-search #starlight__search .pagefind-ui__search-clear::before {
+	background-color: var(--qv-text-2);
+}
+
+site-search #starlight__search .pagefind-ui__search-clear:hover::before {
+	background-color: var(--qv-text);
+}
+
+site-search #starlight__search .pagefind-ui__search-clear:focus {
+	outline: 2px solid var(--qv-focus);
+	outline-offset: -2px;
+}
+
+/*
+ * A result that is pointed at takes the lighter fill, as a row does
+ * anywhere else. The one reached with the keyboard gets the focus ring.
+ */
+site-search #starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
+site-search #starlight__search .pagefind-ui__result-nested {
+	transition: background-color 70ms var(--qv-ease);
+}
+
+site-search #starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):hover,
+site-search #starlight__search .pagefind-ui__result-nested:hover {
+	outline: 0;
+	background-color: var(--qv-layer-hover);
+}
+
+site-search #starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
+site-search #starlight__search .pagefind-ui__result-nested:focus-within {
+	outline: 2px solid var(--qv-focus);
+	outline-offset: -2px;
+	background-color: var(--qv-layer-hover);
+}
+
+/*
+ * The arrow is drawn on squares of 2px. On a display scaled to 125%, 175%
+ * or 225% that is not a whole number of the screen's own pixels, so each
+ * square came out a pixel wider or narrower, and differently in every
+ * place the arrow stood. On those displays the drawing is brought down to
+ * the nearest size at which a square is whole pixels. Its box stays 20px,
+ * so nothing around it moves.
+ */
+@media (resolution: 1.25dppx) {
+	.pixel-arrow > path {
+		transform: scale(0.8);
+		transform-origin: center;
+	}
+}
+
+@media (resolution: 1.75dppx) {
+	.pixel-arrow > path {
+		transform: scale(calc(6 / 7));
+		transform-origin: center;
+	}
+}
+
+@media (resolution: 2.25dppx) {
+	.pixel-arrow > path {
+		transform: scale(calc(8 / 9));
+		transform-origin: center;
+	}
+}

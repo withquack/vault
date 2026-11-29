@@ -1,0 +1,12 @@
+---
+/**
+ * "On this page": the headings of the guide being read, with the one in
+ * view marked. Starlight's list and its scroll tracking, unchanged; only
+ * the wide-screen version is used. (Starlight also has a bar that sticks
+ * under the navbar on narrow screens. On a phone that bar costs a line of
+ * every screenful to save a short scroll, so it is left out.)
+ */
+import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+---
+
+{Astro.locals.starlightRoute.toc && <TableOfContents />}

@@ -1,0 +1,425 @@
+---
+/**
+ * The navbar: a strip built like the one on quack.host, at the same sizes
+ * and in the same colours, but QuackVault's own. At the near end, the
+ * mascot and the name, which lead to the list of guides; in the middle of
+ * the strip, Starlight's search as a bar; and at the far end the account
+ * button, as on quack.host.
+ *
+ * It does not carry quack.host's three links. "QuackVault" and "QuackHost"
+ * are different widths, so the links would sit in different places on the
+ * two sites, and going from one to the other would make them jump.
+ *
+ * On a narrow screen search is a square at the far end, and a menu button
+ * at the near end opens the guide list.
+ *
+ * The strip is dark in both themes, like a masthead.
+ */
+import Search from '@astrojs/starlight/components/Search.astro';
+import GooseAvatar from './GooseAvatar.astro';
+import Logo from './Logo.astro';
+import { account, home } from './site';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="qv-bar">
+	<div class="qv-start">
+		{
+			hasSidebar && (
+				<button
+					type="button"
+					class="qv-item qv-menu"
+					popovertarget="qv-guides"
+					aria-label={Astro.locals.t('menuButton.accessibleLabel')}
+				>
+					<svg class="qv-open" width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+						<path d="M4 6h24v2H4zM4 12h24v2H4zM4 18h24v2H4zM4 24h24v2H4z" />
+					</svg>
+					<svg class="qv-close" width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+						<path d="M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z" />
+					</svg>
+				</button>
+			)
+		}
+
+		<a href={home} id="nav-home" class="qv-item qv-brand">
+			<Logo />
+			<span>QuackVault</span>
+		</a>
+	</div>
+
+	<div class="qv-search"><Search /></div>
+
+	<div class="qv-end">
+
+		<div class="qv-account">
+			<button
+				type="button"
+				id="account-button"
+				class="qv-item"
+				aria-label="Log in"
+				aria-controls="account-menu"
+				aria-expanded="false"
+			>
+				<span class="qv-login">Log in</span>
+				<GooseAvatar />
+			</button>
+
+			<div id="account-menu" class="qv-dropdown" hidden>
+				{
+					account.map((item) => (
+						<a href={item.href}>
+							<span>
+								<span class="qv-name">{item.label}</span>
+								<span class="qv-does">{item.does}</span>
+							</span>
+							<kbd>{item.key}</kbd>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	import { account } from './site';
+
+	/*
+	 * Single-key shortcuts, the same keys as on quack.host:
+	 *   0      home: the list of guides
+	 *   L      open or close the account menu
+	 *   C      Client Portal
+	 *   Q      QuackPlane
+	 * With the account menu open, the arrow keys move between its links.
+	 */
+	const button = document.getElementById('account-button');
+	const menu = document.getElementById('account-menu');
+
+	const isOpen = () => button?.getAttribute('aria-expanded') === 'true';
+	const setOpen = (open: boolean) => {
+		if (!button || !menu) return;
+		button.setAttribute('aria-expanded', String(open));
+		menu.hidden = !open;
+	};
+
+	const isTyping = (target: EventTarget | null) =>
+		target instanceof HTMLElement &&
+		(target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+
+	button?.addEventListener('click', () => setOpen(!isOpen()));
+
+	document.addEventListener('click', (event) => {
+		if (isOpen() && !button?.parentElement?.contains(event.target as Node)) setOpen(false);
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && isOpen()) {
+			const focusWasInMenu = menu?.contains(document.activeElement);
+			setOpen(false);
+			if (focusWasInMenu) button?.focus();
+			return;
+		}
+
+		if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+		// Leave keys alone while someone is typing or using the search window.
+		if (isTyping(event.target) || document.body.hasAttribute('data-search-modal-open')) return;
+
+		const key = event.key.toLowerCase();
+
+		if ((key === 'arrowdown' || key === 'arrowup') && isOpen()) {
+			const items = Array.from(menu?.querySelectorAll<HTMLElement>('a') ?? []);
+			const current = items.indexOf(document.activeElement as HTMLElement);
+			const step = key === 'arrowdown' ? 1 : -1;
+			const next =
+				current === -1
+					? step === 1
+						? 0
+						: items.length - 1
+					: (current + step + items.length) % items.length;
+			items[next]?.focus();
+			event.preventDefault();
+			return;
+		}
+
+		if (key === '0') {
+			document.getElementById('nav-home')?.click();
+		} else if (key === 'l') {
+			setOpen(!isOpen());
+		} else {
+			const item = account.find((entry) => entry.key.toLowerCase() === key);
+			if (!item) return;
+			window.location.href = item.href;
+		}
+
+		event.preventDefault();
+	});
+</script>
+
+<style>
+	/* Carbon's Gray 100, as on quack.host, whatever the page's theme. */
+	.qv-bar {
+		--layer: #262626;
+		--layer-2: #393939;
+		--text: #f4f4f4;
+		--text-2: #c6c6c6;
+		--text-3: #a8a8a8;
+		--ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+
+		display: flex;
+		align-items: stretch;
+		max-width: 99rem;
+		height: 100%;
+		margin-inline: auto;
+		color: var(--text);
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	/* One item of the strip: 48px tall, filled while pointed at. (":where"
+	   keeps this rule from outranking the ones for single items below.) */
+	.qv-bar :global(:where(.qv-item)) {
+		display: flex;
+		flex: none;
+		align-items: center;
+		height: 3rem;
+		border: 0;
+		padding-inline: 0.75rem;
+		background-color: transparent;
+		color: inherit;
+		font: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color 70ms var(--ease);
+	}
+
+	.qv-bar :global(:where(.qv-item):hover),
+	.qv-item[aria-current],
+	.qv-item[aria-expanded='true'] {
+		background-color: var(--layer);
+	}
+
+	/* The focus ring: white and drawn inside the item, in both themes. */
+	.qv-bar :global(:is(a, button):focus-visible) {
+		outline: 2px solid #ffffff;
+		outline-offset: -2px;
+	}
+
+	.qv-brand {
+		gap: 0.75rem;
+	}
+
+	.qv-brand :global(svg) {
+		width: 2.25rem;
+		height: 2.25rem;
+	}
+
+	/* The menu button: narrow screens only, where the guide list is a menu. */
+	.qv-menu {
+		justify-content: center;
+		width: 3rem;
+		padding: 0;
+	}
+
+	:global(html:has(#qv-guides:popover-open)) .qv-menu {
+		background-color: var(--layer);
+	}
+
+	:global(html:has(#qv-guides:popover-open)) .qv-open,
+	:global(html:not(:has(#qv-guides:popover-open))) .qv-close {
+		display: none;
+	}
+
+	.qv-start {
+		display: flex;
+	}
+
+	/*
+	 * Search. Starlight's button and window, restyled: a square at the far
+	 * end on a narrow screen, and from 672px a bar in the middle of the strip.
+	 */
+	.qv-search {
+		display: flex;
+		margin-inline-start: auto;
+	}
+
+	.qv-search :global(button[data-open-modal]) {
+		justify-content: center;
+		gap: 0.75rem;
+		width: 3rem;
+		max-width: none;
+		height: 3rem;
+		border: 0;
+		border-radius: 0;
+		padding: 0;
+		background-color: transparent;
+		color: var(--text);
+		font-size: 1.25rem;
+		transition: background-color 70ms var(--ease);
+	}
+
+	.qv-search :global(button[data-open-modal]:hover) {
+		background-color: var(--layer);
+		color: var(--text);
+	}
+
+	.qv-search :global(button[data-open-modal] > span),
+	.qv-search :global(button[data-open-modal] > kbd) {
+		display: none;
+	}
+
+	.qv-end {
+		display: flex;
+	}
+
+	/* The account button and its menu. */
+	.qv-account {
+		position: relative;
+		display: flex;
+		flex: none;
+	}
+
+	.qv-account .qv-item {
+		gap: 0.75rem;
+		padding-inline: 0.5rem;
+	}
+
+	.qv-login {
+		display: none;
+	}
+
+	.qv-dropdown {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		width: 16rem;
+		background-color: var(--layer);
+	}
+
+	.qv-dropdown[hidden] {
+		display: none;
+	}
+
+	.qv-dropdown a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 4rem;
+		padding: 0.5rem 0.75rem;
+		color: var(--text);
+		text-decoration: none;
+		transition: background-color 70ms var(--ease);
+	}
+
+	.qv-dropdown a:hover {
+		background-color: var(--layer-2);
+	}
+
+	.qv-name,
+	.qv-does {
+		display: block;
+	}
+
+	/* What the place is for, under its name. */
+	.qv-does {
+		color: var(--text-3);
+		font-size: 0.875rem;
+		line-height: 1.42857;
+		letter-spacing: 0.16px;
+	}
+
+	.qv-dropdown kbd {
+		color: var(--text-3);
+		font-family: var(--__sl-font-mono);
+		font-size: 0.75rem;
+		line-height: 1.33333;
+		letter-spacing: 0.32px;
+	}
+
+	@media (min-width: 42rem) {
+		/*
+		 * Three columns: the two ends share what the bar leaves over
+		 * equally, which puts the bar in the middle of the strip itself,
+		 * not of the space between its neighbours. An end never gets less
+		 * room than its contents need; on a window too narrow for equal
+		 * shares the bar moves aside sooner than cover anything.
+		 */
+		.qv-bar {
+			display: grid;
+			grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+		}
+
+		.qv-search {
+			margin-inline-start: 0;
+		}
+
+		.qv-end {
+			justify-self: end;
+		}
+
+		.qv-search :global(button[data-open-modal]) {
+			justify-content: flex-start;
+			width: 16rem;
+			padding-inline: 0.75rem;
+			background-color: var(--layer);
+			color: var(--text-2);
+			font-size: 1rem;
+		}
+
+		.qv-search :global(button[data-open-modal]:hover) {
+			background-color: #333333;
+		}
+
+		.qv-search :global(button[data-open-modal] > svg) {
+			font-size: 1.125rem;
+		}
+
+		.qv-search :global(button[data-open-modal] > span) {
+			display: inline;
+		}
+
+		/* The shortcut, set like the key hints in the account menu. */
+		.qv-search :global(button[data-open-modal] > kbd) {
+			display: flex;
+			gap: 0.25em;
+			margin-inline-start: auto;
+			border-radius: 0;
+			padding: 0;
+			background: none;
+			color: var(--text-3);
+			font-family: var(--__sl-font-mono);
+			font-size: 0.75rem;
+			letter-spacing: 0.32px;
+		}
+
+		.qv-search :global(button[data-open-modal] > kbd kbd) {
+			font-family: inherit;
+		}
+	}
+
+	/* From 800px the menu button is gone, and its room goes to the words
+	   beside the account picture. */
+	@media (min-width: 50rem) {
+		.qv-menu {
+			display: none;
+		}
+
+		.qv-account .qv-item {
+			padding-inline: 0.75rem 0.5rem;
+		}
+
+		.qv-login {
+			display: inline;
+		}
+	}
+
+	/* With room to spare, a longer bar. */
+	@media (min-width: 66rem) {
+		.qv-search :global(button[data-open-modal]) {
+			width: 22rem;
+		}
+	}
+</style>

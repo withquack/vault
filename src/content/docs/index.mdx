@@ -4,50 +4,13 @@ head:
   - tag: title
     content: QuackHost / Guides & Tutorials
 pagefind: false
+tableOfContents: false
 ---
 
-import { LinkCard, CardGrid } from "@astrojs/starlight/components";
+import GuideIndex from "../../theme/GuideIndex.astro";
 
-Discover everything you need to ensure your Minecraft server runs seamlessly. Explore the guides below, or use our search bar to find what you're looking for.
+Discover everything you need to ensure your Minecraft server runs seamlessly. Pick your edition below, or use our search bar to find what you're looking for.
 
 Stuck on something? Don't hesitate to head over to our [Discord flock](https://discord.gg/asMbYVQkWA), where you can chat with fellow server administrators who're happy to share their insights and knowledge.
 
-## Minecraft (Java Edition)
-
-<CardGrid>
-  <LinkCard
-    title="Installing Custom Plugins"
-    href="/minecraft/java-edition/plugins/"
-    description="Add new features to your Paper or Spigot server"
-  />
-  <LinkCard
-    title="Installing Custom Mods"
-    href="/minecraft/java-edition/mods/"
-    description="Add new blocks, items and creatures with Fabric, NeoForge or Forge"
-  />
-  <LinkCard
-    title="Uploading a Custom World"
-    href="/minecraft/java-edition/worlds/"
-    description="Bring your singleplayer world or a downloaded map to your server"
-  />
-  <LinkCard
-    title="Setting Up a Whitelist"
-    href="/minecraft/java-edition/whitelist/"
-    description="Choose exactly who can join your server"
-  />
-</CardGrid>
-
-## Minecraft (Bedrock Edition)
-
-<CardGrid>
-  <LinkCard
-    title="Installing Add-Ons"
-    href="/minecraft/bedrock-edition/addons/"
-    description="Add behavior packs and resource packs to your server"
-  />
-  <LinkCard
-    title="Uploading a Custom World"
-    href="/minecraft/bedrock-edition/worlds/"
-    description="Upload a world from your own game to your server"
-  />
-</CardGrid>
+<GuideIndex />
