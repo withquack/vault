@@ -6,7 +6,7 @@ sidebar:
   order: 2
 head:
   - tag: title
-    content: QuackVault / Installing Custom Mods
+    content: QuackHost / Installing Custom Mods
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
 
@@ -20,7 +20,7 @@ In this guide we'll walk you through choosing a mod loader, finding mods, and in
 Plugins and mods aren't interchangeable. If you're looking to add plugins to a Paper or Spigot server instead, head over to [Installing Custom Plugins](/minecraft/java-edition/plugins/).
 :::
 
-## Choosing a Mod Loader
+## Choosing a mod loader
 Mods are made for a specific mod loader, and your Minecraft server needs to run that same loader for them to work. The most common ones are:
 
 - **Fabric**: lightweight and quick to update to new Minecraft versions.
@@ -29,14 +29,14 @@ Mods are made for a specific mod loader, and your Minecraft server needs to run 
 
 Check which mod loader and Minecraft version each mod supports on its download page, and make sure your Minecraft server runs the same ones. A mod made for Fabric won't load on Forge, and the other way around. The same goes for Forge and NeoForge on Minecraft 1.20.2 and newer.
 
-## Finding Mods
+## Finding mods
 You can find mods for your Minecraft server by visiting one of the distribution platforms below.
 
 [Modrinth](https://modrinth.com/mods) / [CurseForge](https://www.curseforge.com/minecraft/mc-mods)
 
 Some mods only run on the player's game, such as minimaps or shader mods. These don't belong on your server, and some will even stop it from starting. Modrinth shows whether a mod is needed on the client, the server, or both.
 
-## Installing and Updating Mods
+## Installing and updating mods
 <Steps>
 
 1. Download the `mod.jar` file(s) that you want to install, making sure they match your server's mod loader and Minecraft version. Most Fabric mods also need the [Fabric API](https://modrinth.com/mod/fabric-api) mod, which you install the same way.
@@ -63,7 +63,7 @@ Some mods only run on the player's game, such as minimaps or shader mods. These 
 
 Players joining your server need the same mods, in the same versions, installed in their own game. Server-only mods are the exception, and players can skip those.
 
-## Configuring Mods
+## Configuring mods
 
 <Steps>
 
