@@ -1,6 +1,6 @@
 ---
 title: Installing Custom Mods
-description: Learn how to install, configure, and manage mods on your modded Minecraft server.
+description: Install, update and configure mods on your Fabric, NeoForge or Forge Minecraft server.
 summary: Add new blocks, items and creatures with Fabric, NeoForge or Forge
 sidebar:
   order: 2
@@ -10,28 +10,24 @@ head:
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
 
-Mods are changes to the Minecraft game itself, made by third-party developers.
+Mods add new content to Minecraft itself, such as blocks, items, creatures and dimensions.
 
-Unlike plugins, mods can add entirely new content to the game, such as new blocks, items, creatures, dimensions and much more. Because of this, most mods also need to be installed by every player who joins your server.
-
-In this guide we'll walk you through choosing a mod loader, finding mods, and installing and configuring them.
+Unlike plugins, mods also have to be installed by every player who joins, in the same versions as on your server. Mods that only run on the server are the exception.
 
 :::note
-Plugins and mods aren't interchangeable. If you're looking to add plugins to a Paper or Spigot server instead, head over to [Installing Custom Plugins](/minecraft/java-edition/plugins/).
+Paper and Spigot servers take plugins, not mods. Head over to [Installing Custom Plugins](/minecraft/java-edition/plugins/).
 :::
 
 ## Choosing a mod loader
-Mods are made for a specific mod loader, and your Minecraft server needs to run that same loader for them to work. The most common ones are:
+A mod is made for one mod loader and one Minecraft version, and only loads on a server running both. Each mod's download page lists them.
 
 - **Fabric**: lightweight and quick to update to new Minecraft versions.
 - **NeoForge**: a community fork of Forge, used by many newer content mods.
 - **Forge**: the original mod loader, with the biggest library of mods for older Minecraft versions.
 
-Check which mod loader and Minecraft version each mod supports on its download page, and make sure your Minecraft server runs the same ones. A mod made for Fabric won't load on Forge, and the other way around. The same goes for Forge and NeoForge on Minecraft 1.20.2 and newer.
+A mod made for Fabric won't load on Forge, and the other way around. The same goes for Forge and NeoForge on Minecraft 1.20.2 and newer.
 
 ## Finding mods
-You can find mods for your Minecraft server by visiting one of the distribution platforms below.
-
 [Modrinth](https://modrinth.com/mods) / [CurseForge](https://www.curseforge.com/minecraft/mc-mods)
 
 Some mods only run on the player's game, such as minimaps or shader mods. These don't belong on your server, and some will even stop it from starting. Modrinth shows whether a mod is needed on the client, the server, or both.
@@ -39,9 +35,9 @@ Some mods only run on the player's game, such as minimaps or shader mods. These 
 ## Installing and updating mods
 <Steps>
 
-1. Download the `mod.jar` file(s) that you want to install, making sure they match your server's mod loader and Minecraft version. Most Fabric mods also need the [Fabric API](https://modrinth.com/mod/fabric-api) mod, which you install the same way.
+1. Download the mod's `.jar` file for your server's mod loader and Minecraft version. Most Fabric mods also need the [Fabric API](https://modrinth.com/mod/fabric-api) mod, which you install the same way.
 
-2. Locate the `mods` folder in your Minecraft server's root file directory.
+2. Upload it to the `mods` folder in your Minecraft server's root file directory. When updating a mod, delete its old `.jar` file first, so there's only one version of each mod.
 
    <FileTree>
 
@@ -55,25 +51,19 @@ Some mods only run on the player's game, such as minimaps or shader mods. These 
 
    </FileTree>
 
-3. Upload the `mod.jar` file you downloaded to your Minecraft server's `mods` directory. When updating a mod, delete its old `.jar` file first, so there's only one version of each mod.
-
-4. Restart your Minecraft server, and you're done.
+3. Restart your Minecraft server.
 
 </Steps>
 
-Players joining your server need the same mods, in the same versions, installed in their own game. Server-only mods are the exception, and players can skip those.
-
 ## Configuring mods
-
 <Steps>
 
-1. Locate the `config` folder in your Minecraft server's root file directory.
+1. In the `config` folder, find the file named after the mod. It usually ends in `.toml` or `.json`, and the mod creates it the first time your server starts with the mod installed.
 
    <FileTree>
 
    - **config/**
-     - geese-mzing.toml mod specific configuration file
-     - hello-world.json mod specific configuration file
+     - geese-mzing.toml the mod's settings
    - libraries/
    - logs/
    - mods/
@@ -81,11 +71,9 @@ Players joining your server need the same mods, in the same versions, installed 
 
    </FileTree>
 
-2. Find the configuration file for the mod you installed. It's usually named after the mod, and ends in `.toml` or `.json`.
+2. Edit the file.
 
-3. Edit the contents of the configuration file.
-
-4. Restart your Minecraft server, and you're done. Congrats.
+3. Restart your Minecraft server.
 
 </Steps>
 

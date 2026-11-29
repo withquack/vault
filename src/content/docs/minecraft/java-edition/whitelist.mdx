@@ -1,6 +1,6 @@
 ---
 title: Setting Up a Whitelist
-description: Learn how to make sure only the players you choose can join your Minecraft server.
+description: Make sure only the players you choose can join your Minecraft server.
 summary: Choose exactly who can join your server
 sidebar:
   order: 4
@@ -8,13 +8,9 @@ head:
   - tag: title
     content: QuackHost / Setting Up a Whitelist
 ---
-import { FileTree, Steps } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
-A whitelist is a list of the players who are allowed to join your Minecraft server.
-
-Once it's turned on, anyone who isn't on the list gets turned away, even if they know your server's address. It's the easiest way to keep your server just for you and your friends.
-
-In this guide we'll walk you through turning on the whitelist, managing who's on it, and editing the whitelist file directly.
+A whitelist is the list of players who are allowed to join your Minecraft server. Once it's turned on, everyone else is turned away, even if they know your server's address.
 
 ## Turning on the whitelist
 <Steps>
@@ -28,20 +24,18 @@ In this guide we'll walk you through turning on the whitelist, managing who's on
    whitelist add FriendName
    ```
 
-3. Turn on the whitelist.
+3. Turn on the whitelist. From now on, only players on it can join.
 
    ```
    whitelist on
    ```
-
-4. That's it, you're done. Only players on the whitelist can join from now on.
 
 </Steps>
 
 Server operators can always join, even if they aren't on the whitelist.
 
 ## Managing the whitelist
-You can manage the whitelist at any time with the commands below. In-game, put a `/` in front of each command.
+Run these commands in your Minecraft server's console. In-game, put a `/` in front of each one.
 
 | Command | What it does |
 | --- | --- |
@@ -55,18 +49,7 @@ You can manage the whitelist at any time with the commands below. In-game, put a
 Taking a player off the whitelist doesn't kick them if they're online. They just can't join again once they leave. To have players kicked as soon as they're taken off the whitelist, stop your server, set `enforce-whitelist=true` in `server.properties`, and start it again.
 
 ## Editing the whitelist file
-The whitelist is saved in `whitelist.json`, in your Minecraft server's root file directory.
-
-<FileTree>
-
-- logs/
-- world/
-- server.properties `white-list` and `enforce-whitelist` settings
-- **whitelist.json** players on the whitelist
-
-</FileTree>
-
-Every player on the list has an entry with their name and the unique ID (UUID) of their Minecraft account.
+The whitelist is saved in `whitelist.json`, in your Minecraft server's root file directory. Every player on it has an entry with their name and the unique ID (UUID) of their Minecraft account.
 
 ```json title="whitelist.json"
 [
@@ -77,7 +60,7 @@ Every player on the list has an entry with their name and the unique ID (UUID) o
 ]
 ```
 
-Looking up UUIDs by hand is a hassle, so `whitelist add` is usually the easier way. If you do edit the file, run `whitelist reload` in your console afterwards to apply your changes.
+`whitelist add` looks up the UUID for you, so it's the easier way. If you do edit the file, run `whitelist reload` in your console afterwards to apply your changes.
 
 :::caution
 The whitelist recognizes players by their Minecraft account, which only works while `online-mode=true` is set in `server.properties`. That's the default, so leave it on. With online mode off, anyone can join using the name of a player on your whitelist.

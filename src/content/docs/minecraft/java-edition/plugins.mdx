@@ -1,6 +1,6 @@
 ---
 title: Installing Custom Plugins
-description: Learn how to install, configure, and manage plugins on your Minecraft server.
+description: Install, update and configure plugins on your Paper or Spigot Minecraft server.
 summary: Add new features to your Paper or Spigot server
 sidebar:
   order: 1
@@ -10,67 +10,57 @@ head:
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
 
-Plugins are extensions for your Minecraft server made by third-party developers.
+Plugins add features to your Minecraft server, such as custom join and leave messages, anti-cheat systems and whole mini-games. They run on Paper and Spigot servers, and players don't have to install anything.
 
-They allow you to add new features and functionality to your Minecraft server, such as custom join and leave messages, anti-cheat systems, whole mini-games and much more.
-
-In this guide we'll walk you through finding, installing, and configuring plugins.
+:::note
+Fabric, NeoForge and Forge servers take mods, not plugins. Head over to [Installing Custom Mods](/minecraft/java-edition/mods/).
+:::
 
 ## Finding plugins
-You can find plugins for your Minecraft server by visiting one of the distribution platforms below.
-
 [Bukkit](https://dev.bukkit.org/bukkit-plugins) / [Spigot](https://www.spigotmc.org/resources/categories/spigot.4/) / [Hangar](https://hangar.papermc.io) / [Modrinth](https://modrinth.com/plugins)
 
-Make sure to check if your Minecraft server is compatible with the plugin you want to install first, by running `version` in your Minecraft server's console.
+Run `version` in your Minecraft server's console to see its server software and Minecraft version, and check that the plugin supports both before you download it.
 
 ## Installing and updating plugins
 <Steps>
 
-    1. Download the `plugin.jar` file(s) that you want to install to your Minecraft server.
+1. Download the plugin's `.jar` file.
 
-    2. Locate the `plugins` folder in your Minecraft server's root file directory.
-        <FileTree>
+2. Upload it to the `plugins` folder in your Minecraft server's root file directory. When updating a plugin, delete its old `.jar` file first, so there's only one version of each plugin.
 
-        - cache/
-        - config/
-        - logs/
-        - **plugins/**
-            - geese-mzing.jar plugin you uploaded
-        - world/
+   <FileTree>
 
-        </FileTree>
-    3. Upload the `plugin.jar` file you downloaded to your Minecraft server's `plugins` directory. When updating a plugin, delete its old `.jar` file first, so there's only one version of each plugin.
+   - config/
+   - logs/
+   - **plugins/**
+     - geese-mzing.jar plugin you uploaded
+   - world/
 
-    4. Restart your Minecraft server, and you're done.
+   </FileTree>
+
+3. Restart your Minecraft server.
 
 </Steps>
 
 ## Configuring plugins
-
 <Steps>
 
-    1. Locate the `plugins` folder in your Minecraft server's root file directory.
-        <FileTree>
+1. In the `plugins` folder, open the folder named after the plugin. The plugin creates it the first time your server starts with the plugin installed.
 
-        - cache/
-        - config/
-        - logs/
-        - **plugins/**
-            - geese-mzing/ plugin specific directory
-                - config.yml plugin specific configuration file
-            - hello-world/ plugin specific directory
-                - config.yml plugin specific configuration file
-            - geese-mzing.jar plugin you uploaded
-            - hello-world.jar plugin you uploaded
-        - world/
+   <FileTree>
 
-        </FileTree>
+   - config/
+   - logs/
+   - **plugins/**
+     - **geese-mzing/**
+       - config.yml the plugin's settings
+     - geese-mzing.jar
+   - world/
 
-    2. In your Minecraft server's `plugins` directory, find the folder for the plugin you installed. It's usually named after the plugin.
+   </FileTree>
 
-    3. Edit the contents of your `config.yml` configuration file.
+2. Edit `config.yml`.
 
-    4. Restart your Minecraft server, and you're done. Congrats.
-
+3. Restart your Minecraft server.
 
 </Steps>
