@@ -17,6 +17,7 @@
  */
 import Search from '@astrojs/starlight/components/Search.astro';
 import GooseAvatar from './GooseAvatar.astro';
+import FlyHome from './FlyHome.astro';
 import Logo from './Logo.astro';
 import { account, home } from './site';
 
@@ -52,6 +53,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 	<div class="qv-search"><Search /></div>
 
 	<div class="qv-end">
+		<FlyHome />
 
 		<div class="qv-account">
 			<button

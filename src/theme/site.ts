@@ -10,6 +10,9 @@ import java from './art/java.svg?url';
 /** Where the name in the navbar leads: the list of every guide. */
 export const home = '/';
 
+/** quack.host, the front of the site: where "Fly home" leads. */
+export const landing = 'https://quack.host';
+
 /**
  * The account menu: the two places to sign in, what each is for, and the
  * single key that opens it. The same as on quack.host.

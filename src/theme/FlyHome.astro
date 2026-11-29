@@ -1,0 +1,68 @@
+---
+/**
+ * "Fly home": the way from QuackVault back to quack.host. GooseQuack in
+ * flight on a tile of sky, drawn square by square like the goose on the
+ * account button beside it, and heading left, towards the front of the
+ * site. Pointed at, the wings come down: one beat.
+ *
+ * On a narrow screen the tile stands alone, and the link says where it
+ * goes to a screen reader.
+ */
+import { landing } from './site';
+---
+
+<a href={landing} class="qv-item qv-fly" aria-label="Fly home to quack.host">
+	<span class="qv-fly-words">Fly home</span>
+	<svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+		<rect width="16" height="16" fill="#00539a"></rect>
+		<path fill="#fff" d="M3 6h2v2H3zM5 7h2v1H5zM7 7h6v3H7zM13 7h1v1h-1z"></path>
+		<rect x="3" y="6" width="1" height="1" fill="#161616"></rect>
+		<rect x="1" y="7" width="2" height="1" fill="#ff9c20"></rect>
+		<rect x="12" y="10" width="2" height="1" fill="#ff9c20"></rect>
+		<path class="up" fill="#e0e0e0" d="M9 3h2v1H9zM8 4h3v3H8z"></path>
+		<path class="down" fill="#e0e0e0" d="M8 10h3v3H8zM9 13h2v1H9z"></path>
+	</svg>
+</a>
+
+<style>
+	.qv-fly {
+		gap: 0.75rem;
+		padding-inline: 0.5rem;
+	}
+
+	.qv-fly-words {
+		display: none;
+	}
+
+	svg {
+		flex: none;
+	}
+
+	.down,
+	.qv-fly:hover .up,
+	.qv-fly:focus-visible .up {
+		visibility: hidden;
+	}
+
+	.qv-fly:hover .down,
+	.qv-fly:focus-visible .down {
+		visibility: visible;
+	}
+
+	/* The narrowest phones have no room for it beside search and the account. */
+	@media (max-width: 22.49rem) {
+		a.qv-fly.qv-item {
+			display: none;
+		}
+	}
+
+	@media (min-width: 66rem) {
+		.qv-fly {
+			padding-inline: 0.75rem 0.5rem;
+		}
+
+		.qv-fly-words {
+			display: inline;
+		}
+	}
+</style>
