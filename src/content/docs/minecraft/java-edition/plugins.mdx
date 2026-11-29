@@ -1,13 +1,14 @@
 ---
 title: Installing Custom Plugins
 description: Learn how to install, configure, and manage plugins on your Minecraft server.
+summary: Add new features to your Paper or Spigot server
+sidebar:
+  order: 1
 head:
   - tag: title
     content: QuackVault / Installing Custom Plugins
 ---
-import { FileTree } from '@astrojs/starlight/components';
-import { Steps } from '@astrojs/starlight/components';
-
+import { FileTree, Steps } from '@astrojs/starlight/components';
 
 Plugins are extensions for your Minecraft server made by third-party developers.
 
@@ -15,14 +16,14 @@ They allow you to add new features and functionality to your Minecraft server, s
 
 In this guide we'll walk you through finding, installing, and configuring plugins.
 
-### Finding Plugins
+## Finding Plugins
 You can find plugins for your Minecraft server by visiting one of the distribution platforms below.
 
 [Bukkit](https://dev.bukkit.org/bukkit-plugins) / [Spigot](https://www.spigotmc.org/resources/categories/spigot.4/) / [Hangar](https://hangar.papermc.io) / [Modrinth](https://modrinth.com/plugins)
 
 Make sure to check if your Minecraft server is compatible with the plugin you want to install first, by running `version` in your Minecraft server's console.
 
-### Installing and Updating Plugins
+## Installing and Updating Plugins
 <Steps>
 
     1. Download the `plugin.jar` file(s) that you want to install to your Minecraft server.
@@ -36,17 +37,15 @@ Make sure to check if your Minecraft server is compatible with the plugin you wa
         - **plugins/**
             - geese-mzing.jar plugin you uploaded
         - world/
-        - world_nether/
-        - world_the_end/
 
         </FileTree>
-    3. Upload the `plugin.jar` file you downloaded to your Minecraft server's `plugins` directory.
+    3. Upload the `plugin.jar` file you downloaded to your Minecraft server's `plugins` directory. When updating a plugin, delete its old `.jar` file first, so there's only one version of each plugin.
 
     4. Restart your Minecraft server, and you're done.
 
 </Steps>
 
-### Configuring Plugins
+## Configuring Plugins
 
 <Steps>
 
@@ -64,8 +63,6 @@ Make sure to check if your Minecraft server is compatible with the plugin you wa
             - geese-mzing.jar plugin you uploaded
             - hello-world.jar plugin you uploaded
         - world/
-        - world_nether/
-        - world_the_end/
 
         </FileTree>
 

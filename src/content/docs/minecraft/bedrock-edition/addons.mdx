@@ -1,6 +1,9 @@
 ---
 title: Installing Add-Ons
 description: Learn how to install behavior packs and resource packs on your Bedrock Edition server.
+summary: Add behavior packs and resource packs to your server
+sidebar:
+  order: 1
 head:
   - tag: title
     content: QuackVault / Installing Add-Ons
@@ -13,14 +16,14 @@ They allow you to add new features and content to your Minecraft server, such as
 
 In this guide we'll walk you through finding, unpacking, and installing add-ons.
 
-### Finding Add-Ons
+## Finding Add-Ons
 You can find add-ons for your Minecraft server by visiting one of the distribution platforms below.
 
 [MCPEDL](https://mcpedl.com) / [CurseForge](https://www.curseforge.com/minecraft-bedrock)
 
 Add-ons bought from the Minecraft Marketplace are locked to your account, and can't be installed on a server.
 
-### Unpacking Add-Ons
+## Unpacking Add-Ons
 An add-on is made of up to two packs:
 
 - A **behavior pack**, which changes how the game works.
@@ -30,7 +33,7 @@ Add-ons usually come as a `.mcaddon` or `.mcpack` file. Both are `.zip` files wi
 
 Each pack you end up with is a folder containing a `manifest.json` file. If its `modules` include `"type": "data"` or `"type": "script"`, it's a behavior pack. If they include `"type": "resources"`, it's a resource pack.
 
-### Installing Add-Ons
+## Installing Add-Ons
 <Steps>
 
 1. Stop your Minecraft server.

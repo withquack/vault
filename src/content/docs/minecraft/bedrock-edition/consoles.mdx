@@ -1,0 +1,59 @@
+---
+title: Joining From a Console
+description: Learn how players on Xbox, PlayStation and Nintendo Switch can join your Bedrock Edition server with BedrockConnect.
+summary: Get players on Xbox, PlayStation and Nintendo Switch onto your server
+sidebar:
+  order: 3
+head:
+  - tag: title
+    content: QuackVault / Joining From a Console
+---
+import { Steps } from '@astrojs/starlight/components';
+
+Minecraft on Xbox, PlayStation and Nintendo Switch has no button for adding a server by its address. Its **Servers** tab only lists a handful of featured servers.
+
+[BedrockConnect](https://github.com/Pugmatt/BedrockConnect) is a free service run by volunteers that gets around this. Once a console looks up addresses through BedrockConnect, joining a featured server opens a list where you can type in any server's address instead, including yours.
+
+In this guide we'll walk you through changing a console's DNS settings and joining your server. Every player on a console does this once, on their own console.
+
+:::note
+Players on Windows, phones and tablets don't need any of this. They add your server at the bottom of the **Servers** tab.
+:::
+
+## Changing the DNS Settings
+<Steps>
+
+1. Open the console's DNS settings and switch them to **Manual**.
+
+   - **Xbox:** Settings, General, Network settings, Advanced settings, DNS settings.
+   - **Nintendo Switch:** System Settings, Internet, Internet Settings, your network, Change Settings, DNS Settings.
+   - **PlayStation 5:** Settings, Network, Settings, Set Up Internet Connection, Advanced Settings, DNS Settings.
+   - **PlayStation 4:** Settings, Network, Set Up Internet Connection, then choose **Custom** and leave every other setting as it is until you reach DNS Settings.
+
+2. Enter BedrockConnect's addresses for your console.
+
+   | Console | Primary DNS | Secondary DNS |
+   | --- | --- | --- |
+   | Xbox, Nintendo Switch | `104.238.130.180` | `8.8.8.8` |
+   | PlayStation 4, PlayStation 5 | `45.55.68.52` | `8.8.8.8` |
+
+3. Save the settings and let the console test its connection.
+
+</Steps>
+
+To undo this later, switch the console's DNS settings back to **Automatic**.
+
+## Joining Your Server
+<Steps>
+
+1. Open Minecraft and go to the **Servers** tab.
+
+2. Join Mineville, Lifeboat, Enchanted, Galaxite or The Hive. Instead of that server, BedrockConnect's server list opens.
+
+3. Select **Connect to a Server** and enter your server's address under **Server Address**, without the port. If your address ends in a colon and a number, that number is the port, and it goes under **Server Port**. Otherwise, leave **Server Port** as `19132`.
+
+4. Turn on **Add to server list**, so your server is in the list the next time, then connect.
+
+</Steps>
+
+If the server list doesn't open, check the DNS addresses for typos first. BedrockConnect's [troubleshooting page](https://github.com/Pugmatt/BedrockConnect/wiki/Troubleshooting) covers the rest.
