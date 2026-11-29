@@ -47,7 +47,7 @@ Your server needs to run the same Minecraft version as your world, or a newer on
 
 1. Stop your Minecraft server. Changing worlds while the server is running can corrupt them.
 
-2. Upload your world folder to your Minecraft server's root file directory. QuackPlane's file manager can't upload folders, so zip your world folder first, upload the `.zip` file, then right-click it and select **Unarchive**. Delete the `.zip` file once it's unpacked. You can also upload the folder as-is over SFTP.
+2. Upload your world folder to your Minecraft server's root file directory. QuackPlane's file manager can't upload folders, so zip your world folder first, upload the `.zip` file, then right-click it and select **Unarchive**. Delete the `.zip` file once it's unpacked. If your world is too big for the file manager, or you'd rather skip zipping it, upload the folder as-is over SFTP instead.
 
    <FileTree>
 
@@ -73,4 +73,4 @@ Your server needs to run the same Minecraft version as your world, or a newer on
 
 Your server's previous world stays in its `world` folder, so you can switch back by changing `level-name` again. Delete it once you're sure you don't need it anymore.
 
-On Spigot servers, and on Paper servers running Minecraft 1.21.11 or older, the Nether and the End are kept in separate `quackcraft_nether` and `quackcraft_the_end` folders. The server creates them from your world the first time it loads.
+On Spigot servers, and on Paper servers running Minecraft 1.21.11 or older, the Nether and the End are kept in separate `quackcraft_nether` and `quackcraft_the_end` folders. The server creates them from your world the first time it loads. If you're uploading a backup from one of these servers to a Spigot or Paper server, upload its Nether and End folders next to your world folder too, named `quackcraft_nether` and `quackcraft_the_end`. Otherwise, your server generates a new Nether and End.

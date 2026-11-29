@@ -26,7 +26,7 @@ An add-on is made of up to two packs:
 - A **behavior pack**, which changes how the game works.
 - A **resource pack**, which changes how the game looks and sounds.
 
-Add-ons usually come as a `.mcaddon` or `.mcpack` file. Both are `.zip` files with a different name, so rename them to end in `.zip` and extract them. A `.mcaddon` file contains one or more `.mcpack` files, which you extract the same way.
+Add-ons usually come as a `.mcaddon` or `.mcpack` file. Both are `.zip` files with a different name, so rename them to end in `.zip` and extract them. On Windows, turn on **File name extensions** in File Explorer's **View** menu first, so you can see and change the file's ending. A `.mcaddon` file contains one or more packs. If they're `.mcpack` files, extract them the same way.
 
 Each pack you end up with is a folder containing a `manifest.json` file. If its `modules` include `"type": "data"` or `"type": "script"`, it's a behavior pack. If they include `"type": "resources"`, it's a resource pack.
 
