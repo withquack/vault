@@ -29,11 +29,11 @@ An API key lets your own code, such as a Discord bot or a script, do what you do
 To stop a key working, delete it from the list of your keys on the same page.
 
 :::caution
-Anyone with your key can do everything your account can, so keep it out of code you share, such as a public GitHub repository. If it gets out, delete it and create a new one.
+Whoever has your key can act as you, so keep it out of code you share, such as a public GitHub repository. If it gets out, delete it and create a new one.
 :::
 
 ## Sending a request
-Send the key with every request in an `Authorization` header, and `Accept: application/json`, so that a request QuackPlane refuses is answered in JSON, saying why, rather than with its login page. This lists your servers:
+Every request takes two headers: `Authorization`, with your key after `Bearer`, and `Accept: application/json`. Without the second, QuackPlane answers a request it refuses with a web page, such as its login page, instead of JSON saying why. This lists your servers:
 
 ```sh frame="none"
 curl https://plane.quack.host/api/client \
@@ -42,13 +42,13 @@ curl https://plane.quack.host/api/client \
 ```
 
 ## Controlling your server
-Each request below goes to your server's address, followed by the request's path, such as `/power`. Your server's address ends in its ID, the `identifier` in the list of your servers, which QuackPlane also shows on your server's **Settings** page:
+Each request below adds its path, such as `/power`, to this address, which ends in your server's ID:
 
 ```
 https://plane.quack.host/api/client/servers/1a2b3c4d
 ```
 
-Send a body as JSON, with `Content-Type: application/json`.
+The ID is the `identifier` in the list of your servers, and QuackPlane shows it as **ID** on your server's **Settings** page too. Send a body as JSON, with `Content-Type: application/json`.
 
 <Rows>
 
@@ -58,7 +58,7 @@ Send a body as JSON, with `Content-Type: application/json`.
 | `POST /power` | Starts, stops or restarts your server: send `{"signal": "start"}`, `"stop"` or `"restart"`. `"kill"` stops it at once, losing whatever it hasn't saved. |
 | `POST /command` | Runs a command on your server's console: send `{"command": "say Hello"}`. Your server has to be running. |
 | `GET /backups` | Lists your server's backups. |
-| `POST /backups` | Takes a backup, named as you send it, such as `{"name": "Before the update"}`, or by the date and time. It's refused once your server has as many backups as it keeps. |
+| `POST /backups` | Takes a backup, named by `{"name": "Before the update"}`, or by the date and time if you send no name. It's refused once your server has as many backups as it keeps. |
 
 </Rows>
 
