@@ -24,10 +24,11 @@ export default defineConfig({
           },
         },
       ],
-      // One group for each thing to host, named as on quack.host. A guide
-      // is a file in the group's folder; it is listed without being added
-      // here. The folder's index.mdx is the page its name leads to. Give a
-      // new folder its picture and colour in src/theme/site.ts.
+      // One group for each thing to host, named as on quack.host, and last
+      // QuackPlane, for what every server does the same way. A guide is a
+      // file in the group's folder; it is listed without being added here.
+      // The folder's index.mdx is the page its name leads to. Give a new
+      // folder its picture and colour in src/theme/site.ts.
       sidebar: [
         {
           label: "Minecraft: Java Edition",
@@ -40,6 +41,10 @@ export default defineConfig({
         {
           label: "Hytale",
           items: [{ autogenerate: { directory: "hytale" } }],
+        },
+        {
+          label: "QuackPlane",
+          items: [{ autogenerate: { directory: "quackplane" } }],
         },
       ],
     }),

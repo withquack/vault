@@ -1,0 +1,75 @@
+---
+title: Using the QuackPlane API
+description: Start, stop and run commands on your QuackHost server from your own code, such as a Discord bot or a script.
+summary: Control your server from your own code
+sidebar:
+  order: 1
+head:
+  - tag: title
+    content: QuackHost / Using the QuackPlane API
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
+
+An API key lets your own code, such as a Discord bot or a script, do what you do in QuackPlane: start and stop your server, run commands on its console and take backups. The key acts as your account, so it can do everything you can, on every server you can open in QuackPlane.
+
+## Creating an API key
+<Steps>
+
+1. In QuackPlane, select **API keys** in the list on the left.
+
+2. Under **Description**, say what will use the key, such as `Discord bot`, so you can tell your keys apart later.
+
+3. If your code always runs from the same IP address, enter it under **Allowed IPs** and press Enter. The key then works only from there. Leave it empty to use the key from anywhere.
+
+4. Select **Create**, and copy the key from the message that appears. It starts with `pacc_`, and QuackPlane shows it only this once.
+
+</Steps>
+
+To stop a key working, delete it from the list of your keys on the same page.
+
+:::caution
+Anyone with your key can do everything your account can, so keep it out of code you share, such as a public GitHub repository. If it gets out, delete it and create a new one.
+:::
+
+## Sending a request
+Send the key with every request in an `Authorization` header, and `Accept: application/json`, so that a request QuackPlane refuses is answered in JSON, saying why, rather than with its login page. This lists your servers:
+
+```sh frame="none"
+curl https://plane.quack.host/api/client \
+  -H "Authorization: Bearer pacc_YourKey" \
+  -H "Accept: application/json"
+```
+
+## Controlling your server
+Each request below goes to your server's address, followed by the request's path, such as `/power`. Your server's address ends in its ID, the `identifier` in the list of your servers, which QuackPlane also shows on your server's **Settings** page:
+
+```
+https://plane.quack.host/api/client/servers/1a2b3c4d
+```
+
+Send a body as JSON, with `Content-Type: application/json`.
+
+<Rows>
+
+| Request | |
+| --- | --- |
+| `GET /resources` | Your server's state in `current_state`, such as `running` or `offline`, and the memory, CPU and disk it's using. |
+| `POST /power` | Starts, stops or restarts your server: send `{"signal": "start"}`, `"stop"` or `"restart"`. `"kill"` stops it at once, losing whatever it hasn't saved. |
+| `POST /command` | Runs a command on your server's console: send `{"command": "say Hello"}`. Your server has to be running. |
+| `GET /backups` | Lists your server's backups. |
+| `POST /backups` | Takes a backup, named as you send it, such as `{"name": "Before the update"}`, or by the date and time. It's refused once your server has as many backups as it keeps. |
+
+</Rows>
+
+This restarts the server with the ID `1a2b3c4d`:
+
+```sh frame="none"
+curl -H "Authorization: Bearer pacc_YourKey" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"signal": "restart"}' \
+  https://plane.quack.host/api/client/servers/1a2b3c4d/power
+```
+
+QuackPlane lists every request it takes, such as for files and schedules, at [plane.quack.host/docs/api/client](https://plane.quack.host/docs/api/client), while you're logged in.
