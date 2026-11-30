@@ -25,7 +25,11 @@ import { landing } from './site';
 </a>
 
 <style>
-	.qv-fly {
+	/*
+	 * Written as a.qv-fly so its padding outweighs the header's rule for
+	 * every item, which has the same scoped weight as .qv-fly and comes later.
+	 */
+	a.qv-fly {
 		gap: 0.75rem;
 		padding-inline: 0.5rem;
 	}
@@ -57,7 +61,7 @@ import { landing } from './site';
 	}
 
 	@media (min-width: 66rem) {
-		.qv-fly {
+		a.qv-fly {
 			padding-inline: 0.75rem 0.5rem;
 		}
 
