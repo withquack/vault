@@ -13,7 +13,7 @@ import { FileTree, Steps } from '@astrojs/starlight/components';
 Plugins add features to your Minecraft server, such as custom join and leave messages, anti-cheat systems and whole mini-games. They run on Paper and Spigot servers, and players don't have to install anything.
 
 :::note
-Fabric, NeoForge and Forge servers take mods, not plugins. Head over to [Installing Custom Mods](/minecraft/java-edition/mods/).
+Fabric, NeoForge and Forge servers take mods, not plugins. See [Installing Custom Mods](/minecraft/java-edition/mods/).
 :::
 
 ## Finding plugins
@@ -26,7 +26,7 @@ Run `version` in your Minecraft server's console to see its server software and 
 
 1. Download the plugin's `.jar` file.
 
-2. Upload it to the `plugins` folder in your Minecraft server's root file directory. When updating a plugin, delete its old `.jar` file first, so there's only one version of each plugin.
+2. On QuackPlane's **Files** page, open the `plugins` folder and upload the `.jar` file. When updating a plugin, delete its old `.jar` file first, so there's only one version of each plugin.
 
    <FileTree>
 
@@ -39,6 +39,8 @@ Run `version` in your Minecraft server's console to see its server software and 
    </FileTree>
 
 3. Restart your Minecraft server.
+
+4. Run `plugins` on your server's **Console** page. A plugin that's missing from the list, or listed in red, didn't start, and the console's output from when the server started says why.
 
 </Steps>
 

@@ -1,0 +1,46 @@
+---
+title: Changing the Minecraft Version
+description: Update your Minecraft server to a new version of Minecraft, or keep it on the version you choose.
+summary: Update to a new Minecraft version, or stay on one
+sidebar:
+  order: 7
+head:
+  - tag: title
+    content: QuackHost / Changing the Minecraft Version
+---
+import { Steps } from '@astrojs/starlight/components';
+
+QuackPlane downloads your Minecraft server's version when it installs the server, so changing the version is a setting and a reinstall. Your worlds, plugins, mods and settings stay where they are.
+
+:::caution
+A world opened on a newer version of Minecraft can't be opened on an older one again. Before you update, check that each of your plugins or mods has a version for the Minecraft version you're moving to.
+:::
+
+## Changing the version
+<Steps>
+
+1. [Take a backup](/quackplane/backups/) of your server.
+
+2. On QuackPlane's **Startup** page, set **Minecraft Version** to the version you want, such as `1.21.11`. On vanilla servers it's called **Server Version**. With `latest`, your server gets the newest version each time it's reinstalled.
+
+   On Forge and NeoForge servers, also empty **Forge Version** or **NeoForge Version** if there's a version in it, as that overrides **Minecraft Version**.
+
+3. On the same page, set **Docker Image** to the Java version your Minecraft version needs.
+
+   | Minecraft version | Docker Image |
+   | --- | --- |
+   | 26.1 and newer | Java 25 |
+   | 1.20.5 to 1.21.11 | Java 21 |
+   | 1.18 to 1.20.4 | Java 17 |
+   | 1.17 | Java 16 |
+   | 1.16.5 and older | Java 8 |
+
+4. On the **Settings** page, select **Reinstall Server**, then **Reinstall** and **Yes, Reinstall**.
+
+5. Replace your plugins or mods with their versions for the new Minecraft version, as in [Installing Custom Plugins](/minecraft/java-edition/plugins/) or [Installing Custom Mods](/minecraft/java-edition/mods/).
+
+6. Start your Minecraft server.
+
+</Steps>
+
+If your server stops with a Java error, QuackPlane shows **Unsupported Java Version**. Pick the image the table above gives for your Minecraft version, and select **Update Docker Image**.

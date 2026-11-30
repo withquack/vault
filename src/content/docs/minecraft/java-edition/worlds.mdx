@@ -37,10 +37,10 @@ Each folder in there is one of your worlds. If you downloaded a map, it usually 
 
 </FileTree>
 
-Worlds from before Minecraft 26.1 have `region/`, `DIM-1/` and `DIM1/` folders instead of `dimensions/`. That's fine, as your server upgrades them the first time it loads them, which can make that first start take a little longer.
+Worlds from before Minecraft 26.1 have `region/`, `DIM-1/` and `DIM1/` folders instead of `dimensions/`. Your server upgrades them the first time it loads them, which makes that start take longer.
 
 :::caution
-Your server needs to run the same Minecraft version as your world, or a newer one. Once a world has been opened on a newer version it's upgraded, and it can't be opened on older versions anymore. Keep a copy of your world before uploading it.
+Your server needs to run your world's Minecraft version, or a newer one. A newer one upgrades the world for good, and older versions can't open it again. To choose your server's version, see [Changing the Minecraft Version](/minecraft/java-edition/version/).
 :::
 
 ## Uploading your world
@@ -48,7 +48,7 @@ Your server needs to run the same Minecraft version as your world, or a newer on
 
 1. Stop your Minecraft server. Changing worlds while the server is running can corrupt them.
 
-2. Upload your world folder to your Minecraft server's root file directory. QuackPlane's file manager can't upload folders, so zip your world folder first, upload the `.zip` file, then right-click it and select **Unarchive**. Delete the `.zip` file once it's unpacked. If your world is too big for the file manager, or you'd rather skip zipping it, upload the folder as-is over SFTP instead.
+2. If your world folder's name has spaces in it, rename it without them. Then open QuackPlane's **Files** page, which starts in your server's root file directory, and drag your world folder onto the page. Dragging uploads the folder with everything in it; the upload button takes files, not folders.
 
    <FileTree>
 
@@ -62,7 +62,7 @@ Your server needs to run the same Minecraft version as your world, or a newer on
 
    </FileTree>
 
-3. Open `server.properties` and set `level-name` to the name of your world folder. Avoid spaces in the folder name.
+3. Open `server.properties` and set `level-name` to the name of your world folder.
 
    ```properties
    level-name=quackcraft
@@ -74,4 +74,12 @@ Your server needs to run the same Minecraft version as your world, or a newer on
 
 Your server's previous world stays in its `world` folder, so you can switch back by changing `level-name` again. Delete it once you're sure you don't need it anymore.
 
-On Spigot servers, and on Paper servers running Minecraft 1.21.11 or older, the Nether and the End are kept in separate `quackcraft_nether` and `quackcraft_the_end` folders. The server creates them from your world the first time it loads. If you're uploading a backup from one of these servers to a Spigot or Paper server, upload its Nether and End folders next to your world folder too, named `quackcraft_nether` and `quackcraft_the_end`. Otherwise, your server generates a new Nether and End.
+## Moving a world from another server
+A backup from a Spigot server, or from a Paper server on Minecraft 1.21.11 or older, keeps the Nether and the End outside the world folder, in folders named after it.
+
+| Going to | What to do |
+| --- | --- |
+| Spigot or Paper | Upload `quackcraft_nether` and `quackcraft_the_end` beside your world folder. If you renamed your world folder, give them its new name too. Without them, your server makes a new Nether and End. |
+| Vanilla, Fabric, NeoForge or Forge | Before you upload your world, move the `DIM-1` folder out of `quackcraft_nether`, and the `DIM1` folder out of `quackcraft_the_end`, into your world folder. |
+
+A Spigot backup from Minecraft 26.1 or newer can't go onto Paper as it is. [Paper's migration guide](https://docs.papermc.io/paper/migration/) explains what to do instead.

@@ -1,0 +1,42 @@
+---
+title: Making a Player an Operator
+description: Let yourself or another player use server commands in-game on your Minecraft server.
+summary: Let a player use commands in-game
+sidebar:
+  order: 6
+head:
+  - tag: title
+    content: QuackHost / Making a Player an Operator
+---
+import { Steps } from '@astrojs/starlight/components';
+
+An operator can run server commands in-game, such as `/gamemode`, `/tp` and `/ban`, and can always join, even when the [whitelist](/minecraft/java-edition/whitelist/) is on. Your Minecraft server's console runs every command without being an operator.
+
+## Making a player an operator
+<Steps>
+
+1. Open your server's **Console** page in QuackPlane.
+
+2. Run `op` with the player's name. They don't need to be online, or to have joined your server before.
+
+   ```
+   op YourName
+   ```
+
+</Steps>
+
+To take it away again, run `deop` with their name.
+
+Once your server has an operator, players who aren't one can't build within 16 blocks of the world's spawn point. [`spawn-protection`](/minecraft/java-edition/settings/) sets that distance, and `0` turns it off.
+
+## Choosing what operators can do
+Operators get level 4 by default, which runs every command. To give new operators less, stop your server, set `op-permission-level` in `server.properties` to a lower level, and start it again.
+
+| Level | What an operator can do |
+| --- | --- |
+| 1 | Build inside spawn protection. |
+| 2 | Also use cheat commands, such as `/gamemode`, `/give`, `/tp` and `/gamerule`. |
+| 3 | Also use moderation commands, such as `/kick`, `/ban` and `/op`. |
+| 4 | Every command, including `/stop`. |
+
+Each operator's level is kept in `ops.json`, in your Minecraft server's root file directory, so operators you made before keep theirs. To change one player's level, stop your server, change their `level` there, and start it again.

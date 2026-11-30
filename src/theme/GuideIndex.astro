@@ -68,7 +68,7 @@ const groups = Astro.locals.starlightRoute.sidebar
 						</div>
 					)
 				) : group.page ? (
-					<a class="qv-head" href={group.page}>
+					<a class:list={['qv-head', !group.host && 'qv-plain']} href={group.page}>
 						{group.host && (
 							<img src={group.host.art} alt="" width="250" height="260" decoding="async" />
 						)}
@@ -113,7 +113,11 @@ const groups = Astro.locals.starlightRoute.sidebar
 	}
 
 	section {
-		--tone: var(--qv-layer-2);
+		/*
+		 * A group with no colour of its own takes Carbon's Gray 80: a tone
+		 * like the others, dark in both themes, so white text holds on it.
+		 */
+		--tone: #393939;
 
 		display: flex;
 		flex-direction: column;
@@ -154,6 +158,19 @@ const groups = Astro.locals.starlightRoute.sidebar
 	a.qv-head:focus-visible {
 		outline: 2px solid #ffffff;
 		outline-offset: -2px;
+	}
+
+	/*
+	 * A tile with no picture, such as QuackPlane's, which is not a thing to
+	 * host: its name sits low, on the line its neighbour's name sits on
+	 * under that one's picture, with the arrow under it as there.
+	 */
+	a.qv-plain h2 {
+		margin-top: auto;
+	}
+
+	a.qv-plain > svg {
+		margin-top: 0;
 	}
 
 	img {

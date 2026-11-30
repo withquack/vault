@@ -1,17 +1,17 @@
 ---
 /**
- * The end of every guide: where to go when the guide did not get you
- * there. The home page says the same in its opening lines, and the "not
- * found" page has nothing to be stuck on, so those two go without it.
+ * The end of every guide, and of the home page under the list of them:
+ * where to go when the guides did not get you there. The "not found" page
+ * has nothing to be stuck on, so it goes without.
  */
 import { discord } from './site';
 
 const { id } = Astro.locals.starlightRoute.entry;
-const isGuide = id !== '' && id !== 'index' && id !== '404';
+const shown = id !== '404';
 ---
 
 {
-	isGuide && (
+	shown && (
 		<footer class="not-content">
 			<p>
 				Stuck on something? Ask our <a href={discord}>Discord flock</a>, where fellow server

@@ -15,15 +15,15 @@ Mods add new content to Minecraft itself, such as blocks, items, creatures and d
 Unlike plugins, mods also have to be installed by every player who joins, in the same versions as on your server. Mods that only run on the server are the exception.
 
 :::note
-Paper and Spigot servers take plugins, not mods. Head over to [Installing Custom Plugins](/minecraft/java-edition/plugins/).
+Paper and Spigot servers take plugins, not mods. See [Installing Custom Plugins](/minecraft/java-edition/plugins/).
 :::
 
-## Choosing a mod loader
+## Mod loaders
 A mod is made for one mod loader and one Minecraft version, and only loads on a server running both. Each mod's download page lists them.
 
-- **Fabric**: lightweight and quick to update to new Minecraft versions.
-- **NeoForge**: a community fork of Forge, used by many newer content mods.
-- **Forge**: the original mod loader, with the biggest library of mods for older Minecraft versions.
+- **Fabric**: a light mod loader, often the first with mods for a new Minecraft version.
+- **NeoForge**: a fork of Forge from 2023, where many mods for newer versions moved.
+- **Forge**: the original mod loader, from 2011, with the most mods for Minecraft 1.20.1 and older.
 
 A mod made for Fabric won't load on Forge, and the other way around. The same goes for Forge and NeoForge on Minecraft 1.20.2 and newer.
 
@@ -37,7 +37,7 @@ Some mods only run on the player's game, such as minimaps or shader mods. These 
 
 1. Download the mod's `.jar` file for your server's mod loader and Minecraft version. Most Fabric mods also need the [Fabric API](https://modrinth.com/mod/fabric-api) mod, which you install the same way.
 
-2. Upload it to the `mods` folder in your Minecraft server's root file directory. When updating a mod, delete its old `.jar` file first, so there's only one version of each mod.
+2. On QuackPlane's **Files** page, open the `mods` folder and upload the `.jar` file. When updating a mod, delete its old `.jar` file first, so there's only one version of each mod.
 
    <FileTree>
 
@@ -45,7 +45,7 @@ Some mods only run on the player's game, such as minimaps or shader mods. These 
    - libraries/
    - logs/
    - **mods/**
-     - fabric-api.jar needed by most Fabric mods
+     - fabric-api.jar
      - geese-mzing.jar mod you uploaded
    - world/
 
@@ -54,6 +54,8 @@ Some mods only run on the player's game, such as minimaps or shader mods. These 
 3. Restart your Minecraft server.
 
 </Steps>
+
+If your server doesn't start after adding a mod, its console names the mod and what it's missing, such as another mod it needs or a different Minecraft version.
 
 ## Configuring mods
 <Steps>
@@ -78,5 +80,5 @@ Some mods only run on the player's game, such as minimaps or shader mods. These 
 </Steps>
 
 :::tip
-Some Forge and NeoForge mods keep their settings per world instead, in the `world/serverconfig/` folder.
+On Forge, some mods keep their settings per world instead, in `world/serverconfig/`. NeoForge keeps those in `config/` with the rest, in files ending in `-server.toml`, unless the world has its own copy in `world/serverconfig/`, which takes precedence.
 :::

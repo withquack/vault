@@ -13,21 +13,21 @@ import { FileTree, Steps } from '@astrojs/starlight/components';
 Your Minecraft server can load a world from your own Bedrock Edition game.
 
 :::note
-You can export worlds in Minecraft on Windows, phones and tablets. Consoles don't have the **Export World** button.
+Only Minecraft on Windows has the **Export World** button.
 :::
 
 ## Exporting your world
 <Steps>
 
-1. In Minecraft, go to your list of worlds and select the pencil icon next to the world you want to upload.
+1. In Minecraft on Windows, go to your list of worlds and select the pencil icon next to the world you want to upload.
 
-2. Select **Export World**. Depending on your version of Minecraft, it's either at the bottom of the **Game** settings, or under **File management** in the **General** settings. This saves your world as a `.mcworld` file.
+2. Select **Export World**, under **File management** in the **General** settings. This saves your world as a `.mcworld` file.
 
-3. A `.mcworld` file is a `.zip` file with a different name. Rename it to end in `.zip`. On Windows, turn on **File name extensions** in File Explorer's **View** menu first, so you can see and change the file's ending.
+3. A `.mcworld` file is a `.zip` file with a different name. In File Explorer's **View** menu, turn on **File name extensions**, so you can see and change the file's ending. Rename the file to end in `.zip`, then right-click it and select **Extract All**. This gives you a folder named after the file, with your world inside.
 
    <FileTree>
 
-   - **quackcraft.zip** your world
+   - **quackcraft/** your world folder
      - db/
      - level.dat
      - levelname.txt
@@ -40,15 +40,16 @@ You can export worlds in Minecraft on Windows, phones and tablets. Consoles don'
 ## Uploading your world
 <Steps>
 
-1. Stop your Minecraft server. Replacing a world while the server is running can corrupt it, and the server saves over your upload when it shuts down.
+1. Stop your Minecraft server. Changing worlds while the server is running can corrupt them.
 
-2. In the `worlds` folder in your Minecraft server's root file directory, create a new folder for your world, such as `quackcraft`. QuackPlane's file manager can't upload folders, so upload your world's `.zip` file into the new folder, right-click it and select **Unarchive**, then delete the `.zip` file. If your world is too big for the file manager, extract the `.zip` file on your own computer and upload what's inside it to the new folder over SFTP instead.
+2. On QuackPlane's **Files** page, open the `worlds` folder, and drag your world folder onto the page. Dragging uploads the folder with everything in it; the upload button takes files, not folders.
 
    <FileTree>
 
    - behavior_packs/
    - resource_packs/
    - **worlds/**
+     - default/ your server's first world
      - **quackcraft/** world you uploaded
        - db/
        - level.dat
@@ -57,14 +58,10 @@ You can export worlds in Minecraft on Windows, phones and tablets. Consoles don'
 
    </FileTree>
 
-3. Open `server.properties` and set `level-name` to the name of your world folder.
-
-   ```properties
-   level-name=quackcraft
-   ```
+3. On QuackPlane's **Startup** page, set **Choose World** to the name of your world folder. QuackPlane writes it into `server.properties` as `level-name` each time your server starts, so changing `level-name` in the file itself doesn't stick.
 
 4. Start your Minecraft server.
 
 </Steps>
 
-Your server's old world stays in the `worlds` folder. Delete it once you're sure you don't need it anymore.
+Your server's old world stays in the `worlds` folder, so you can switch back the same way. Delete it once you're sure you don't need it anymore.

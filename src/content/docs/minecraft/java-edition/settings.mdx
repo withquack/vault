@@ -1,0 +1,86 @@
+---
+title: Changing Server Settings
+description: Change your Minecraft server's difficulty, game mode, player limit, message of the day and game rules.
+summary: Change the difficulty, player limit, game rules and more
+sidebar:
+  order: 5
+head:
+  - tag: title
+    content: QuackHost / Changing Server Settings
+---
+import { Steps } from '@astrojs/starlight/components';
+
+Your Minecraft server's settings are in two places: `server.properties`, for the server itself, and game rules, for how its world plays.
+
+## Changing server.properties
+<Steps>
+
+1. Stop your Minecraft server.
+
+2. Open `server.properties` in your Minecraft server's root file directory, and change the settings you want. Each one is a line of `name=value`.
+
+   ```properties title="server.properties"
+   difficulty=hard
+   max-players=10
+   motd=Quackcraft: geese welcome
+   ```
+
+3. Start your Minecraft server.
+
+</Steps>
+
+QuackPlane sets `server-ip`, `server-port` and the query settings each time your server starts, so changes to those don't stick.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| `motd` | The line under your server's name in players' server lists. | `A Minecraft Server` |
+| `max-players` | How many players can be online at once. | `20` |
+| `difficulty` | `peaceful`, `easy`, `normal` or `hard`. | `easy` |
+| `gamemode` | The game mode new players start in: `survival`, `creative`, `adventure` or `spectator`. | `survival` |
+| `force-gamemode` | With `true`, every player is put in that game mode each time they join. | `false` |
+| `view-distance` | How far players can see, in chunks of 16 blocks. | `10` |
+| `simulation-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. | `10` |
+| `allow-flight` | With `true`, players who fly in survival aren't kicked. Mods and plugins that let players fly need it. | `false` |
+| `spawn-protection` | How many blocks around the world's spawn point only [operators](/minecraft/java-edition/operators/) can build in. | `16` |
+| `white-list` | Whether only players on the [whitelist](/minecraft/java-edition/whitelist/) can join. | `true` from 26.3, `false` before |
+
+If your server lags, lower `view-distance` and `simulation-distance` first.
+
+## Changing game rules
+Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an [operator](/minecraft/java-edition/operators/) puts a `/` in front.
+
+```
+gamerule keep_inventory true
+```
+
+| Rule | Before 1.21.11 | What it does | Default |
+| --- | --- | --- | --- |
+| `keep_inventory` | `keepInventory` | Players keep their items and experience when they die. | `false` |
+| `mob_griefing` | `mobGriefing` | Mobs change blocks: creepers blow holes, endermen pick blocks up. | `true` |
+| `pvp` | `pvp` | Players can hurt each other. | `true` |
+| `players_sleeping_percentage` | `playersSleepingPercentage` | How many of the players online, in percent, have to sleep to skip the night. | `100` |
+| `advance_time` | `doDaylightCycle` | Day turns into night. | `true` |
+| `advance_weather` | `doWeatherCycle` | The weather changes. | `true` |
+| `immediate_respawn` | `doImmediateRespawn` | Players respawn without the death screen. | `false` |
+| `spawn_phantoms` | `doInsomnia` | Phantoms come for players who haven't slept for three days. | `true` |
+| `show_death_messages` | `showDeathMessages` | Deaths are announced in chat. | `true` |
+
+Before Minecraft 1.21.9, PvP wasn't a game rule: it was set with `pvp` in `server.properties`.
+
+## Starting a new world
+<Steps>
+
+1. Stop your Minecraft server.
+
+2. In `server.properties`, set `level-name` to a name no folder in your server's root file directory has yet. To choose the new world's seed, set `level-seed` too.
+
+   ```properties title="server.properties"
+   level-name=quackcraft2
+   level-seed=goose
+   ```
+
+3. Start your Minecraft server. It makes the new world in a folder of that name.
+
+</Steps>
+
+Your old world stays in its folder, so you can switch back by changing `level-name` again.

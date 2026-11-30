@@ -1,0 +1,40 @@
+---
+title: Making a Player an Operator
+description: Let yourself or another player use server commands in-game on your Bedrock Edition server.
+summary: Let a player use commands in-game
+sidebar:
+  order: 6
+head:
+  - tag: title
+    content: QuackHost / Making a Player an Operator
+---
+import { Steps } from '@astrojs/starlight/components';
+
+An operator can run server commands in-game, such as `/kick` and `/gamerule`. Your Minecraft server's console runs every command without being an operator.
+
+## Making a player an operator
+<Steps>
+
+1. Have the player join your server. If your [allowlist](/minecraft/bedrock-edition/allowlist/) is on, add them to it first.
+
+2. On your server's **Console** page in QuackPlane, run `op` with their gamertag. Put a gamertag with a space in it in quotes.
+
+   ```
+   op YourGamertag
+   ```
+
+</Steps>
+
+To take it away again, run `deop` with their gamertag. Operators are saved in `permissions.json`, in your Minecraft server's root file directory.
+
+## Letting operators use cheats
+Commands such as `/gamemode`, `/give`, `/tp`, `/time` and `/weather` only work in-game while cheats are on. To turn them on, set **Allow cheats** to `true` on QuackPlane's **Startup** page and restart your server.
+
+## Choosing what new players can do
+`default-player-permission-level` in `server.properties` sets what players get the first time they join. Stop your server, change it, and start it again.
+
+| Level | What a player can do |
+| --- | --- |
+| `visitor` | Look around, but not build, break or use anything. |
+| `member` | Play normally. The default. |
+| `operator` | Everything an operator can, from their first visit. |

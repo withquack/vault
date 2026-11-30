@@ -23,16 +23,20 @@ An add-on is made of up to two packs:
 - A **behavior pack**, which changes how the game works.
 - A **resource pack**, which changes how the game looks and sounds.
 
-Add-ons usually come as a `.mcaddon` or `.mcpack` file. Both are `.zip` files with a different name, so rename them to end in `.zip` and extract them. On Windows, turn on **File name extensions** in File Explorer's **View** menu first, so you can see and change the file's ending. A `.mcaddon` file contains one or more packs. If they're `.mcpack` files, extract them the same way.
+Add-ons usually come as a `.mcaddon` or `.mcpack` file. Both are `.zip` files with a different name, so rename them to end in `.zip` and extract them. On Windows, to see and change a file's ending, turn on **File name extensions** in File Explorer's **View** menu. A `.mcaddon` file contains one or more packs. If they're `.mcpack` files, extract them the same way.
 
 Each pack you end up with is a folder containing a `manifest.json` file. If its `modules` include `"type": "data"` or `"type": "script"`, it's a behavior pack. If they include `"type": "resources"`, it's a resource pack.
 
 ## Installing add-ons
+:::note
+Many add-ons need experimental features turned on, which your Minecraft server can't do by itself. For those, turn them on for the world in Minecraft on Windows, under **Experiments** in the world settings, and [upload that world](/minecraft/bedrock-edition/worlds/) to your server before you start.
+:::
+
 <Steps>
 
 1. Stop your Minecraft server.
 
-2. Upload the behavior pack folder to the `behavior_packs` folder in your Minecraft server's root file directory, and the resource pack folder to the `resource_packs` folder. QuackPlane's file manager can't upload folders, so zip each pack folder first, upload the `.zip` files, then right-click each one and select **Unarchive**. Delete the `.zip` files once they're unpacked, and check that each `manifest.json` sits directly inside its pack folder. You can also upload the folders as-is over SFTP.
+2. On QuackPlane's **Files** page, open the `behavior_packs` folder, and drag your behavior pack's folder onto the page. Do the same with your resource pack's folder in `resource_packs`. Dragging uploads a folder with everything in it; the upload button takes files, not folders.
 
    <FileTree>
 
@@ -43,7 +47,7 @@ Each pack you end up with is a folder containing a `manifest.json` file. If its 
      - geese-mzing-rp/ resource pack you uploaded
        - manifest.json
    - worlds/
-     - quackcraft/ your world, named after `level-name`
+     - quackcraft/ your world, chosen on the Startup page
        - **world_behavior_packs.json**
        - **world_resource_packs.json**
    - server.properties
@@ -74,7 +78,7 @@ Each pack you end up with is a folder containing a `manifest.json` file. If its 
    ]
    ```
 
-   Installing more than one pack? Add an entry for each one, separated by a comma. Double-check your commas and brackets, as a mistake in this file stops your server from starting.
+   Installing more than one pack? Add an entry for each one, separated by a comma. Double-check your commas and brackets: a mistake in this file stops the packs from loading, or the server from starting.
 
 5. Do the same for your resource pack in `world_resource_packs.json`.
 
@@ -83,7 +87,3 @@ Each pack you end up with is a folder containing a `manifest.json` file. If its 
 </Steps>
 
 To make every player download your resource packs when they join, set `texturepack-required=true` in `server.properties`.
-
-:::note
-Many add-ons need experimental features turned on. Your Minecraft server can't turn those on by itself, so turn them on for the world in your own game, under **Experiments** in the world settings, and then [upload that world](/minecraft/bedrock-edition/worlds/) to your server.
-:::
