@@ -7,6 +7,7 @@
 import bedrock from './art/bedrock.svg?url';
 import hytale from './art/hytale.svg?url';
 import java from './art/java.svg?url';
+import plane from './art/plane.svg?url';
 
 /** Where the name in the navbar leads: the list of every guide. */
 export const home = '/';
@@ -33,13 +34,15 @@ export interface Host {
 }
 
 /**
- * The things to host that have guides, by their folder in src/content/docs.
- * A folder that is not listed still gets its guides shown, on a plain tile.
+ * The things to host that have guides, by their folder in src/content/docs,
+ * and QuackPlane, with the picture and tone of its login page. A folder
+ * that is not listed still gets its guides shown, on a plain tile.
  */
 export const hosts: Record<string, Host> = {
 	'minecraft/java-edition': { art: java, tone: '#044317' },
 	'minecraft/bedrock-edition': { art: bedrock, tone: '#002d9c' },
 	hytale: { art: hytale, tone: '#491d8b' },
+	quackplane: { art: plane, tone: '#003a6d' },
 };
 
 /** The folder a guide is in, from its address: "/a/b/guide/" gives "a/b". */
