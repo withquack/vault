@@ -9,13 +9,16 @@ head:
     content: QuackHost / Changing Server Settings
 ---
 import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
 Your Minecraft server's settings are in three places: QuackPlane's **Startup** page, `server.properties`, and game rules, for how its world plays.
 
 ## Changing settings on the Startup page
 QuackPlane writes these into `server.properties` each time your server starts, so change them on its **Startup** page, not in the file. A change is saved when you click away from it, and applies when you restart your server.
 
-| Setting | What it does |
+<Rows>
+
+| Setting | |
 | --- | --- |
 | **Server Name** | The name players see in their server list. |
 | **Gamemode** | The game mode new players start in: `survival`, `creative` or `adventure`. |
@@ -23,6 +26,8 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 | **Allow cheats** | With `true`, [operators](/minecraft/bedrock-edition/operators/) can use commands such as `/gamemode` and `/tp`. |
 | **Choose World** | The folder in `worlds` your server runs. See [Uploading a Custom World](/minecraft/bedrock-edition/worlds/). |
 | **Bedrock Version** | See [Updating Your Server](/minecraft/bedrock-edition/updating/). |
+
+</Rows>
 
 ## Changing server.properties
 <Steps>
@@ -40,15 +45,19 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 
 </Steps>
 
-| Setting | What it does | Default |
-| --- | --- | --- |
-| `max-players` | How many players can be online at once. | `10` |
-| `view-distance` | The furthest players can see, in chunks of 16 blocks. | `32` |
-| `tick-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. From `4` to `12`. | `4` |
-| `player-idle-timeout` | Minutes a player can stand still before they're kicked. `0` never kicks. | `30` |
-| `allow-list` | Whether only players on the [allowlist](/minecraft/bedrock-edition/allowlist/) can join. | `true` |
-| `default-player-permission-level` | What players can do the first time they join. See [Making a Player an Operator](/minecraft/bedrock-edition/operators/#choosing-what-new-players-can-do). | `member` |
-| `texturepack-required` | With `true`, players have to download your [resource packs](/minecraft/bedrock-edition/addons/) to join. | `false` |
+<Rows>
+
+| Setting | |
+| --- | --- |
+| `max-players` | How many players can be online at once. |
+| `view-distance` | The furthest players can see, in chunks of 16 blocks. |
+| `tick-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. From `4` to `12`. |
+| `player-idle-timeout` | Minutes a player can stand still before they're kicked. `0` never kicks. |
+| `allow-list` | Whether only players on the [allowlist](/minecraft/bedrock-edition/allowlist/) can join. |
+| `default-player-permission-level` | What players can do the first time they join. See [Making a Player an Operator](/minecraft/bedrock-edition/operators/#choosing-what-new-players-can-do). |
+| `texturepack-required` | With `true`, players have to download your [resource packs](/minecraft/bedrock-edition/addons/) to join. |
+
+</Rows>
 
 ## Changing game rules
 Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an operator puts a `/` in front.
@@ -57,15 +66,19 @@ Game rules are kept with the world and take effect at once. Run `gamerule` on yo
 gamerule keepinventory true
 ```
 
-| Rule | What it does | Default |
-| --- | --- | --- |
-| `keepinventory` | Players keep their items and experience when they die. | `false` |
-| `mobgriefing` | Mobs change blocks: creepers blow holes, endermen pick blocks up. | `true` |
-| `pvp` | Players can hurt each other. | `true` |
-| `playerssleepingpercentage` | How many of the players online, in percent, have to sleep to skip the night. | `100` |
-| `dodaylightcycle` | Day turns into night. | `true` |
-| `doweathercycle` | The weather changes. | `true` |
-| `dofiretick` | Fire spreads and burns blocks away. | `true` |
-| `doimmediaterespawn` | Players respawn without the death screen. | `false` |
-| `doinsomnia` | Phantoms come for players who haven't slept for three days. | `true` |
-| `showdeathmessages` | Deaths are announced in chat. | `true` |
+<Rows>
+
+| Rule | |
+| --- | --- |
+| `keepinventory` | Players keep their items and experience when they die. |
+| `mobgriefing` | Mobs change blocks: creepers blow holes, endermen pick blocks up. |
+| `pvp` | Players can hurt each other. |
+| `playerssleepingpercentage` | How many of the players online, in percent, have to sleep to skip the night. |
+| `dodaylightcycle` | Day turns into night. |
+| `doweathercycle` | The weather changes. |
+| `dofiretick` | Fire spreads and burns blocks away. |
+| `doimmediaterespawn` | Players respawn without the death screen. |
+| `doinsomnia` | Phantoms come for players who haven't slept for three days. |
+| `showdeathmessages` | Deaths are announced in chat. |
+
+</Rows>

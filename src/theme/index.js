@@ -19,6 +19,7 @@
  *   Footer.astro            where to ask for help, under every guide
  *   Head.astro              font preloads
  *   GuideIndex.astro        the home page's list of every guide
+ *   Rows.astro              design's Rows: a table of sentences as a list
  */
 
 /** Component overrides, by Starlight's name for each. */

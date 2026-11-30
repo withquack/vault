@@ -9,6 +9,7 @@ head:
     content: QuackHost / Setting Up a Whitelist
 ---
 import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
 A whitelist is the list of players who are allowed to join your Minecraft server. While it's on, everyone else is turned away, even if they know your server's address.
 
@@ -39,7 +40,9 @@ Servers set up on Minecraft 26.3 or newer start with the whitelist on, so nobody
 ## Managing the whitelist
 Run these commands on your server's **Console** page. In-game, put a `/` in front of each one.
 
-| Command | What it does |
+<Rows>
+
+| Command | |
 | --- | --- |
 | `whitelist add <player>` | Adds a player to the whitelist. |
 | `whitelist remove <player>` | Takes a player off the whitelist. |
@@ -47,6 +50,8 @@ Run these commands on your server's **Console** page. In-game, put a `/` in fron
 | `whitelist reload` | Reloads `whitelist.json` after you've edited it by hand. |
 | `whitelist on` | Turns the whitelist on. |
 | `whitelist off` | Turns the whitelist off, letting anyone join again. |
+
+</Rows>
 
 Taking a player off the whitelist doesn't kick them if they're online. They just can't join again once they leave. To have players kicked as soon as they're taken off the whitelist, stop your server, set `enforce-whitelist=true` in `server.properties`, and start it again.
 

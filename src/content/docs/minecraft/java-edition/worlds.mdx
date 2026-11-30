@@ -9,6 +9,7 @@ head:
     content: QuackHost / Uploading a Custom World
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
 Your Minecraft server can load any Java Edition world: one you built in singleplayer, a map you downloaded, or a backup of another server.
 
@@ -77,9 +78,13 @@ Your server's previous world stays in its `world` folder, so you can switch back
 ## Moving a world from another server
 A backup from a Spigot server, or from a Paper server on Minecraft 1.21.11 or older, keeps the Nether and the End outside the world folder, in folders named after it.
 
-| Going to | What to do |
+<Rows>
+
+| Going to | |
 | --- | --- |
-| Spigot or Paper | Upload `quackcraft_nether` and `quackcraft_the_end` beside your world folder. If you renamed your world folder, give them its new name too. Without them, your server makes a new Nether and End. |
-| Vanilla, Fabric, NeoForge or Forge | Before you upload your world, move the `DIM-1` folder out of `quackcraft_nether`, and the `DIM1` folder out of `quackcraft_the_end`, into your world folder. |
+| To a Spigot or Paper server | Upload `quackcraft_nether` and `quackcraft_the_end` beside your world folder. If you renamed your world folder, give them its new name too. Without them, your server makes a new Nether and End. |
+| To a vanilla, Fabric, NeoForge or Forge server | Before you upload your world, move the `DIM-1` folder out of `quackcraft_nether`, and the `DIM1` folder out of `quackcraft_the_end`, into your world folder. |
+
+</Rows>
 
 A Spigot backup from Minecraft 26.1 or newer can't go onto Paper as it is. [Paper's migration guide](https://docs.papermc.io/paper/migration/) explains what to do instead.

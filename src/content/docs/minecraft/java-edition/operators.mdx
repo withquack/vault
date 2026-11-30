@@ -9,6 +9,7 @@ head:
     content: QuackHost / Making a Player an Operator
 ---
 import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
 An operator can run server commands in-game, such as `/gamemode`, `/tp` and `/ban`, and can always join, even when the [whitelist](/minecraft/java-edition/whitelist/) is on. Your Minecraft server's console runs every command without being an operator.
 
@@ -32,11 +33,15 @@ Once your server has an operator, players who aren't one can't build within 16 b
 ## Choosing what operators can do
 Operators get level 4 by default, which runs every command. To give new operators less, stop your server, set `op-permission-level` in `server.properties` to a lower level, and start it again.
 
-| Level | What an operator can do |
+<Rows>
+
+| Level | |
 | --- | --- |
-| 1 | Build inside spawn protection. |
-| 2 | Also use cheat commands, such as `/gamemode`, `/give`, `/tp` and `/gamerule`. |
-| 3 | Also use moderation commands, such as `/kick`, `/ban` and `/op`. |
-| 4 | Every command, including `/stop`. |
+| Level 1 | Build inside spawn protection. |
+| Level 2 | Also use cheat commands, such as `/gamemode`, `/give`, `/tp` and `/gamerule`. |
+| Level 3 | Also use moderation commands, such as `/kick`, `/ban` and `/op`. |
+| Level 4 | Every command, including `/stop`. |
+
+</Rows>
 
 Each operator's level is kept in `ops.json`, in your Minecraft server's root file directory, so operators you made before keep theirs. To change one player's level, stop your server, change their `level` there, and start it again.

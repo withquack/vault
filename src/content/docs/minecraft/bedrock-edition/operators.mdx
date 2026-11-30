@@ -9,6 +9,7 @@ head:
     content: QuackHost / Making a Player an Operator
 ---
 import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
 An operator can run server commands in-game, such as `/kick` and `/gamerule`. Your Minecraft server's console runs every command without being an operator.
 
@@ -33,8 +34,12 @@ Commands such as `/gamemode`, `/give`, `/tp`, `/time` and `/weather` only work i
 ## Choosing what new players can do
 `default-player-permission-level` in `server.properties` sets what players get the first time they join. Stop your server, change it, and start it again.
 
-| Level | What a player can do |
+<Rows>
+
+| Level | |
 | --- | --- |
 | `visitor` | Look around, but not build, break or use anything. |
 | `member` | Play normally. The default. |
 | `operator` | Everything an operator can, from their first visit. |
+
+</Rows>

@@ -1,0 +1,164 @@
+---
+/**
+ * Rows, from design (src/components/Rows.astro there, which has it from
+ * skole): a table whose cells are whole sentences, shown as Carbon shows a
+ * structured list. The first cell, the thing each row is about, stands in
+ * semibold; the others stand one under another, each under its column's
+ * name as a small label. Rows are parted by a hairline and have no fill.
+ *
+ * Three things differ from design's, and all are for this site:
+ *
+ * - A guide is Markdown, so the rows are written as an ordinary table
+ *   inside <Rows>, and its cells keep their code and links:
+ *
+ *     <Rows>
+ *
+ *     | Rule | | Before 1.21.11 |
+ *     | --- | --- | --- |
+ *     | `keep_inventory` | Players keep their items when they die. | `keepInventory` |
+ *
+ *     </Rows>
+ *
+ * - A column with no name gets no label. A sentence about the first cell
+ *   says what it is by itself; "What it does" over every one gives the
+ *   reader nothing and makes the list longer.
+ *
+ * - Every height is a whole multiple of 4px, the hairline included, so
+ *   each line falls on the same footing at 125%, 150% and 175%. At 14px
+ *   padding on 1.43 lines, a row comes out a fraction of a pixel long,
+ *   and the lines below it land between screen pixels, each differently.
+ *
+ * The first cell gets a column of its own on the left only when the list
+ * itself is wide enough: in a guide's 34rem column it never is, so every
+ * cell stands under the one before, as on a phone.
+ */
+
+/** The cells of each row, as HTML, the heading row first. */
+const html = await Astro.slots.render('default');
+const [head = [], ...rows] = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(([, row]) =>
+	[...row.matchAll(/<t([hd])[^>]*>([\s\S]*?)<\/t\1>/g)].map(([, , cell]) => cell.trim())
+);
+---
+
+<ul class="rows">
+	{
+		rows.map((row) => {
+			const cells = row.slice(1).map((cell, index) => ({ label: head[index + 1], cell })).filter(({ cell }) => cell);
+			const plain = cells.filter(({ label }) => !label);
+			const labelled = cells.filter(({ label }) => label);
+			return (
+				<li class="row">
+					<p class="first" set:html={row[0]} />
+					{plain.map(({ cell }) => (
+						<p class="text" set:html={cell} />
+					))}
+					{labelled.length > 0 && (
+						<dl>
+							{labelled.map(({ label, cell }) => (
+								<div>
+									<dt set:html={label} />
+									<dd set:html={cell} />
+								</div>
+							))}
+						</dl>
+					)}
+				</li>
+			);
+		})
+	}
+</ul>
+
+<style>
+	.rows {
+		container-type: inline-size;
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+		color: var(--qv-text);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		letter-spacing: 0.16px;
+	}
+
+	/* The hairline belongs to the row below, which gives its pixel back. */
+	.row {
+		margin: 0;
+		padding: calc(0.875rem - 1px) 0 0.875rem;
+		border-top: 1px solid var(--qv-layer-2);
+	}
+
+	.row:last-child {
+		padding-bottom: calc(0.875rem - 1px);
+		border-bottom: 1px solid var(--qv-layer-2);
+	}
+
+	.first {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.5rem;
+		letter-spacing: 0;
+	}
+
+	.text {
+		margin: 0.5rem 0 0;
+	}
+
+	dl {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0.5rem 0 0;
+	}
+
+	dl > div {
+		margin: 0;
+	}
+
+	dt {
+		margin: 0 0 0.125rem;
+		color: var(--qv-text-3);
+		font-size: 0.75rem;
+		font-weight: 400;
+		line-height: 1.125rem;
+		letter-spacing: 0.32px;
+	}
+
+	dd {
+		margin: 0;
+		padding: 0;
+	}
+
+	/*
+	 * A name in code is one piece, at Plex Mono's own weight: there is no
+	 * semibold Mono, and one made up by the browser smears. Code keeps to
+	 * its line.
+	 */
+	.first :global(code) {
+		font-weight: 400;
+		white-space: nowrap;
+	}
+
+	.rows :global(code) {
+		line-height: 1;
+	}
+
+	/* With room, the first cell is a column of its own on the left. */
+	@container (min-width: 48rem) {
+		.row {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			column-gap: 1.5rem;
+			align-items: start;
+		}
+
+		.text,
+		dl {
+			grid-column: 2;
+			margin-top: 0;
+		}
+
+		.text + dl {
+			margin-top: 0.5rem;
+		}
+	}
+</style>

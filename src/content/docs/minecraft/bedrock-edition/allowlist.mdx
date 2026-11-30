@@ -9,6 +9,7 @@ head:
     content: QuackHost / Setting Up an Allowlist
 ---
 import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
 An allowlist is the list of players who are allowed to join your Minecraft server, by their Xbox gamertag. While it's on, everyone else is turned away, even if they know your server's address.
 
@@ -41,12 +42,16 @@ To turn the allowlist off, set `allow-list=false` the same way.
 ## Managing the allowlist
 Run these commands on your server's **Console** page.
 
-| Command | What it does |
+<Rows>
+
+| Command | |
 | --- | --- |
 | `allowlist add <gamertag>` | Adds a player to the allowlist. |
 | `allowlist remove <gamertag>` | Takes a player off the allowlist. |
 | `allowlist list` | Shows everyone on the allowlist. |
 | `allowlist reload` | Reloads `allowlist.json` after you've edited it by hand. |
+
+</Rows>
 
 ## Editing the allowlist file
 The allowlist is saved in `allowlist.json`, in your Minecraft server's root file directory. Each player's `xuid`, the ID of their Xbox account, is filled in the first time they join.
