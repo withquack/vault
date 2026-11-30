@@ -304,55 +304,60 @@ body {
 }
 
 /*
- * Tables, for a true grid, where each row is read across: Carbon's data
- * table. A filled surface the width of the column, its heading row one
- * step lighter, and rows parted by a hairline. A value in code is never
+ * Tables, for short values read across, such as an address for each
+ * console: design's Table (src/components/Table.astro there), so a table
+ * looks the same on every site. Its header row on Layer 02 in Carbon's
+ * heading-01, its rows on Layer in body-01, a hairline above each row and
+ * one under the last, 20px in from the sides. A value in code is never
  * broken across lines.
  *
- * Every row is 44px, a hairline included: the line belongs to the row
- * below, which gives that pixel back from its padding. Rows a multiple of
- * 4px apart put every line of a table on the same footing at 125%, 150%
- * and 175%; at 45px apart, each line would fall differently between
- * device pixels and come out a different weight. So the borders are
- * separate, not collapsed (a collapsed border is split between two rows),
- * and code in a cell does not stretch its line.
+ * Every row is a whole multiple of 4px tall, a hairline included: the line
+ * belongs to the row below, which gives that pixel back from its padding
+ * (44px for the header, 52px for a row of one line). Rows that far apart
+ * put every line of a table on the same footing at 125%, 150% and 175%;
+ * a row a fraction of a pixel long lands the lines below it between
+ * screen pixels, each one differently. So the borders are separate, not
+ * collapsed (a collapsed border is split between two rows), and code in a
+ * cell does not stretch its line.
  *
- * A table whose cells are sentences, such as settings and what each does,
- * is Rows instead (Rows.astro).
+ * A table whose cells are whole sentences, such as settings and what each
+ * does, is Rows instead (Rows.astro).
  */
 .sl-markdown-content table:not(:where(.not-content *)) {
 	display: table;
 	width: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
-	background-color: var(--qv-layer);
 	font-size: 0.875rem;
-	line-height: 1.25rem;
+	letter-spacing: 0.16px;
+	text-align: start;
 }
 
-.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+/* On 20px lines, a heading that wraps stays on the grid: 44px, 64px. */
+.sl-markdown-content thead th:not(:where(.not-content *)) {
 	border: 0;
-	padding: 0.75rem 1rem;
-	vertical-align: top;
-}
-
-.sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
-	padding-inline-start: 1rem;
-}
-
-.sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
-	padding-inline-end: 1rem;
-}
-
-.sl-markdown-content th:not(:where(.not-content *)) {
+	padding: 0.75rem 1.25rem;
 	background-color: var(--qv-layer-2);
 	color: var(--qv-text);
 	font-weight: 600;
+	line-height: 1.25rem;
+	vertical-align: top;
 }
 
-.sl-markdown-content tbody tr + tr > td:not(:where(.not-content *)) {
+.sl-markdown-content tbody :is(th, td):not(:where(.not-content *)) {
+	border: 0;
 	border-top: 1px solid var(--qv-layer-2);
-	padding-top: calc(0.75rem - 1px);
+	padding: calc(1rem - 1px) 1.25rem 1rem;
+	background-color: var(--qv-layer);
+	font-weight: 400;
+	line-height: 1.25rem;
+	text-wrap: pretty;
+	vertical-align: top;
+}
+
+.sl-markdown-content tbody tr:last-child > :is(th, td):not(:where(.not-content *)) {
+	border-bottom: 1px solid var(--qv-layer-2);
+	padding-bottom: calc(1rem - 1px);
 }
 
 .sl-markdown-content td code:not(:where(.not-content *)) {
