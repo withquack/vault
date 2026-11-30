@@ -15,29 +15,13 @@ An allowlist is the list of players who are allowed to join your Minecraft serve
 
 A new server starts with the allowlist on, so nobody can join until you add them.
 
-## Turning on the allowlist
-<Steps>
+## Letting players in
+On your server's **Console** page in QuackPlane, add yourself and every player you want to let in. They don't need to be online, or to have joined your server before. Put a gamertag with a space in it in quotes.
 
-1. On your server's **Console** page in QuackPlane, add yourself and every player you want to let in. They don't need to be online, or to have joined your server before. Put a gamertag with a space in it in quotes.
-
-   ```
-   allowlist add YourGamertag
-   allowlist add "Friend Gamertag"
-   ```
-
-2. Stop your Minecraft server.
-
-3. In `server.properties`, set `allow-list` to `true`, if it isn't already.
-
-   ```properties title="server.properties"
-   allow-list=true
-   ```
-
-4. Start your Minecraft server.
-
-</Steps>
-
-To turn the allowlist off, set `allow-list=false` the same way.
+```
+allowlist add YourGamertag
+allowlist add "Friend Gamertag"
+```
 
 ## Managing the allowlist
 Run these commands on your server's **Console** page.
@@ -53,6 +37,23 @@ Run these commands on your server's **Console** page.
 
 </Rows>
 
+## Turning the allowlist on or off
+<Steps>
+
+1. Stop your Minecraft server.
+
+2. In `server.properties`, set `allow-list` to `true` to turn the allowlist on, or to `false` to let anyone join.
+
+   ```properties title="server.properties"
+   allow-list=true
+   ```
+
+3. Start your Minecraft server.
+
+</Steps>
+
+`allowlist on` and `allowlist off` on the **Console** page last only until your server restarts.
+
 ## Editing the allowlist file
 The allowlist is saved in `allowlist.json`, in your Minecraft server's root file directory. Each player's `xuid`, the ID of their Xbox account, is filled in the first time they join.
 
@@ -65,4 +66,4 @@ The allowlist is saved in `allowlist.json`, in your Minecraft server's root file
 ]
 ```
 
-With `ignoresPlayerLimit` set to `true`, that player can join even when your server is full. Run `allowlist reload` in your console after editing the file.
+With `ignoresPlayerLimit` set to `true`, that player can join even when your server is full. Run `allowlist reload` on your server's **Console** page after editing the file.

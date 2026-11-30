@@ -35,7 +35,7 @@ Servers set up on Minecraft 26.3 or newer start with the whitelist on, so nobody
 
 </Steps>
 
-[Operators](/minecraft/java-edition/operators/) can always join, even if they aren't on the whitelist.
+[Operators](/minecraft/java-edition/operators/) can join even if they aren't on the whitelist.
 
 ## Managing the whitelist
 Run these commands on your server's **Console** page. In-game, put a `/` in front of each one.
@@ -67,7 +67,7 @@ The whitelist is saved in `whitelist.json`, in your Minecraft server's root file
 ]
 ```
 
-`whitelist add` looks up the UUID for you, so it's the easier way. If you do edit the file, run `whitelist reload` in your console afterwards to apply your changes.
+`whitelist add` looks up the UUID for you, so it's the easier way. If you do edit the file, run `whitelist reload` on your server's **Console** page afterwards to apply your changes.
 
 :::caution
 The whitelist recognizes players by their Minecraft account, which only works while `online-mode=true` is set in `server.properties`. That's the default, so leave it on. With online mode off, anyone can join using the name of a player on your whitelist.

@@ -11,7 +11,7 @@ head:
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../../theme/Rows.astro';
 
-An operator can run server commands in-game, such as `/kick` and `/gamerule`. Your Minecraft server's console runs every command without being an operator.
+An operator can run server commands in-game, such as `/kick`, and with cheats on, many more. Your server's **Console** page runs every command without being an operator.
 
 ## Making a player an operator
 <Steps>
@@ -29,7 +29,7 @@ An operator can run server commands in-game, such as `/kick` and `/gamerule`. Yo
 To take it away again, run `deop` with their gamertag. Operators are saved in `permissions.json`, in your Minecraft server's root file directory.
 
 ## Letting operators use cheats
-Commands such as `/gamemode`, `/give`, `/tp`, `/time` and `/weather` only work in-game while cheats are on. To turn them on, set **Allow cheats** to `true` on QuackPlane's **Startup** page and restart your server.
+Commands such as `/gamemode`, `/give`, `/tp`, `/time` and `/weather`, and some [game rules](/minecraft/bedrock-edition/settings/#changing-game-rules), only work in-game while cheats are on. To turn them on, set **Allow cheats** to `true` on QuackPlane's **Startup** page and restart your server.
 
 ## Choosing what new players can do
 `default-player-permission-level` in `server.properties` sets what players get the first time they join. Stop your server, change it, and start it again.
@@ -38,7 +38,7 @@ Commands such as `/gamemode`, `/give`, `/tp`, `/time` and `/weather` only work i
 
 | Level | |
 | --- | --- |
-| `visitor` | Look around, but not build, break or use anything. |
+| `visitor` | Look around, but not build or break blocks. |
 | `member` | Play normally. The default. |
 | `operator` | Everything an operator can, from their first visit. |
 

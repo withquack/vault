@@ -19,9 +19,9 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
 ## Changing the version
 <Steps>
 
-1. Take a backup: on QuackPlane's **Backups** page, select **Create Backup**, then **Create**.
+1. Take a backup: on QuackPlane's **Backups** page, select **Create Backup** (its name shows when you point at it), then **Create**.
 
-2. On QuackPlane's **Startup** page, set **Minecraft Version** to the version you want, such as `1.21.11`. On vanilla servers it's called **Server Version**. With `latest`, your server gets the newest version each time it's reinstalled.
+2. On QuackPlane's **Startup** page, set **Minecraft Version** to the version you want, such as `1.21.11`. On vanilla servers it's called **Server Version**, and on Spigot servers **Spigot Version**. With `latest`, your server gets the newest version each time it's reinstalled.
 
    On Forge and NeoForge servers, also empty **Forge Version** or **NeoForge Version** if there's a version in it, as that overrides **Minecraft Version**.
 
@@ -35,7 +35,7 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
    | 1.17 | Java 16 |
    | 1.16.5 and older | Java 8 |
 
-4. On the **Settings** page, select **Reinstall Server**, then **Reinstall** and **Yes, Reinstall**.
+4. On the **Settings** page, under **Reinstall Server**, select **Reinstall**, then **Yes, Reinstall**.
 
 5. Replace your plugins or mods with their versions for the new Minecraft version, as in [Installing Custom Plugins](/minecraft/java-edition/plugins/) or [Installing Custom Mods](/minecraft/java-edition/mods/).
 
@@ -43,4 +43,4 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
 
 </Steps>
 
-If your server stops with a Java error, QuackPlane shows **Unsupported Java Version**. Pick the image the table above gives for your Minecraft version, and select **Update Docker Image**.
+If your server won't start, check its **Docker Image** against the table first. For most Java version errors, QuackPlane also shows **Unsupported Java Version**, where you can pick the image and select **Update Docker Image**.
