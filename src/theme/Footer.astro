@@ -22,7 +22,13 @@ const shown = id !== '404';
 }
 
 <style>
+	/*
+	 * The reading width on every page, so it is the same box everywhere: the
+	 * home page and a game's page let their tiles run the whole column, and
+	 * the box would follow them, its one sentence leaving most of it empty.
+	 */
 	footer {
+		max-width: var(--sl-content-width);
 		margin-top: 4rem;
 		padding: 1.5rem;
 		background-color: var(--qv-layer);
@@ -30,7 +36,6 @@ const shown = id !== '404';
 	}
 
 	p {
-		max-width: 36rem;
 		text-wrap: pretty;
 	}
 
