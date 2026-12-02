@@ -58,7 +58,7 @@ The ID is the `identifier` in the list of your servers, and your server's **Sett
 | `POST /power` | Starts, stops or restarts your server: send `{"signal": "start"}`, `"stop"` or `"restart"`. `"kill"` stops it at once, losing whatever it hasn't saved. |
 | `POST /command` | Runs a command on your server's console: send `{"command": "say Hello"}`. Your server has to be running. |
 | `GET /backups` | Lists your server's backups. |
-| `POST /backups` | Takes a backup, named by `{"name": "Before the update"}`, or by the date and time if you send no name. It's refused once your server has as many backups as it keeps. |
+| `POST /backups` | Takes a backup, named by `{"name": "Before the update"}`, or by the date and time if you send no name. It's refused once your server has as many backups as it keeps, or has taken two in the last ten minutes. |
 
 </Rows>
 
