@@ -1,13 +1,15 @@
 ---
 /**
  * The skeleton of every page: the navbar across the top, then, inside the
- * same container quack.host uses, the page's title from the left edge, and
- * under it the guide list on the left with the text beside it. It is the
- * arrangement of the legal documents on quack.host, column for column.
+ * same container quack.host uses, the guide list on the left, and beside
+ * it the page, its title first. It is the design site's arrangement.
  *
- * The same boxes are laid out on every page, at the same sizes, whatever
- * the page holds. That is what keeps the navbar and the guide list still
- * when moving from one guide to another.
+ * The list starts straight under the navbar and stays there while the page
+ * scrolls, so all of it, the light and dark switch at its foot included,
+ * can be scrolled to within the window. Its own top and its stuck top are
+ * the same, so it never moves when a guide is opened from it. (With the
+ * title above the list, the list began lower on a fresh page than on a
+ * scrolled one, and its foot was below the window until the page scrolled.)
  *
  * On a narrow screen the guide list is the menu: it opens over the page
  * from the button in the navbar. It uses the browser's popover, so it
@@ -113,15 +115,16 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 
 	@media (min-width: 50rem) {
 		/*
-		 * A grid of two rows: the title across the top, then the guide list
-		 * and the text. Starlight nests the title and the text inside boxes
-		 * of its own (the main element among them); those boxes are taken
-		 * out of the layout with "display: contents", so that the title and
-		 * the text themselves can be placed on this grid.
+		 * The guide list in the first column, through both rows; the title
+		 * and the text in the second. Starlight nests the title and the text
+		 * inside boxes of its own (the main element among them); those boxes
+		 * are taken out of the layout with "display: contents", so that the
+		 * title and the text themselves can be placed on this grid.
 		 */
 		.qv-shell {
 			display: grid;
 			grid-template-columns: 15rem minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
 			column-gap: 2rem;
 			align-items: start;
 		}
@@ -133,40 +136,42 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 
 		.qv-shell :global(.content-panel:first-child) {
 			grid-row: 1;
-			grid-column: 1 / -1;
+			grid-column: 2;
+			padding-top: 2.5rem;
 		}
 
 		.qv-shell :global(.content-panel + .content-panel) {
 			grid-row: 2;
 			grid-column: 2;
-			padding-top: 3rem;
+			padding-top: 2rem;
 			padding-bottom: 6rem;
 		}
 
 		/*
-		 * The guide list: a column under the title that stays in view while
-		 * the page scrolls. It is shown whatever the popover's state, and it
-		 * reaches 1rem into the margin so that the text of its rows, not
-		 * their fill, lines up with the title above.
+		 * The guide list: from the navbar down, in view while the page
+		 * scrolls, and never taller than the window under the navbar. It is
+		 * shown whatever the popover's state, and it reaches 1rem into the
+		 * margin so that the text of its rows, not their fill, lines up with
+		 * the edge of the page.
 		 */
 		.qv-side {
 			display: flex;
 			position: sticky;
 			inset: auto;
-			top: 5rem;
-			grid-row: 2;
+			top: var(--sl-nav-height);
+			grid-row: 1 / -1;
 			grid-column: 1;
-			max-height: calc(100vh - 5rem);
-			max-height: calc(100dvh - 5rem);
-			margin: 2.5rem 0 0 -1rem;
-			padding: 0 0 1rem;
+			max-height: calc(100vh - var(--sl-nav-height));
+			max-height: calc(100dvh - var(--sl-nav-height));
+			margin: 0 0 0 -1rem;
+			padding: 2.5rem 0 1rem;
 			scrollbar-width: thin;
 			background-color: transparent;
 		}
 	}
 
 	/* From here, quack.host's sixteen columns: four for the list, one left
-	   empty, and the text from the sixth. */
+	   empty, and the title and the text from the sixth. */
 	@media (min-width: 66rem) {
 		.qv-shell {
 			grid-template-columns: repeat(16, minmax(0, 1fr));
@@ -176,6 +181,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 			grid-column: 1 / span 4;
 		}
 
+		.qv-shell :global(.content-panel:first-child),
 		.qv-shell :global(.content-panel + .content-panel) {
 			grid-column: 6 / -1;
 		}

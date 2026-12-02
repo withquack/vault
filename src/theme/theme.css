@@ -135,8 +135,8 @@ body {
 /*
  * Starlight's two panels: the title, then the guide. No rule between them
  * and no side padding (the container has its own); the text starts at the
- * left of its column on every page, and the title sits just under the
- * navbar, as page titles do on quack.host.
+ * left of its column on every page, and on a narrow screen the title sits
+ * just under the navbar. From 800px, PageFrame.astro places both.
  */
 .content-panel {
 	padding: 2rem 0 0;

@@ -3,8 +3,7 @@
  * The page itself, with "On this page" beside it when there is room.
  *
  * From 800px these boxes take no part in the layout: what is in them is
- * placed on the grid in PageFrame.astro, where the title, the guide list
- * and the text line up as they do in the legal documents on quack.host.
+ * placed on the grid in PageFrame.astro, beside the guide list.
  * The text starts at the same place on every page, whether or not the
  * page has an "On this page" list.
  */
@@ -37,12 +36,12 @@ const { toc } = Astro.locals.starlightRoute;
 		.qv-toc {
 			display: block;
 			position: sticky;
-			top: 5rem;
+			top: var(--sl-nav-height);
 			grid-row: 2;
 			grid-column: 13 / -1;
-			max-height: calc(100vh - 5rem);
-			max-height: calc(100dvh - 5rem);
-			margin-top: 2.5rem;
+			max-height: calc(100vh - var(--sl-nav-height));
+			max-height: calc(100dvh - var(--sl-nav-height));
+			padding-top: 2rem;
 			padding-bottom: 3rem;
 			overflow-y: auto;
 			scrollbar-width: none;
