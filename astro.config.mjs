@@ -49,4 +49,9 @@ export default defineConfig({
       ],
     }),
   ],
+  vite: {
+    // The dev server keeps its port, 4322 from package.json, or stops: never
+    // the next one, another site's. Every repository's port is in design.md.
+    server: { strictPort: true },
+  },
 });
