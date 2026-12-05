@@ -18,6 +18,7 @@
  *   PageTitle.astro         a guide's title
  *   Footer.astro            where to ask for help, under every guide
  *   Head.astro              font preloads
+ *   title.js                every page's browser title
  *   GuideIndex.astro        the home page's list of every guide
  *   Rows.astro              design's Rows: a table of sentences as a list
  */
@@ -41,7 +42,8 @@ export default function quackhost() {
 	return {
 		name: 'quackhost-theme',
 		hooks: {
-			'config:setup'({ config, updateConfig }) {
+			'config:setup'({ config, updateConfig, addRouteMiddleware }) {
+				addRouteMiddleware({ entrypoint: './src/theme/title.js' });
 				updateConfig({
 					components: { ...components, ...config.components },
 					customCss: [
