@@ -14,16 +14,6 @@ export default defineConfig({
       // everything inside a guide. See src/theme.
       plugins: [quackhost()],
       pagination: false,
-      head: [
-        {
-          tag: "script",
-          attrs: {
-            defer: true,
-            src: "https://umami.quack.host/script.js",
-            "data-website-id": "17e64893-7ebd-4a76-a5c5-8b0aa2190c6d",
-          },
-        },
-      ],
       // One group for each thing to host, named as on quack.host, and last
       // QuackPlane, for what every server does the same way. A guide is a
       // file in the group's folder; it is listed without being added here.
