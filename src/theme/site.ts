@@ -1,6 +1,6 @@
 /**
  * What QuackVault shares with quack.host: the account menu, and the
- * picture and colour each thing to host has there. Keep these in step with
+ * picture and color each thing to host has there. Keep these in step with
  * src/data/site.ts and src/data/hosts.ts in the landing site, so the two
  * read as one family.
  */
@@ -29,7 +29,7 @@ export const discord = 'https://discord.gg/asMbYVQkWA';
 export interface Host {
 	/** The picture the host has in the picker on quack.host. */
 	art: string;
-	/** The colour of its box there, from the Carbon palette. */
+	/** The color of its box there, from the Carbon palette. */
 	tone: string;
 }
 

@@ -8,7 +8,7 @@
  * trees, notes and code. Nothing here is specific to one guide; a guide is
  * a Markdown file and gets all of it.
  *
- *   theme.css               colours, type and everything inside a guide
+ *   theme.css               colors, type and everything inside a guide
  *   site.ts                 links and pictures shared with quack.host
  *   PageFrame.astro         the skeleton: navbar, guide list, page
  *   TwoColumnContent.astro  the page and "On this page" beside it
@@ -54,7 +54,7 @@ export default function quackhost() {
 						'./src/theme/theme.css',
 						...(config.customCss ?? []),
 					],
-					// Code blocks: square, flat, and in the page's own colours.
+					// Code blocks: square, flat, and in the page's own colors.
 					//
 					// Their styles are written into the page, not linked. The link
 					// would sit in the body beside the first code block, and Firefox

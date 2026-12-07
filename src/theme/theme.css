@@ -10,13 +10,13 @@
  * rule here always wins, whatever its selector. For the same reason, what
  * is set for the dark theme has to be set again for the light one.
  *
- * Order: colours and type, the page, a guide's text, then the pieces a
+ * Order: colors and type, the page, a guide's text, then the pieces a
  * guide is built from (steps, file trees, notes, code, cards), "On this
  * page", and search.
  */
 
 /* ---------------------------------------------------------------------
- * Colours and type
+ * Colors and type
  * ------------------------------------------------------------------- */
 
 :root,
@@ -63,7 +63,7 @@
 	--qv-focus: #ffffff;
 	--qv-ease: cubic-bezier(0.2, 0, 0.38, 0.9);
 
-	/* Notes: Carbon's status colours. */
+	/* Notes: Carbon's status colors. */
 	--qv-info: #4589ff;
 	--qv-tip: #a56eff;
 	--qv-caution: #f1c21b;
@@ -240,7 +240,7 @@ body {
 	margin-top: 1rem;
 }
 
-/* Lists: square marks in the helper colour, with a little air between items. */
+/* Lists: square marks in the helper color, with a little air between items. */
 .sl-markdown-content ul:not(:where(.not-content *, .sl-steps, starlight-file-tree *)) {
 	padding-inline-start: 1.25rem;
 	list-style: square;
@@ -271,7 +271,7 @@ body {
 	color: var(--qv-link-hover);
 }
 
-/* The link icon beside a heading keeps the heading's colour. */
+/* The link icon beside a heading keeps the heading's color. */
 .sl-markdown-content .sl-anchor-link {
 	color: var(--qv-text-3);
 	text-decoration: none;
@@ -472,7 +472,7 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 
 /* ---------------------------------------------------------------------
  * Notes (:::note, :::tip, :::caution, :::danger): a filled tile with a
- * rail in the note's colour, like Carbon's inline notification.
+ * rail in the note's color, like Carbon's inline notification.
  * ------------------------------------------------------------------- */
 
 .starlight-aside {
@@ -516,7 +516,7 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 }
 
 /* ---------------------------------------------------------------------
- * Code blocks. Their frame colours follow the page's (see index.js); this
+ * Code blocks. Their frame colors follow the page's (see index.js); this
  * only squares off what the frame leaves round.
  * ------------------------------------------------------------------- */
 

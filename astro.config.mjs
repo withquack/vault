@@ -18,7 +18,7 @@ export default defineConfig({
       // QuackPlane, for what every server does the same way. A guide is a
       // file in the group's folder; it is listed without being added here.
       // The folder's index.mdx is the page its name leads to. Give a new
-      // folder its picture and colour in src/theme/site.ts.
+      // folder its picture and color in src/theme/site.ts.
       sidebar: [
         {
           label: "Minecraft: Java Edition",

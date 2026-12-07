@@ -9,9 +9,9 @@
  * guide's own `summary` (or, without one, its `description`). Add a guide's
  * file and it appears here and in the guide list.
  *
- * A group whose folder is listed in site.ts gets the picture and colour it
+ * A group whose folder is listed in site.ts gets the picture and color it
  * has in the picker on quack.host, so the same thing looks the same on
- * both sites. Rows fill with that colour while pointed at.
+ * both sites. Rows fill with that color while pointed at.
  *
  * On the home page a host is one picture to press, with its name: the
  * pictures stand side by side and lead to the hosts' own pages, where the
@@ -114,7 +114,7 @@ const groups = Astro.locals.starlightRoute.sidebar
 
 	section {
 		/*
-		 * A group with no colour of its own takes Carbon's Gray 80: a tone
+		 * A group with no color of its own takes Carbon's Gray 80: a tone
 		 * like the others, dark in both themes, so white text holds on it.
 		 */
 		--tone: #393939;
@@ -124,7 +124,7 @@ const groups = Astro.locals.starlightRoute.sidebar
 		background-color: var(--qv-layer);
 	}
 
-	/* The picture on the host's colour, with its name: dark and white in both themes. */
+	/* The picture on the host's color, with its name: dark and white in both themes. */
 	.qv-head {
 		display: flex;
 		flex-direction: column;
@@ -137,7 +137,7 @@ const groups = Astro.locals.starlightRoute.sidebar
 	/*
 	 * Where the picture and name lead to the host's own page, the tile is
 	 * built as the same host's tile on quack.host is: picture, name, and an
-	 * arrow in the lower right corner. Pointed at, the colour lifts a little
+	 * arrow in the lower right corner. Pointed at, the color lifts a little
 	 * and the arrow moves. No underline.
 	 */
 	a.qv-head:hover {

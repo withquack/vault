@@ -45,16 +45,16 @@ const [head = [], ...rows] = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].ma
 		rows.map((row) => {
 			const cells = row.slice(1).map((cell, index) => ({ label: head[index + 1], cell })).filter(({ cell }) => cell);
 			const plain = cells.filter(({ label }) => !label);
-			const labelled = cells.filter(({ label }) => label);
+			const labeled = cells.filter(({ label }) => label);
 			return (
 				<li class="row">
 					<p class="first" set:html={row[0]} />
 					{plain.map(({ cell }) => (
 						<p class="text" set:html={cell} />
 					))}
-					{labelled.length > 0 && (
+					{labeled.length > 0 && (
 						<dl>
-							{labelled.map(({ label, cell }) => (
+							{labeled.map(({ label, cell }) => (
 								<div>
 									<dt set:html={label} />
 									<dd set:html={cell} />
