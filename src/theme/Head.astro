@@ -9,8 +9,11 @@
  *   its end (the marker is the last thing in PageFrame.astro). Moving from
  *   one guide to the next then swaps one finished page for another.
  *   Browsers that do not know the request ignore it.
+ *
+ * And Night, which shows every picture at the reader's own hour.
  */
 import Default from '@astrojs/starlight/components/Head.astro';
+import Night from './Night.astro';
 import plexLight from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-300-normal.woff2?url';
 import plexRegular from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 import plexSemibold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
@@ -18,6 +21,7 @@ import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-no
 ---
 
 <Default />
+<Night />
 <link rel="expect" href="#qv-end" blocking="render" />
 <link rel="preload" as="font" type="font/woff2" href={plexLight} crossorigin />
 <link rel="preload" as="font" type="font/woff2" href={plexRegular} crossorigin />
