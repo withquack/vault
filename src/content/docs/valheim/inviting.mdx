@@ -1,30 +1,18 @@
 ---
 title: Inviting Friends
-description: Set your Valheim server's password, let friends on PC and consoles play together, and choose exactly who can join.
-summary: Set the password and send friends the address or join code
-words: join code, crossplay, Xbox, PlayStation, PS5, Switch, Steam, port 2456, invite, whitelist, admin, operator, ban
+description: Send your friends your Valheim server's address or join code and its password, and see what to do when Valheim won't let them in.
+summary: Get friends onto your server from PC or console
+words: join code, crossplay, Xbox, PlayStation, PS5, Switch, Steam, port 2456, invite, incompatible version, failed to connect, public server, community list
 sidebar:
   order: 1
 ---
 import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
 
-A new Valheim server has a password of its own, which your friends need to join. It is **Server Password** on QuackPlane's **Settings** page, under **Software**, where you can also give it one that is easier to say.
+Friends join your Valheim server with its address and its password, from PC, Mac, Xbox, PlayStation 5 or Nintendo Switch 2.
 
-## Setting the password
-<Steps>
-
-1. On QuackPlane's **Settings** page, under **Software**, set **Server Password** to one of 5 to 20 characters. It can't be part of the **World Name** on the same page, or your server won't start.
-
-2. Leave **Enable Crossplay** on, so friends can join from PC, Mac, Xbox, PlayStation 5 and Nintendo Switch 2. With it off, only friends on Steam can, and your server needs port 2457 too: open it under **Ports**, on the same page.
-
-3. Select **Save**, and restart your Valheim server.
-
-</Steps>
-
-To keep your server out of Valheim's list, turn off **Public Server** too. Friends can still join with the address.
-
-## Sending friends the address
-Friends join at your server's address with `:2456` after it, such as `203.0.113.61:2456`.
+## Sending your friends the address
+Send them your server's address with `:2456` after it, such as `203.0.113.61:2456`, from the top of its pages in QuackPlane. The password is **Server Password** on the **Settings** page, under **Software**. Then they do this:
 
 <Steps>
 
@@ -36,17 +24,33 @@ Friends join at your server's address with `:2456` after it, such as `203.0.113.
 
 </Steps>
 
-With crossplay on, a join code works in place of the address. Anyone playing on your server sees it in the pause menu. It changes when your server restarts, and sometimes while it runs, but the address never does.
+A join code works in place of the address. Anyone playing on your server sees it in the pause menu. It changes when your server restarts, and sometimes while it runs, but the address never does.
 
-## Choosing exactly who can join
-<Steps>
+## Changing the password and who can join
+These are on QuackPlane's **Settings** page, under **Software**. Select **Save**, and restart your server.
 
-1. While the players are on your server, press F2 in Valheim, and write down each one's ID from the list. It starts with a letter for their platform, such as `V_76561198000000000` for Steam.
+<Rows>
 
-2. On QuackPlane's **Files** page, open `.config/unity3d/IronGate/Valheim`, then `permittedlist.txt`.
+| Setting | |
+| --- | --- |
+| **Server Password** | 5 to 20 characters. It can't be part of the **World Name** on the same page, or your server won't start. |
+| **Enable Crossplay** | Off, only friends on Steam can join, there's no join code, and your server needs port 2457 too: open it under **Ports**, on the same page. |
+| **Public Server** | Off, your server isn't in Valheim's list. Friends can still join with the address. |
 
-3. Add each ID on a line of its own, with capitals as they are in the panel. Include your own: with one ID in the file, everyone who isn't in it is kept out. Your server reads the file by itself within half a minute, without a restart.
+</Rows>
 
-</Steps>
+To let in only the players you choose, see [Setting Up a Whitelist](/valheim/whitelist/).
 
-`adminlist.txt`, in the same folder, takes IDs the same way. The players in it can use `kick` and `ban` with a player's name, and `unban` with an ID from the list `banned` shows, in the console that opens with F5. On a computer, each of them first turns on **Enable Console** in Valheim's settings, under **Gameplay**.
+## When Valheim won't let them in
+<Rows>
+
+| Valheim says | |
+| --- | --- |
+| This server is running an older version of Valheim that is incompatible with your version. | Restart your server. It updates Valheim as it starts. |
+| You're running an older version of Valheim that is incompatible with this server. | They update Valheim, then join again. |
+| Wrong password | The password has a typo, or you've changed it. |
+| Banned | They aren't on your server's [whitelist](/valheim/whitelist/), or they're on its ban list. |
+| Server full | Ten players are on, the most Valheim allows. |
+| Failed to connect | Nothing answers at the address. Your server is stopped or still starting, or the address has a typo. |
+
+</Rows>

@@ -1,0 +1,51 @@
+---
+title: Uploading a World
+description: Upload a world from your own Terraria game to your Terraria server.
+summary: Carry on your own world on your server
+words: custom world, transfer, import, migrate, move a save, wld, singleplayer, cloud
+sidebar:
+  order: 3
+---
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+Your Terraria server can carry on from a world in your own game, with everything built in it. What a character carries stays with the character, on its player's own device.
+
+## Finding your world
+<Steps>
+
+1. In Terraria, select **Single Player**, choose a character, and find your world in the list. If it has a **Move off cloud** button, select that, so the world is saved on your computer.
+
+2. Close Terraria, and open the folder it keeps your worlds in:
+
+   - **Windows**: `My Games\Terraria\Worlds`, in your Documents folder
+   - **macOS**: `~/Library/Application Support/Terraria/Worlds`
+   - **Linux**: `~/.local/share/Terraria/Worlds`
+
+3. Your world is the file with its name that ends in `.wld`, such as `Duck_Pond.wld`.
+
+</Steps>
+
+## Uploading your world
+<Steps>
+
+1. Stop your Terraria server.
+
+2. On QuackPlane's **Files** page, open the `saves` folder, then `Worlds`, and upload the `.wld` file.
+
+   <FileTree>
+
+   - saves/
+     - **Worlds/**
+       - world.wld your server's first world
+       - **Duck_Pond.wld** world you uploaded
+   - serverconfig.txt
+
+   </FileTree>
+
+3. On the **Settings** page, under **Software**, set **World Name** to the file's name without `.wld`, such as `Duck_Pond`, and select **Save**. It takes up to 20 characters, so give a file with a longer name a shorter one first.
+
+4. Start your Terraria server.
+
+</Steps>
+
+Your server's first world stays in the `Worlds` folder, so you can switch back by changing **World Name** again.

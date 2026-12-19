@@ -1,0 +1,51 @@
+---
+title: Uploading a World
+description: Upload a world from your own Valheim game to your Valheim server.
+summary: Carry on your own world on your server
+words: custom world, transfer, import, migrate, move a save, worlds_local, fwl, db, cloud save, singleplayer
+sidebar:
+  order: 3
+---
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+Your Valheim server can carry on from a world in your own game, with everything built in it. What a character carries stays with the character, on its player's own device.
+
+## Finding your world
+<Steps>
+
+1. In Valheim, select **Start Game**, choose a character, then **Manage saves**, and select your world. If it has a **Move to local** button, select that, so the world is saved on your computer.
+
+2. Close Valheim, and open the folder it keeps your worlds in:
+
+   - **Windows**: `%userprofile%\AppData\LocalLow\IronGate\Valheim\worlds_local`
+   - **macOS**: `~/Library/Application Support/IronGate/Valheim/worlds_local`
+   - **Linux**: `~/.config/unity3d/IronGate/Valheim/worlds_local`
+
+3. Your world is the folder with its name. One you haven't played since before Valheim 1.0 is two files instead, ending in `.db` and `.fwl`. Your server needs both, and upgrades them.
+
+</Steps>
+
+## Uploading your world
+<Steps>
+
+1. Stop your Valheim server.
+
+2. On QuackPlane's **Files** page, open the `worlds_local` folder, and drag your world's folder onto the page. Dragging uploads the folder with everything in it; the upload button takes files, not folders.
+
+   <FileTree>
+
+   - **worlds_local/**
+     - Dedicated/ your server's first world
+     - **Quackcraft/** world you uploaded
+   - adminlist.txt
+   - permittedlist.txt
+
+   </FileTree>
+
+3. On the **Settings** page, under **Software**, set **World Name** to the name of your world's folder, and select **Save**.
+
+4. Start your Valheim server.
+
+</Steps>
+
+Your server's first world stays in `worlds_local`, so you can switch back by changing **World Name** again. With a name no world there has, your server makes a new world.

@@ -24,7 +24,7 @@ export const account: { label: string; does: string; href: string; key: string }
 export const discord = 'https://discord.gg/asMbYVQkWA';
 
 /** The pictures this site shows, from design's scenes (src/art/scenes.ts): each host's, and the 404 page's. */
-export const pictures = ['java', 'bedrock', 'hytale', 'valheim', 'plane', 'lost'] as const;
+export const pictures = ['java', 'bedrock', 'terraria', 'hytale', 'valheim', 'plane', 'lost'] as const;
 
 export type Picture = (typeof pictures)[number];
 
@@ -32,7 +32,7 @@ export type Picture = (typeof pictures)[number];
 export const siteCard = 'vault';
 
 /** The link cards the pages name, from design's (src/art/cards.ts). A host's has its picture's name. */
-export const linkCards = [siteCard, 'java', 'bedrock', 'hytale', 'valheim', 'plane'] as const;
+export const linkCards = [siteCard, 'java', 'bedrock', 'terraria', 'hytale', 'valheim', 'plane'] as const;
 
 export interface Host {
 	/** The picture the host has in the picker on quack.host, and the name of its link card. */
@@ -49,6 +49,7 @@ export interface Host {
 export const hosts: Record<string, Host> = {
 	'minecraft/java-edition': { picture: 'java', tone: '#044317' },
 	'minecraft/bedrock-edition': { picture: 'bedrock', tone: '#002d9c' },
+	terraria: { picture: 'terraria', tone: '#004144' },
 	hytale: { picture: 'hytale', tone: '#491d8b' },
 	valheim: { picture: 'valheim', tone: '#740937' },
 	quackplane: { picture: 'plane', tone: '#003a6d' },

@@ -9,7 +9,7 @@ export default defineConfig({
       title: "QuackVault",
       favicon: "/favicon.svg",
       description:
-        "Step-by-step guides for running a Minecraft: Java Edition, Minecraft: Bedrock Edition, Hytale or Valheim server on QuackHost.",
+        "Step-by-step guides for running a Minecraft, Terraria, Hytale or Valheim server on QuackHost.",
       // The whole look: the navbar from quack.host, the guide list, and
       // everything inside a guide. See src/theme.
       plugins: [quackhost()],
@@ -29,6 +29,10 @@ export default defineConfig({
         {
           label: "Minecraft: Bedrock Edition",
           items: [{ autogenerate: { directory: "minecraft/bedrock-edition" } }],
+        },
+        {
+          label: "Terraria",
+          items: [{ autogenerate: { directory: "terraria" } }],
         },
         {
           label: "Hytale",

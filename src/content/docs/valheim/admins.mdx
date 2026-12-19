@@ -1,0 +1,38 @@
+---
+title: Making a Player an Admin
+description: Let yourself or another player kick and ban players in-game on your Valheim server.
+summary: Let a player kick and ban others in-game
+words: admin, operator, OP, adminlist, moderator, kick, ban, unban, console, F5
+sidebar:
+  order: 6
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
+
+An admin can run Valheim's server commands in-game, such as `kick` and `ban`.
+
+## Making a player an admin
+<Steps>
+
+1. While the player is on your server, press F2 in Valheim, and write down their ID from the list. It starts with a letter for their platform, such as `V_76561198000000000` for Steam.
+
+2. On QuackPlane's **Files** page, open `adminlist.txt`, add the ID on a line of its own, with capitals as they are in Valheim, and save the file. Your server reads it by itself within half a minute.
+
+</Steps>
+
+To take it away again, delete their ID from the file.
+
+## Using the commands
+In Valheim's settings, under **Gameplay**, turn on **Enable Console**. Then press F5 in-game to open the console, and enter a command.
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `kick <player>` | Sends a player off your server. They can join again. |
+| `ban <player>` | Sends a player off and keeps them out. |
+| `banned` | Lists the IDs of everyone who's banned. |
+| `unban <ID>` | Lets a banned player join again. It takes an ID from that list, not a name. |
+| `save` | Saves the world now. |
+
+</Rows>

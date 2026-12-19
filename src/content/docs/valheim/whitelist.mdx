@@ -1,0 +1,27 @@
+---
+title: Setting Up a Whitelist
+description: Make sure only the players you choose can join your Valheim server, or keep a single player out.
+summary: Choose exactly who can join your server
+words: private server, permitted list, permittedlist, allowlist, ban, bannedlist, unban, Steam ID
+sidebar:
+  order: 4
+---
+import { Steps } from '@astrojs/starlight/components';
+
+A whitelist is the list of players who are allowed to join your Valheim server. Everyone else is turned away, even if they know the password. Valheim keeps it in a file, `permittedlist.txt`, and it's on as soon as there's a player in it.
+
+## Adding players
+<Steps>
+
+1. While the players are on your server, press F2 in Valheim, and write down each one's ID from the list. It starts with a letter for their platform, such as `V_76561198000000000` for Steam.
+
+2. On QuackPlane's **Files** page, open `permittedlist.txt`.
+
+3. Add each ID on a line of its own, with capitals as they are in Valheim, and save the file. Include your own ID, or you're kept out too.
+
+</Steps>
+
+Your server reads the file by itself within half a minute, without a restart. To let everyone with the password join again, delete the IDs.
+
+## Keeping one player out
+Add their ID to `bannedlist.txt` the same way. An [admin](/valheim/admins/) can do it in-game too, with `ban`.
