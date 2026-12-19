@@ -1,0 +1,52 @@
+---
+title: Installing Mods
+description: Turn on mods on your Valheim server, then add, configure, update and remove them.
+summary: Change the game with mods from Thunderstore
+words: BepInEx, Thunderstore, r2modman, Jotunn, Nexus, plugins, dll, modded, uninstall
+sidebar:
+  order: 2
+---
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+Your Valheim server can load mods made for BepInEx, as most Valheim mods are. Some run on the server alone. Most have to be installed by every player too, which Xbox, PlayStation and Nintendo Switch don't allow.
+
+## Turning mods on
+On QuackPlane's **Settings** page, under **Software**, set **Mods** to **On**, select **Save**, and restart your server. Your world stays as it is.
+
+## Adding a mod
+<Steps>
+
+1. On [Thunderstore](https://thunderstore.io/c/valheim/), open the mod's page, and select **Download**. Download the mods under **Required** too, but not BepInExPack Valheim, which your server has already.
+
+2. Extract each `.zip` file, and find the mod's `.dll` file. It's often in a folder called `plugins`.
+
+3. On QuackPlane's **Files** page, open the `BepInEx` folder, then `plugins`, and upload the `.dll` files.
+
+   <FileTree>
+
+   - **BepInEx/**
+     - config/
+     - **plugins/**
+       - GeeseMzing.dll mod you uploaded
+   - worlds_local/
+
+   </FileTree>
+
+4. Restart your Valheim server. Its console names each mod as it loads, such as `Loading [Geese-mzing 1.0.0]`.
+
+</Steps>
+
+If the mod is one players need too, each of them installs the same version in their own game. A mod manager, such as [r2modman](https://thunderstore.io/c/valheim/p/ebkr/r2modman/), does that for them.
+
+## Configuring a mod
+On the **Files** page, open the `BepInEx` folder, then `config`, and edit the `.cfg` file named after the mod. The mod makes it the first time your server starts with it. Restart your server afterwards.
+
+## Updating and removing mods
+To update a mod, upload its new `.dll` file in place of the old one. To remove it, delete the file. Both take effect when your server restarts.
+
+:::caution
+A world played without a mod can lose what came from it. Before you remove one, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up now** again to confirm.
+:::
+
+## When your server doesn't start
+Valheim updates itself each time your server starts, and a mod can stop working until its maker updates it too. Set **Mods** to **Off** to play without them until then. For the newest BepInEx, select **Set up again** on the **Settings** page, under **Software**.

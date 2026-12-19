@@ -1,0 +1,56 @@
+---
+title: Installing Mods
+description: Switch your Terraria server to tModLoader, then add, update and remove mods.
+summary: Play with tModLoader and its mods
+words: tModLoader, tmod, Steam Workshop, mod pack, Calamity, Magic Storage, modded, uninstall
+sidebar:
+  order: 2
+---
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+Your Terraria server can run tModLoader, which loads mods from the Steam Workshop. Every player needs [tModLoader](https://store.steampowered.com/app/1281930/tModLoader/) too, which is free on Steam for anyone who has Terraria there. Phones and consoles can't join while it's on.
+
+## Turning tModLoader on
+On QuackPlane's **Settings** page, under **Software**, set **tModLoader** to **On**, select **Save**, and restart your server.
+
+tModLoader runs an older Terraria, 1.4.4.9, so it plays worlds of its own. Your other worlds stay as they are, and you play them again by turning tModLoader off.
+
+## Adding mods
+<Steps>
+
+1. In tModLoader on your computer, turn on the mods you want on your server, under **Workshop**, then **Manage Mods**. The mods they need have to be on too.
+
+2. Go back to **Workshop**, select **Mod Packs**, then **Save Enabled as New Mod Pack**, and give it a name.
+
+3. Select **Open Mod Pack Folder**. Open the folder with that name, then `Mods`. It holds a `.tmod` file for each mod.
+
+4. On QuackPlane's **Files** page, open the `mods` folder, and upload the `.tmod` files.
+
+   <FileTree>
+
+   - **mods/**
+     - GeeseMzing.tmod mod you uploaded
+   - saves/
+   - tModLoader/
+
+   </FileTree>
+
+5. Restart your Terraria server. It loads every mod in the folder.
+
+</Steps>
+
+A friend who joins without one of the mods is offered it by your server. They join as in [Inviting Friends](/terraria/inviting/), but through **Join via IP**, as tModLoader has Terraria's older menu.
+
+If a mod is missing from your server, its console says why as it starts, such as `Missing mod: SerousCommonLib required by MagicStorage`. Upload the one it needs, and restart your server.
+
+## Bringing a modded world
+A world from your own tModLoader is two files, ending in `.wld` and `.twld`. Upload both to `saves/tModLoader/Worlds`, and follow [Uploading a World](/terraria/worlds/) from setting **World Name** on.
+
+## Updating and removing mods
+To update a mod, upload its new `.tmod` file in place of the old one. To remove it, delete the file. Both take effect when your server restarts.
+
+When tModLoader itself updates, [update your server](/terraria/updating/) the same way as for Terraria.
+
+:::caution
+A world played without a mod loses the blocks and items that came from it. Before you remove one, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up now** again to confirm.
+:::
