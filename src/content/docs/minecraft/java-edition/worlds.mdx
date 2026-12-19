@@ -85,4 +85,9 @@ A backup from a Spigot server, or from a Paper server on Minecraft 1.21.11 or ol
 
 </Rows>
 
+A backup from a Paper server on Minecraft 26.1 or newer goes onto another Paper server as it is. For a vanilla, Fabric, NeoForge or Forge server, move these files before you upload the world, from `dimensions/minecraft/overworld/data/minecraft` in your world folder to `data/minecraft`:
+
+- `world_gen_settings.dat`, the world's seed. Without it, your server picks a new one, and land nobody has visited yet won't fit the rest.
+- `game_rules.dat`, `world_clocks.dat`, `weather.dat`, `scheduled_events.dat` and `wandering_trader.dat`, the rest of the world's state, such as its game rules, the time of day and the weather.
+
 A Spigot backup can't go straight onto a Paper server on Minecraft 26.1 or newer. [Paper's migration guide](https://docs.papermc.io/paper/migration/) explains what to do instead.
