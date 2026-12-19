@@ -2,7 +2,7 @@
 title: Inviting Friends
 description: Connect your Hytale account to your Hytale server, and send your friends the address to join at.
 summary: Connect your Hytale account and send friends the address
-words: authenticate, authorize, device code, log in, port 5520, connect, invite
+words: authenticate, authorize, device code, log in, port 5520, connect, invite, domain, SRV record
 sidebar:
   order: 1
 ---
@@ -37,5 +37,7 @@ The login is kept in `.hytale-auth.json`, in your Hytale server's root file dire
 
 ## Sending friends the address
 Friends join at your server's address with `:5520` after it, such as `203.0.113.61:5520`. Hytale needs the port, even though it's the usual one.
+
+If you have a domain name, an SRV record lets friends join at one such as `play.example.com`, with no port. [Hytale's server manual](https://support.hytale.com/hc/en-us/articles/45326769420827-Hytale-Server-Manual#srv-record-support) has the steps.
 
 A friend whose Hytale is a different version from your server's can't join. See [Updating Your Server](/hytale/updating/).
