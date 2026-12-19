@@ -4,7 +4,7 @@ description: Update your Minecraft server to a new version of Minecraft, or keep
 summary: Update to a new Minecraft version, or stay on one
 words: update, upgrade, downgrade, UnsupportedClassVersionError
 sidebar:
-  order: 7
+  order: 10
 ---
 import { Steps } from '@astrojs/starlight/components';
 
@@ -19,9 +19,9 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
 
 1. Stop your Minecraft server.
 
-2. On QuackPlane's **Settings** page, under **Software**, set **Minecraft Version** to the version you want, such as `1.21.11`. On vanilla servers it's called **Server Version**, and on Spigot servers **Spigot Version**. With `latest`, your server gets the newest version each time it's set up again.
+2. On QuackPlane's **Settings** page, under **Software**, set **Minecraft Version** to the version you want, such as `1.21.11`. With `latest`, your server gets the newest version each time it's set up again.
 
-   On Forge and NeoForge servers, also empty **Forge Version** or **NeoForge version** if there's a version in it, as that overrides **Minecraft Version**.
+   On a NeoForge server, also empty **NeoForge version** if there's a version in it, as that one decides the Minecraft version too.
 
 3. Under **Software** too, set **Java** to the version your Minecraft version needs.
 
@@ -35,10 +35,10 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
 
 4. Select **Save**, then **Back up and change**. QuackPlane takes a backup, then sets the new version up.
 
-5. Replace your plugins or mods with their versions for the new Minecraft version, as in [Installing Custom Plugins](/minecraft/java-edition/plugins/) or [Installing Custom Mods](/minecraft/java-edition/mods/).
+5. Replace your plugins or mods with their versions for the new Minecraft version, as in [Installing Plugins](/minecraft/java-edition/plugins/) or [Installing Mods](/minecraft/java-edition/mods/).
 
 6. Start your Minecraft server.
 
 </Steps>
 
-If your server won't start, check its **Java** against the table first. For most Java version errors, QuackPlane also shows **Unsupported Java version**, where you can pick the image and select **Update Docker image**.
+If your server won't start, check its **Java** against the table first. For most Java version errors, QuackPlane also shows **Unsupported Java version** on the **Console** page: choose the right Java there and select **Update Docker image**, and your server restarts with it.

@@ -4,7 +4,7 @@ description: Install behavior packs and resource packs on your Bedrock Edition s
 summary: Add behavior packs and resource packs to your server
 words: mods, texture pack, mcaddon, mcpack
 sidebar:
-  order: 1
+  order: 2
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
 
@@ -45,7 +45,7 @@ Many add-ons need experimental features turned on, which your Minecraft server c
      - geese-mzing-rp/ resource pack you uploaded
        - manifest.json
    - worlds/
-     - quackcraft/ your world, chosen on the Settings page
+     - quackcraft/ the world your server plays
        - **world_behavior_packs.json**
        - **world_resource_packs.json**
    - server.properties
@@ -65,7 +65,7 @@ Many add-ons need experimental features turned on, which your Minecraft server c
    }
    ```
 
-4. In your world's folder, create a file called `world_behavior_packs.json` (or edit it, if it's already there) and add your behavior pack's `uuid` and `version`.
+4. In the folder of the world your server plays, create a file called `world_behavior_packs.json` (or edit it, if it's already there) and add your behavior pack's `uuid` and `version`.
 
    ```json title="world_behavior_packs.json"
    [

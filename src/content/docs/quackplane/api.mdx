@@ -45,7 +45,7 @@ Each request below adds its path, such as `/power`, to this address, which ends 
 https://plane.quack.host/api/client/servers/1a2b3c4d
 ```
 
-The ID is the `identifier` in the list of your servers, and your server's **Settings** page shows it too, after "ID" in the small print at the bottom. Send a body as JSON, with `Content-Type: application/json`.
+The ID is the `identifier` in the list of your servers, and it's in the address of your server's pages in QuackPlane too, after `/server/`. Send a body as JSON, with `Content-Type: application/json`.
 
 <Rows>
 
@@ -69,4 +69,4 @@ curl -H "Authorization: Bearer pacc_YourKey" \
   https://plane.quack.host/api/client/servers/1a2b3c4d/power
 ```
 
-QuackPlane lists every request it takes, such as for files and schedules, at [plane.quack.host/docs/api/client](https://plane.quack.host/docs/api/client), while you're logged in.
+QuackPlane lists every request it takes, such as for files and schedules, at `plane.quack.host/docs/api/client`, while you're logged in.
