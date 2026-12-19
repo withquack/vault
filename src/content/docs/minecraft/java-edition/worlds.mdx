@@ -1,89 +1,48 @@
 ---
 title: Uploading a World
-description: Upload a singleplayer world, a downloaded map or a server backup to your Minecraft server.
+description: Bring a singleplayer world, a downloaded map or a world from another server to your Minecraft server.
 summary: Bring your singleplayer world or a downloaded map to your server
-words: custom world, transfer, import, migrate, move a save
+words: custom world, transfer, import, migrate, move a save, zip, bring a world in, nether, the end, another host, inventory
 sidebar:
   order: 3
 ---
-import { FileTree, Steps } from '@astrojs/starlight/components';
-import Rows from '../../../../theme/Rows.astro';
+import { Steps } from '@astrojs/starlight/components';
 
-Your Minecraft server can load any Java Edition world: one you built in singleplayer, a map you downloaded, or a backup of another server.
-
-## Finding your world
-Singleplayer worlds are saved in the `saves` folder of your Minecraft game, which you can find here:
-
-- **Windows**: `%appdata%\.minecraft\saves`
-- **macOS**: `~/Library/Application Support/minecraft/saves`
-- **Linux**: `~/.minecraft/saves`
-
-Each folder in there is one of your worlds. If you downloaded a map, it usually comes as a `.zip` file. Extract it, and make sure `level.dat` sits directly inside the folder you're going to upload, not in another folder within it.
-
-<FileTree>
-
-- **quackcraft/** your world folder
-  - data/
-  - datapacks/
-  - dimensions/
-    - minecraft/
-      - overworld/
-      - the_nether/
-      - the_end/
-  - players/
-  - level.dat
-  - …
-
-</FileTree>
-
-Worlds from before Minecraft 26.1 have `region/`, `DIM-1/` and `DIM1/` folders instead of `dimensions/`. Your server upgrades them the first time it loads them, which makes that start take longer.
+Your Minecraft server can play any Java Edition world: one you built in singleplayer, a map you downloaded, or one from another server. It goes in as a `.zip` file, and your inventory comes with it when you join with the same Minecraft account.
 
 :::caution
-Your server needs to run your world's Minecraft version, or a newer one. A newer one upgrades the world for good, and older versions can't open it again. To choose your server's version, see [Changing the Minecraft Version](/minecraft/java-edition/version/).
+Your server needs to run your world's Minecraft version, or a newer one. A newer one upgrades the world for good, and older versions can't open it again, so keep your `.zip` file. To choose your server's version, see [Changing the Minecraft Version](/minecraft/java-edition/version/).
 :::
+
+## Zipping a singleplayer world
+A map you downloaded is usually a `.zip` file already.
+
+<Steps>
+
+1. In Minecraft, go to **Singleplayer**, select your world, then **Edit**, then **Open World Folder**.
+
+2. Go up one folder, to where the folder with your world's name is.
+
+3. Right-click that folder, and compress it to a `.zip` file.
+
+</Steps>
 
 ## Uploading your world
 <Steps>
 
-1. Stop your Minecraft server. Changing worlds while the server is running can corrupt them.
+1. On QuackPlane's **Worlds** page, under **Bring a world in**, select **Choose a zip**, and choose your file. The page says which world is in it.
 
-2. If your world folder's name has spaces in it, rename it without them. Then open QuackPlane's **Files** page, which starts in your server's root file directory, and drag your world folder onto the page. Dragging uploads the folder with everything in it; the upload button takes files, not folders.
+2. Select **Bring it in**, and keep the page open until it's sent. If your connection drops, choose the same file again, and it carries on where it stopped.
 
-   <FileTree>
-
-   - logs/
-   - **quackcraft/** world you uploaded
-     - dimensions/
-     - level.dat
-     - …
-   - world/ your server's current world
-   - server.properties
-
-   </FileTree>
-
-3. On QuackPlane's **Worlds** page, select your world in the list, then **Play this one**.
-
-4. Start your Minecraft server.
+3. Select **Restart now**, above the list of your worlds. If your server is stopped, start it instead.
 
 </Steps>
 
-Your server's previous world stays on the **Worlds** page too. You can switch back to it the same way, or delete it there once you're sure you don't need it anymore.
+Your server's previous world stays on the **Worlds** page. To go back to it, select it, then **Play this one**, then **Restart now**.
 
 ## Moving a world from another server
-A backup from a Spigot server, or from a Paper server on Minecraft 1.21.11 or older, keeps the Nether and the End outside the world folder, in folders named after it.
+Zip the world's folder. If there are folders named after it beside it, such as `quackcraft_nether` and `quackcraft_the_end`, put them in the same `.zip` file: they hold its Nether and End, and QuackPlane puts them where your server looks for them. Then upload it the same way.
 
-<Rows>
+A `.zip` file that's too big for your browser can go over SFTP, with the details on the **Settings** page, under **SFTP**. Put it in your server's own folder, and it's listed under **Bring a world in**, with **Bring in** beside it.
 
-| Going to | |
-| --- | --- |
-| To a Paper server | Upload `quackcraft_nether` and `quackcraft_the_end` beside your world folder. If you renamed your world folder, give them its new name too. Without them, your server makes a new Nether and End. |
-| To a Fabric or NeoForge server | Before you upload your world, move the `DIM-1` folder out of `quackcraft_nether`, and the `DIM1` folder out of `quackcraft_the_end`, into your world folder. |
-
-</Rows>
-
-A backup from a Paper server on Minecraft 26.1 or newer goes onto another Paper server as it is. For a Fabric or NeoForge server, move these files before you upload the world, from `dimensions/minecraft/overworld/data/minecraft` in your world folder to `data/minecraft`:
-
-- `world_gen_settings.dat`, the world's seed. Without it, your server picks a new one, and land nobody has visited yet won't fit the rest.
-- `game_rules.dat`, `world_clocks.dat`, `weather.dat`, `scheduled_events.dat` and `wandering_trader.dat`, the rest of the world's state, such as its game rules, the time of day and the weather.
-
-A Spigot backup can't go straight onto a Paper server on Minecraft 26.1 or newer. [Paper's migration guide](https://docs.papermc.io/paper/migration/) explains what to do instead.
+A world from a Spigot server on Minecraft 26.1 or newer can't come straight in. [Paper's migration guide](https://docs.papermc.io/paper/migration/) explains what to do first.

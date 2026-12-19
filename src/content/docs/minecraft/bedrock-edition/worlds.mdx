@@ -1,65 +1,40 @@
 ---
 title: Uploading a World
-description: Export a world from your own Bedrock Edition game and upload it to your Minecraft server.
-summary: Upload a world from your own game to your server
-words: custom world, transfer, import, migrate, move a save, mcworld
+description: Export a world from your own Bedrock Edition game, and bring it to your Minecraft server.
+summary: Bring a world from your own game to your server
+words: custom world, transfer, import, migrate, move a save, mcworld, zip, bring a world in, another host, inventory
 sidebar:
   order: 3
 ---
-import { FileTree, Steps } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
-Your Minecraft server can load a world from your own Bedrock Edition game.
-
-:::note
-Only Minecraft on Windows has the **Export World** button.
-:::
+Your Minecraft server can play a world from your own Bedrock Edition game, or from another server. It goes in as a `.mcworld` or `.zip` file.
 
 ## Exporting your world
+Only Minecraft on Windows has the **Export World** button.
+
+What you carry doesn't come along, as Minecraft keeps it apart for the world's owner, so put it in a chest first.
+
 <Steps>
 
 1. In Minecraft on Windows, go to your list of worlds and select the pencil icon next to the world you want to upload.
 
-2. Select **Export World**, under **File Management** in the **General** settings. This saves your world as a `.mcworld` file.
-
-3. A `.mcworld` file is a `.zip` file with a different name. In File Explorer's **View** menu, turn on **File name extensions**, so you can see and change the file's ending. Rename the file to end in `.zip`, then right-click it and select **Extract All**. This gives you a folder named after the file, with your world inside.
-
-   <FileTree>
-
-   - **quackcraft/** your world folder
-     - db/
-     - level.dat
-     - levelname.txt
-     - world_icon.jpeg
-
-   </FileTree>
+2. Select **Export World**, under **File Management** in the **General** settings, and save the `.mcworld` file.
 
 </Steps>
 
 ## Uploading your world
 <Steps>
 
-1. Stop your Minecraft server. Changing worlds while the server is running can corrupt them.
+1. On QuackPlane's **Worlds** page, under **Bring a world in**, select **Choose a zip**, and choose your `.mcworld` file. The page says which world is in it.
 
-2. On QuackPlane's **Files** page, open the `worlds` folder, and drag your world folder onto the page. Dragging uploads the folder with everything in it; the upload button takes files, not folders.
+2. Select **Bring it in**, and keep the page open until it's sent. If your connection drops, choose the same file again, and it carries on where it stopped.
 
-   <FileTree>
-
-   - behavior_packs/
-   - resource_packs/
-   - **worlds/**
-     - default/ your server's first world
-     - **quackcraft/** world you uploaded
-       - db/
-       - level.dat
-       - levelname.txt
-   - server.properties
-
-   </FileTree>
-
-3. On QuackPlane's **Worlds** page, select your world in the list, then **Play this one**.
-
-4. Start your Minecraft server.
+3. Select **Restart now**, above the list of your worlds. If your server is stopped, start it instead.
 
 </Steps>
 
-Your server's previous world stays on the **Worlds** page too. You can switch back to it the same way, or delete it there once you're sure you don't need it anymore.
+Your server's previous world stays on the **Worlds** page. To go back to it, select it, then **Play this one**, then **Restart now**.
+
+## Moving a world from another server
+On the other server, zip the world's folder, which is in its `worlds` folder. Then upload the `.zip` file the same way.
