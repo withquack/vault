@@ -1,0 +1,59 @@
+---
+title: Adding a Resource Pack
+description: Give everyone on your Minecraft server the same textures and sounds, with a resource pack that Minecraft downloads as they join.
+summary: Give every player the same textures and sounds
+words: texture pack, server resource pack, custom textures, custom resource pack, sha1, require, Faithful
+sidebar:
+  order: 8
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A resource pack changes how Minecraft looks and sounds. Your Java Edition server can offer one to every player: Minecraft asks them as they join, and downloads the pack for them.
+
+## Adding the pack
+<Steps>
+
+1. On [Modrinth](https://modrinth.com/resourcepacks), open the pack, and select **Versions**. Right-click the **Download** button beside your server's Minecraft version, and copy its link.
+
+2. Stop your Minecraft server.
+
+3. On QuackPlane's **Files** page, open `server.properties`, and paste the link after `resource-pack=`.
+
+   ```properties title="server.properties"
+   resource-pack=https://cdn.modrinth.com/data/a1b2c3d4/versions/e5f6g7h8/geese-mzing.zip
+   ```
+
+4. Start your Minecraft server.
+
+</Steps>
+
+To stop offering the pack, delete the link, and restart your server.
+
+## Using a pack of your own
+Put the pack's `.zip` file somewhere with a link that downloads it at once. A link to a page with a download button on it doesn't work. In the `.zip` file, `pack.mcmeta` has to be at the top, not inside a folder, and the file can be 250 MiB at most.
+
+When you change the pack, give its file a new name, so its link changes too. Under the same link, players keep the copy they already have.
+
+## Choosing how it's offered
+These are in `server.properties` too. Stop your server before you change them.
+
+<Rows>
+
+| Setting | |
+| --- | --- |
+| `require-resource-pack` | With `true`, players who turn the pack down can't play on your server. |
+| `resource-pack-prompt` | Your own line in the question players get, in quotes, such as `"The geese look better with it"`. |
+| `resource-pack-sha1` | The SHA-1 of the pack's file, 40 letters and numbers, so Minecraft can tell that it got the right file. It works without. When you change the pack, change this too. |
+
+</Rows>
+
+## When a player doesn't get the pack
+<Rows>
+
+| What they see | |
+| --- | --- |
+| Server resource pack couldn't be applied | Minecraft couldn't download or open the pack. Open its link in your own browser: the `.zip` file has to download at once. If `resource-pack-sha1` is set, check that it belongs to this file. |
+| Minecraft never asks about a pack | They've turned packs from your server off. In **Multiplayer**, they select your server, then **Edit**, and set **Server Resource Packs** to **Prompt**. |
+
+</Rows>

@@ -1,8 +1,8 @@
 ---
 title: Changing Server Settings
-description: Change your Minecraft server's difficulty, game mode, player limit, message of the day and game rules.
+description: Change your Minecraft server's difficulty, game mode, player limit, message of the day, game rules and icon.
 summary: Change the difficulty, player limit, game rules and more
-words: keepinventory, mobgriefing, dodaylightcycle, sleep, configure
+words: keepinventory, mobgriefing, dodaylightcycle, sleep, configure, server icon, server picture, logo
 sidebar:
   order: 6
 ---
@@ -72,3 +72,16 @@ gamerule keep_inventory true
 </Rows>
 
 Before Minecraft 1.21.9, PvP wasn't a game rule: it was set with `pvp` in `server.properties`.
+
+## Setting a server icon
+The icon is the picture beside your server's name in players' server lists.
+
+<Steps>
+
+1. Make a `.png` picture of exactly 64 by 64 pixels, and name it `server-icon.png`. Minecraft doesn't show one of any other size.
+
+2. On QuackPlane's **Files** page, upload it into your server's root file directory, where `server.properties` is.
+
+3. Restart your Minecraft server.
+
+</Steps>
