@@ -20,6 +20,7 @@
  */
 import { getCollection } from 'astro:content';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import { set } from '../search/guides';
 import Art from './Art.astro';
 import { folderOf, hostOf } from './site';
 
@@ -43,7 +44,7 @@ const textOf = (href: string) => {
 	const data = docs.find((doc) => key(doc.id) === key(href))?.data as
 		| { summary?: string; description?: string }
 		| undefined;
-	return data?.summary ?? data?.description;
+	return set(data?.summary ?? data?.description ?? '');
 };
 
 const groups = Astro.locals.starlightRoute.sidebar
@@ -236,6 +237,13 @@ const groups = Astro.locals.starlightRoute.sidebar
 		transition:
 			opacity 70ms var(--qv-ease),
 			translate 110ms var(--qv-ease);
+	}
+
+	/* The arrow shows where a pointer is, which a phone has none of: there its room goes to the words. */
+	@media (max-width: 41.99rem) {
+		li svg {
+			display: none;
+		}
 	}
 
 	li a:hover,

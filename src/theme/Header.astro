@@ -3,7 +3,7 @@
  * The navbar: a strip built like the one on quack.host, at the same sizes
  * and in the same colors, but QuackVault's own. At the near end, the
  * mascot and the name, which lead to the list of guides; in the middle of
- * the strip, Starlight's search as a bar; and at the far end the way home to
+ * the strip, search as a bar; and at the far end the way home to
  * quack.host, and the account button once there is something to log in to.
  *
  * It does not carry quack.host's three links. "QuackVault" and "QuackHost"
@@ -15,10 +15,10 @@
  *
  * The strip is dark in both themes, like a masthead.
  */
-import Search from '@astrojs/starlight/components/Search.astro';
 import GooseAvatar from './GooseAvatar.astro';
 import FlyHome from './FlyHome.astro';
 import Logo from './Logo.astro';
+import Search from './Search.astro';
 import { account, home } from './site';
 
 const { hasSidebar } = Astro.locals.starlightRoute;
@@ -127,7 +127,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 
 		if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
 		// Leave keys alone while someone is typing or using the search window.
-		if (isTyping(event.target) || document.body.hasAttribute('data-search-modal-open')) return;
+		if (isTyping(event.target) || document.querySelector('dialog[open]')) return;
 
 		const key = event.key.toLowerCase();
 
@@ -239,38 +239,10 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		display: flex;
 	}
 
-	/*
-	 * Search. Starlight's button and window, restyled: a square at the far
-	 * end on a narrow screen, and from 672px a bar in the middle of the strip.
-	 */
+	/* Search (Search.astro): a square at the far end on a narrow screen, and from 672px a bar in the middle of the strip. */
 	.qv-search {
 		display: flex;
 		margin-inline-start: auto;
-	}
-
-	.qv-search :global(button[data-open-modal]) {
-		justify-content: center;
-		gap: 0.75rem;
-		width: 3rem;
-		max-width: none;
-		height: 3rem;
-		border: 0;
-		border-radius: 0;
-		padding: 0;
-		background-color: transparent;
-		color: var(--text);
-		font-size: 1.25rem;
-		transition: background-color 70ms var(--ease);
-	}
-
-	.qv-search :global(button[data-open-modal]:hover) {
-		background-color: var(--layer);
-		color: var(--text);
-	}
-
-	.qv-search :global(button[data-open-modal] > span),
-	.qv-search :global(button[data-open-modal] > kbd) {
-		display: none;
 	}
 
 	.qv-end {
@@ -362,45 +334,6 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		.qv-end {
 			justify-self: end;
 		}
-
-		.qv-search :global(button[data-open-modal]) {
-			justify-content: flex-start;
-			width: 16rem;
-			padding-inline: 0.75rem;
-			background-color: var(--layer);
-			color: var(--text-2);
-			font-size: 1rem;
-		}
-
-		.qv-search :global(button[data-open-modal]:hover) {
-			background-color: #333333;
-		}
-
-		.qv-search :global(button[data-open-modal] > svg) {
-			font-size: 1.125rem;
-		}
-
-		.qv-search :global(button[data-open-modal] > span) {
-			display: inline;
-		}
-
-		/* The shortcut, set like the key hints in the account menu. */
-		.qv-search :global(button[data-open-modal] > kbd) {
-			display: flex;
-			gap: 0.25em;
-			margin-inline-start: auto;
-			border-radius: 0;
-			padding: 0;
-			background: none;
-			color: var(--text-3);
-			font-family: var(--__sl-font-mono);
-			font-size: 0.75rem;
-			letter-spacing: 0.32px;
-		}
-
-		.qv-search :global(button[data-open-modal] > kbd kbd) {
-			font-family: inherit;
-		}
 	}
 
 	/* From 800px the menu button is gone, and its room goes to the words
@@ -416,13 +349,6 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 
 		.qv-login {
 			display: inline;
-		}
-	}
-
-	/* With room to spare, a longer bar. */
-	@media (min-width: 66rem) {
-		.qv-search :global(button[data-open-modal]) {
-			width: 22rem;
 		}
 	}
 </style>

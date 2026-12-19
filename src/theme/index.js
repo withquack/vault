@@ -13,6 +13,7 @@
  *   PageFrame.astro         the skeleton: navbar, guide list, page
  *   TwoColumnContent.astro  the page and "On this page" beside it
  *   Header.astro            the navbar
+ *   Search.astro            search: its button in the navbar, and its window
  *   Sidebar.astro           the guide list
  *   PageSidebar.astro       "On this page"
  *   PageTitle.astro         a guide's title
@@ -48,6 +49,8 @@ export default function quackhost() {
 				addRouteMiddleware({ entrypoint: './src/theme/head.js' });
 				updateConfig({
 					components: { ...components, ...config.components },
+					// Search is the site's own (Search.astro), on an index of its own, so Starlight's is not built.
+					pagefind: false,
 					customCss: [
 						'@fontsource/ibm-plex-sans/300.css',
 						'@fontsource/ibm-plex-sans/400.css',

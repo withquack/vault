@@ -1,0 +1,561 @@
+---
+/**
+ * Search: the button in the navbar, and the window it opens. How a guide is
+ * found is in src/search/find.ts; this shows what was.
+ *
+ * The results stand under the game they are for, the reader's own first, as
+ * half of the guides share their name with another game's. Each is a row as
+ * on a game's page: the guide, then the passage that has the words, which
+ * the row leads to.
+ *
+ * Nothing is fetched until the window opens. A result leaves the window open
+ * behind it, so Back from the wrong guide returns to the other results.
+ */
+import { discord } from './site';
+---
+
+<button type="button" id="search-open" class="open" aria-haspopup="dialog" aria-keyshortcuts="Control+K">
+	<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+		<path d="M29,27.5859l-7.5521-7.5521a11.0177,11.0177,0,1,0-1.4141,1.4141L27.5859,29ZM4,13a9,9,0,1,1,9,9A9.01,9.01,0,0,1,4,13Z"></path>
+	</svg>
+	<span>Search</span>
+	<kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+
+<script is:inline>
+	// Before it is drawn, so the key is the right one from the first frame.
+	if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+		const open = document.getElementById('search-open');
+		open.setAttribute('aria-keyshortcuts', 'Meta+K');
+		open.querySelector('kbd').textContent = '⌘ K';
+	}
+</script>
+
+<dialog id="search" aria-labelledby="search-name">
+	<div class="window">
+		<form role="search">
+			<label for="search-field" id="search-name">Search the guides</label>
+			<button type="button" class="close">Close</button>
+			<input
+				id="search-field"
+				type="search"
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				enterkeyhint="go"
+				autofocus
+			/>
+		</form>
+		<p class="said" role="status"></p>
+		<div class="found"></div>
+	</div>
+
+	<template id="search-game">
+		<section>
+			<h2></h2>
+			<ul></ul>
+		</section>
+	</template>
+	<template id="search-hit">
+		<li>
+			<a>
+				<span class="words">
+					<span class="title"></span>
+					<span class="text"></span>
+				</span>
+				<svg class="pixel-arrow" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+					<path d="M1 9h18v2H1zM15 7h2v2h-2zM13 5h2v2h-2zM11 3h2v2h-2zM15 11h2v2h-2zM13 13h2v2h-2zM11 15h2v2h-2z"></path>
+				</svg>
+			</a>
+		</li>
+	</template>
+	<template id="search-none">
+		<span>No guide has “<b></b>” in it. Ask our <a href={discord}>Discord flock</a>, where fellow server administrators are happy to help.</span>
+	</template>
+</dialog>
+
+<script>
+	import type { Found, Hit } from '../search/find';
+	import type { Guide } from '../search/guides';
+
+	const open = document.querySelector<HTMLButtonElement>('#search-open')!;
+	const dialog = document.querySelector<HTMLDialogElement>('#search')!;
+	const field = dialog.querySelector('input')!;
+	const said = dialog.querySelector<HTMLElement>('.said')!;
+	const found = dialog.querySelector<HTMLElement>('.found')!;
+
+	/** A copy of what a template holds. */
+	const copy = (id: string) =>
+		(dialog.querySelector<HTMLTemplateElement>(id)!.content.cloneNode(true) as DocumentFragment)
+			.firstElementChild as HTMLElement;
+
+	let find: ((query: string) => Found) | undefined;
+	let asking: Promise<void> | undefined;
+
+	const load = async () => {
+		const [{ searcher }, answer] = await Promise.all([import('../search/find'), fetch('/search.json')]);
+		if (!answer.ok) throw new Error(`/search.json: ${answer.status}`);
+		const guides: Guide[] = await answer.json();
+		// The folder of guides this page is in, if it is in one: its game's results come first.
+		const here = guides
+			.map(({ url }) => url.replace(/[^/]+\/$/, ''))
+			.find((folder) => location.pathname.startsWith(folder));
+		const search = searcher(guides);
+		find = (query) => search(query, here);
+	};
+
+	/** Says a line over the results, or only to a screen reader, where they speak for themselves. */
+	const say = (line: string | Node, heard = false) => {
+		said.classList.toggle('heard', heard);
+		said.replaceChildren(line);
+	};
+
+	const rowOf = ({ url, title, text }: Hit) => {
+		const row = copy('#search-hit');
+		row.querySelector('a')!.href = url;
+		row.querySelector('.title')!.textContent = title;
+		row.querySelector('.text')!.append(
+			...text.map(({ text, mark }) => {
+				if (!mark) return text;
+				const marked = document.createElement('mark');
+				marked.textContent = text;
+				return marked;
+			})
+		);
+		return row;
+	};
+
+	const show = () => {
+		const query = field.value.trim();
+		if (!find || query.length < 2) {
+			if (find) say('');
+			return found.replaceChildren();
+		}
+
+		const { hits, close } = find(query);
+		const games = [...new Set(hits.map(({ game }) => game))];
+		found.replaceChildren(
+			...games.map((game) => {
+				const own = hits.filter((hit) => hit.game === game);
+				const group = copy('#search-game');
+				group.querySelector('h2')!.textContent = game;
+				group.querySelector('ul')!.append(...own.map(rowOf));
+				if (own[0].tone) group.style.setProperty('--tone', own[0].tone);
+				return group;
+			})
+		);
+		dialog.scrollTop = 0;
+
+		if (!hits.length) {
+			const none = copy('#search-none');
+			none.querySelector('b')!.replaceWith(query);
+			say(none);
+		} else if (close) {
+			say(`No guide has all of those words. ${hits.length > 1 ? 'These come' : 'This comes'} closest:`);
+		} else {
+			say(hits.length > 1 ? `${hits.length} guides` : '1 guide', true);
+		}
+	};
+
+	/** Fetches the guides once, and again after a try that failed. */
+	const ready = () => {
+		if (find) return show();
+		asking ??= (async () => {
+			const slow = setTimeout(() => say('Fetching the guides'), 1000);
+			try {
+				await load();
+				say('');
+				show();
+			} catch {
+				say('The guides could not be fetched. Check your connection, then type again.');
+				asking = undefined;
+			} finally {
+				clearTimeout(slow);
+			}
+		})();
+	};
+
+	const start = () => {
+		dialog.showModal();
+		field.select();
+		ready();
+	};
+
+	open.addEventListener('click', start);
+	dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+	field.addEventListener('input', ready);
+
+	// A press beside the window closes it. Where it began is what counts: selecting text may end outside.
+	dialog.addEventListener('pointerdown', (event) => event.target === dialog && dialog.close());
+
+	// Enter opens the first result.
+	dialog.querySelector('form')!.addEventListener('submit', (event) => {
+		event.preventDefault();
+		found.querySelector('a')?.click();
+	});
+
+	// A section of the page already open is behind the window.
+	found.addEventListener('click', (event) => {
+		const link = (event.target as Element).closest('a');
+		const aside = event.ctrlKey || event.metaKey || event.shiftKey;
+		if (link && !aside && link.pathname === location.pathname) dialog.close();
+	});
+
+	// Escape closes the window at once, where Chrome would first empty the field. The arrow keys go from the field
+	// down through the results, and back.
+	dialog.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			return dialog.close();
+		}
+		const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+		if (!step) return;
+		event.preventDefault();
+		const stops = [field, ...found.querySelectorAll('a')];
+		stops[stops.indexOf(document.activeElement as HTMLAnchorElement) + step]?.focus();
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey)) return;
+		event.preventDefault();
+		if (!event.repeat) dialog.open ? dialog.close() : start();
+	});
+</script>
+
+<style>
+	/* The button: a square on a narrow screen, in the navbar's own colors (Header.astro). */
+	.open {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		width: 3rem;
+		height: 3rem;
+		border: 0;
+		padding: 0;
+		background-color: transparent;
+		color: var(--text);
+		font: inherit;
+		cursor: pointer;
+		transition: background-color 70ms var(--ease);
+	}
+
+	.open:hover {
+		background-color: var(--layer);
+	}
+
+	/* On a narrow screen the icon stands alone, and the word is for a screen reader. */
+	.open > span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.open > kbd {
+		display: none;
+	}
+
+	/* Set like the key hints in the account menu. */
+	.open kbd {
+		margin-inline-start: auto;
+		color: var(--text-3);
+		font-family: var(--__sl-font-mono);
+		font-size: 0.75rem;
+		line-height: 1rem;
+		letter-spacing: 0.32px;
+	}
+
+	/* The window: the whole screen on a phone. */
+	dialog {
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		border: 0;
+		padding: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scroll-padding-block: 8rem 1rem;
+		background-color: var(--qv-layer);
+		color: var(--qv-text);
+	}
+
+	dialog::backdrop {
+		background-color: rgb(0 0 0 / 0.6);
+	}
+
+	.window {
+		padding: 0 1rem 1rem;
+	}
+
+	/* The field stays in sight while the results scroll under it. */
+	form {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		padding-block: 0.5rem 1rem;
+		background-color: var(--qv-layer);
+	}
+
+	label {
+		color: var(--qv-text-2);
+		font-size: 0.75rem;
+		line-height: 1rem;
+		letter-spacing: 0.32px;
+	}
+
+	.close {
+		height: 2.5rem;
+		margin-inline-end: -1rem;
+		border: 0;
+		padding-inline: 1rem;
+		background-color: transparent;
+		color: var(--qv-text);
+		font: inherit;
+		font-size: 0.875rem;
+		cursor: pointer;
+	}
+
+	input {
+		grid-column: 1 / -1;
+		width: 100%;
+		height: 3rem;
+		border: 0;
+		border-radius: 0;
+		padding-inline: 1rem;
+		background-color: var(--qv-layer-2);
+		color: var(--qv-text);
+		font: inherit;
+		appearance: none;
+	}
+
+	/* Chrome's and Safari's own button to empty the field, drawn as Carbon's close. */
+	input::-webkit-search-cancel-button {
+		appearance: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		background-color: var(--qv-text);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+		cursor: pointer;
+	}
+
+	input:focus-visible,
+	.close:focus-visible {
+		outline: 2px solid var(--qv-focus);
+		outline-offset: -2px;
+	}
+
+	.said {
+		margin: 0;
+		color: var(--qv-text-2);
+		text-wrap: pretty;
+	}
+
+	.said.heard {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.said :global(a) {
+		color: var(--qv-link);
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+
+	.said :global(a:hover) {
+		color: var(--qv-link-hover);
+	}
+
+	/* The results of one game, and the game's own color, which its rows fill with: a page of its guides does the same. */
+	section {
+		--tone: #393939;
+
+		margin-top: 1rem;
+	}
+
+	.heard + .found > section:first-child {
+		margin-top: 0;
+	}
+
+	h2 {
+		margin: 0;
+		padding-block: 0.5rem;
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.5rem;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* The hairline belongs to the row below, which gives its pixel back: 76px, and 20px for each further line. */
+	li + li a {
+		border-top: 1px solid var(--qv-layer);
+		padding-top: calc(0.9375rem - 1px);
+	}
+
+	li a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 0.9375rem 1rem;
+		background-color: var(--qv-layer-2);
+		color: var(--qv-text);
+		text-decoration: none;
+		transition:
+			background-color 70ms var(--qv-ease),
+			color 70ms var(--qv-ease);
+	}
+
+	.words {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		min-width: 0;
+	}
+
+	.title {
+		line-height: 1.5rem;
+	}
+
+	/* Enough of the passage to say whether it is the one: three lines on a phone, two on a wider screen. */
+	.text {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		overflow: hidden;
+		color: var(--qv-text-2);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		letter-spacing: 0.16px;
+		overflow-wrap: anywhere;
+	}
+
+	.text :global(mark) {
+		background: none;
+		color: var(--qv-text);
+		font-weight: 600;
+	}
+
+	/* The arrow shows where a pointer is, which a phone has none of: there its room goes to the words. */
+	li svg {
+		display: none;
+		flex: none;
+		opacity: 0;
+		transition:
+			opacity 70ms var(--qv-ease),
+			translate 110ms var(--qv-ease);
+	}
+
+	li a:is(:hover, :focus-visible) {
+		background-color: var(--tone);
+		color: #ffffff;
+	}
+
+	li a:is(:hover, :focus-visible) :is(.text, .text :global(mark)) {
+		color: #ffffff;
+	}
+
+	li a:is(:hover, :focus-visible) svg {
+		opacity: 1;
+	}
+
+	li a:hover svg {
+		translate: 0.25rem 0;
+	}
+
+	li a:focus-visible {
+		outline: 2px solid var(--qv-focus);
+		outline-offset: -2px;
+	}
+
+	@media (min-width: 42rem) {
+		/* The button is a bar in the middle of the strip. */
+		.open {
+			justify-content: flex-start;
+			width: 16rem;
+			padding-inline: 0.75rem;
+			background-color: var(--layer);
+			color: var(--text-2);
+		}
+
+		.open:hover {
+			background-color: #333333;
+		}
+
+		.open > span {
+			position: static;
+			width: auto;
+			height: auto;
+			clip-path: none;
+		}
+
+		.open > kbd {
+			display: inline;
+		}
+
+		/* The window stands under the strip, as tall as what is in it. */
+		dialog {
+			width: 40rem;
+			height: fit-content;
+			max-height: calc(100dvh - 8rem);
+			margin: 4rem auto auto;
+		}
+
+		.window {
+			padding: 0 1.5rem 1.5rem;
+		}
+
+		form {
+			padding-block: 1.5rem 1rem;
+			row-gap: 0.5rem;
+		}
+
+		.text {
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
+		}
+
+		li svg {
+			display: block;
+		}
+
+		/* Escape, or a press beside the window, closes it. */
+		.close:not(:focus-visible) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
+
+	@media (min-width: 66rem) {
+		.open {
+			width: 22rem;
+		}
+	}
+</style>
+
+<style is:global>
+	/* The page behind the window does not scroll. */
+	html:has(#search[open]) {
+		overflow: hidden;
+	}
+</style>

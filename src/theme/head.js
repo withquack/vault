@@ -16,7 +16,7 @@ import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import { hostOf, siteCard } from './site';
 
 /** A page's name with the game it is for, such as "Installing Mods in Hytale". */
-export const nameOf = ({ entry, sidebar }) => {
+const nameOf = ({ entry, sidebar }) => {
 	const { title } = entry.data;
 	const group = sidebar.find(
 		(item) => item.type === 'group' && item.entries.some((link) => link.isCurrent)

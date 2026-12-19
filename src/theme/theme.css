@@ -11,8 +11,8 @@
  * is set for the dark theme has to be set again for the light one.
  *
  * Order: colors and type, the page, a guide's text, then the pieces a
- * guide is built from (steps, file trees, notes, code, cards), "On this
- * page", and search.
+ * guide is built from (steps, file trees, notes, code, cards), and "On
+ * this page".
  */
 
 /* ---------------------------------------------------------------------
@@ -301,6 +301,15 @@ body {
 	overflow-wrap: anywhere;
 }
 
+/* Code and the comma after it, or the bracket before it, on one line (src/middleware.ts). The code itself may still break. */
+.sl-markdown-content .qv-together {
+	white-space: nowrap;
+}
+
+.sl-markdown-content .qv-together code {
+	white-space: normal;
+}
+
 .sl-markdown-content :is(.starlight-aside, .qv-on-layer, table) code:not(:where(.not-content *)) {
 	background-color: var(--qv-layer-2);
 }
@@ -429,6 +438,13 @@ body {
 	background-color: var(--qv-layer);
 }
 
+/* On a phone the words take back some of the room beside the numbers. */
+@media (max-width: 41.99rem) {
+	.sl-steps > li {
+		padding-inline-start: calc(var(--bullet-size) + 0.75rem);
+	}
+}
+
 /* The last step has nothing to lead on to. */
 .sl-steps > li:last-child::after {
 	display: none;
@@ -458,23 +474,32 @@ starlight-file-tree ul ul {
 
 /*
  * On a phone a tree fits its panel, never scrolled sideways: each folder in is
- * 24px, and a name or a comment too long for its line goes on to the next.
+ * 24px, a name has the panel's whole width, and the comment on it goes under it.
+ * A name still too long for that breaks after an underscore (src/middleware.ts).
  */
 @media (max-width: 41.99rem) {
 	starlight-file-tree {
 		--x-space: 0.75rem;
 	}
 
-	starlight-file-tree .tree-entry > :first-child {
-		display: flex;
-		flex-shrink: 1;
-		min-width: 0;
-		overflow-wrap: anywhere;
-	}
-
 	/* Only a folder has a triangle to leave room for. */
 	starlight-file-tree .file > .tree-entry {
 		max-width: 100%;
+	}
+
+	starlight-file-tree .directory > details > summary {
+		padding-inline: 0.125rem;
+	}
+
+	starlight-file-tree :is(.highlight, .directory > details > summary:hover .highlight) {
+		padding-inline: 0.25rem;
+	}
+
+	starlight-file-tree .tree-entry > :first-child {
+		display: flex;
+		flex-shrink: 0;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 	}
 
 	starlight-file-tree .comment {
@@ -682,78 +707,6 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 .qv-toc a[aria-current='true'] {
 	box-shadow: var(--qv-rail);
 	color: var(--qv-text);
-}
-
-/* ---------------------------------------------------------------------
- * Search: Starlight's window in QuackHost's own terms. Square and flat,
- * a fill one step lighter than the page, which is dimmed behind it and
- * not blurred. Nothing in it is orange: orange is for the one main action
- * on a page, and this is a tool.
- * ------------------------------------------------------------------- */
-
-site-search dialog {
-	border: 0;
-	border-radius: 0;
-	box-shadow: none;
-	background-color: var(--qv-layer);
-}
-
-site-search dialog::backdrop {
-	background-color: rgb(0 0 0 / 0.6);
-	-webkit-backdrop-filter: none;
-	backdrop-filter: none;
-}
-
-site-search dialog:focus-visible {
-	outline: 0;
-}
-
-site-search #starlight__search {
-	--sl-search-corners: 0;
-	--pagefind-ui-border-radius: 0;
-	border-radius: 0;
-}
-
-/* The field: the focus ring every other control has, drawn inside its edge. */
-site-search #starlight__search input:focus {
-	--pagefind-ui-border: var(--qv-focus);
-	outline: 1px solid var(--qv-focus);
-	outline-offset: -2px;
-}
-
-site-search #starlight__search .pagefind-ui__search-clear::before {
-	background-color: var(--qv-text-2);
-}
-
-site-search #starlight__search .pagefind-ui__search-clear:hover::before {
-	background-color: var(--qv-text);
-}
-
-site-search #starlight__search .pagefind-ui__search-clear:focus {
-	outline: 2px solid var(--qv-focus);
-	outline-offset: -2px;
-}
-
-/*
- * A result that is pointed at takes the lighter fill, as a row does
- * anywhere else. The one reached with the keyboard gets the focus ring.
- */
-site-search #starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
-site-search #starlight__search .pagefind-ui__result-nested {
-	transition: background-color 70ms var(--qv-ease);
-}
-
-site-search #starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):hover,
-site-search #starlight__search .pagefind-ui__result-nested:hover {
-	outline: 0;
-	background-color: var(--qv-layer-hover);
-}
-
-site-search #starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
-site-search #starlight__search .pagefind-ui__result-nested:focus-within {
-	outline: 2px solid var(--qv-focus);
-	outline-offset: -2px;
-	background-color: var(--qv-layer-hover);
 }
 
 /*
