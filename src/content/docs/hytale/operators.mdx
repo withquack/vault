@@ -1,0 +1,30 @@
+---
+title: Making a Player an Operator
+description: Let yourself or another player use server commands in-game on your Hytale server.
+summary: Let a player use commands in-game
+words: admin, OP, moderator, permissions, cheats
+sidebar:
+  order: 6
+---
+import { Steps } from '@astrojs/starlight/components';
+
+An operator can run server commands in-game on your Hytale server, such as `/gamemode`, `/kick` and `/ban`. Your server's **Console** page runs every command without being an operator.
+
+## Making a player an operator
+<Steps>
+
+1. Have the player join your server. The command only finds players by name while they're online.
+
+2. On your server's **Console** page in QuackPlane, run `op add` with the player's name.
+
+   ```
+   op add YourName
+   ```
+
+</Steps>
+
+To take it away again, run `op remove` with their name while they're online. With the unique ID (UUID) of their Hytale account instead of their name, both commands work while they're offline too.
+
+:::caution
+Leave **Allow Self-OP** off on QuackPlane's **Startup** page. With it on, every player can make themselves an operator.
+:::

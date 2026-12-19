@@ -12,6 +12,8 @@ export const collections = {
 			extend: z.object({
 				/** One short line saying what the guide gets you, shown beside its title on the home page. */
 				summary: z.string().optional(),
+				/** What else readers call what the guide is about, such as PS5 for PlayStation 5, so search finds it by those words too. */
+				words: z.string().optional(),
 			}),
 		}),
 	}),

@@ -20,6 +20,7 @@
  */
 import { getCollection } from 'astro:content';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import Art from './Art.astro';
 import { folderOf, hostOf } from './site';
 
 type Entry = StarlightRouteData['sidebar'][number];
@@ -64,13 +65,13 @@ const groups = Astro.locals.starlightRoute.sidebar
 				{only ? (
 					group.host && (
 						<div class="qv-head">
-							<img src={group.host.art} alt="" width="250" height="260" decoding="async" />
+							<Art name={group.host.picture} />
 						</div>
 					)
 				) : group.page ? (
 					<a class="qv-head" href={group.page}>
 						{group.host && (
-							<img src={group.host.art} alt="" width="250" height="260" decoding="async" />
+							<Art name={group.host.picture} />
 						)}
 						<h2>{group.label}</h2>
 						<svg class="pixel-arrow" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
@@ -80,7 +81,7 @@ const groups = Astro.locals.starlightRoute.sidebar
 				) : (
 					<div class="qv-head">
 						{group.host && (
-							<img src={group.host.art} alt="" width="250" height="260" decoding="async" />
+							<Art name={group.host.picture} />
 						)}
 						<h2>{group.label}</h2>
 					</div>
@@ -159,11 +160,19 @@ const groups = Astro.locals.starlightRoute.sidebar
 		outline: 2px solid #ffffff;
 		outline-offset: -2px;
 	}
-	img {
+
+	/*
+	 * A picture is as wide as its tile lets it be, and its box a whole
+	 * multiple of 4px tall, the drawing standing on the box's bottom edge,
+	 * so the name under it starts on a whole screen pixel at 125%.
+	 */
+	.qv-head :global(img) {
 		align-self: center;
 		width: 100%;
 		max-width: 13rem;
 		height: auto;
+		object-fit: contain;
+		object-position: bottom;
 	}
 
 	h2 {
@@ -263,6 +272,16 @@ const groups = Astro.locals.starlightRoute.sidebar
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
+	/* With an odd number of them, the last takes a row of its own, so no tile stands beside an empty place. */
+	.qv-home section:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
+	/* Its picture stays as wide as the ones above it: half the row, less the gap and the paddings it has no need of. */
+	.qv-home section:last-child:nth-child(odd) :global(img) {
+		width: calc(50% - 1.5rem);
+	}
+
 	.qv-home a.qv-head {
 		flex: 1;
 		padding: 1rem;
@@ -278,6 +297,10 @@ const groups = Astro.locals.starlightRoute.sidebar
 	@media (min-width: 42rem) {
 		.qv-home a.qv-head {
 			padding: 1.5rem;
+		}
+
+		.qv-home section:last-child:nth-child(odd) :global(img) {
+			width: calc(50% - 2rem);
 		}
 
 		.qv-home h2 {

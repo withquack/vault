@@ -1,0 +1,29 @@
+---
+/**
+ * One of design's pictures (src/art/scenes.ts), as an image. It says nothing
+ * the words beside it do not, so it has no alt text.
+ */
+import { createHash } from 'node:crypto';
+import { scenes } from '../art/scenes';
+import type { Picture } from './site';
+
+interface Props {
+	name: Picture;
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const art = scenes[name]();
+// The address changes with the drawing, so a redraw shows at once, and never
+// beside pictures still kept from before it (public/_headers).
+const version = createHash('sha256').update(art.svg).digest('hex').slice(0, 8);
+---
+
+<img
+	src={`/art/${name}.svg?v=${version}`}
+	alt=""
+	width={Math.round(art.width)}
+	height={Math.round(art.height)}
+	decoding="async"
+	class={className}
+/>

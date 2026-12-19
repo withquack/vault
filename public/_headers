@@ -12,3 +12,12 @@
 # vault.quack.host. Cloudflare already marks preview deployments this way.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# The pictures and link cards keep their names, so they are kept for a
+# day, and an older copy may be shown while a fresh one is fetched. Our own
+# pages add ?v= to a picture's, which changes with its drawing.
+/art/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/cards/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

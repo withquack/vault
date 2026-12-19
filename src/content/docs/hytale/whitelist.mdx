@@ -1,0 +1,52 @@
+---
+title: Setting Up a Whitelist
+description: Make sure only the players you choose can join your Hytale server.
+summary: Choose exactly who can join your server
+words: private server, lock, allowlist
+sidebar:
+  order: 4
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
+
+A whitelist is the list of players who are allowed to join your Hytale server. While it's on, everyone else is turned away, even if they know your server's address.
+
+## Turning on the whitelist
+<Steps>
+
+1. Open your server's **Console** page in QuackPlane.
+
+2. Add yourself and every player you want to let in. They don't need to be online, or to have joined your server before.
+
+   ```
+   whitelist add YourName
+   whitelist add FriendName
+   ```
+
+3. Turn on the whitelist. From now on, only players on it can join.
+
+   ```
+   whitelist enable
+   ```
+
+</Steps>
+
+## Managing the whitelist
+Run these commands on your server's **Console** page. In-game, an [operator](/hytale/operators/) puts a `/` in front of each one.
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `whitelist add <player>` | Adds a player to the whitelist. |
+| `whitelist remove <player>` | Takes a player off the whitelist. |
+| `whitelist list` | Shows everyone on the whitelist. |
+| `whitelist clear` | Takes everyone off the whitelist. |
+| `whitelist enable` | Turns the whitelist on. |
+| `whitelist disable` | Turns the whitelist off, letting anyone join again. |
+| `whitelist lock` | Keeps the players on the whitelist out too, such as while you work on your server. The whitelist has to be on. |
+| `whitelist unlock` | Lets them in again. |
+
+</Rows>
+
+To ask every player for a password instead, set [`Password`](/hytale/settings/) in your server's settings.

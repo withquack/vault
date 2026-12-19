@@ -18,8 +18,10 @@
  *   PageTitle.astro         a guide's title
  *   Footer.astro            where to ask for help, under every guide
  *   Head.astro              font preloads
- *   title.js                every page's browser title
+ *   head.js                 every page's browser title and link card
+ *   Art.astro               one of design's pictures, drawn in src/art
  *   GuideIndex.astro        the home page's list of every guide
+ *   Lost.astro              the page that is not found
  *   Rows.astro              design's Rows: a table of sentences as a list
  */
 
@@ -43,7 +45,7 @@ export default function quackhost() {
 		name: 'quackhost-theme',
 		hooks: {
 			'config:setup'({ config, updateConfig, addRouteMiddleware }) {
-				addRouteMiddleware({ entrypoint: './src/theme/title.js' });
+				addRouteMiddleware({ entrypoint: './src/theme/head.js' });
 				updateConfig({
 					components: { ...components, ...config.components },
 					customCss: [
@@ -71,8 +73,12 @@ export default function quackhost() {
 										borderWidth: '0',
 										codeFontFamily: 'var(--__sl-font-mono)',
 										codeFontSize: '0.875rem',
-										codeLineHeight: '1.6',
+										codeLineHeight: '1.25rem',
+										// A title's line too is 14px on 20px, so a block is a whole multiple of 4px tall
+										// (design.md, Behavior): its own 0.9rem on 1.65 made it 75.77px.
 										uiFontFamily: 'var(--__sl-font)',
+										uiFontSize: '0.875rem',
+										uiLineHeight: '1.25rem',
 										frames: { shadowColor: 'transparent' },
 										...(typeof config.expressiveCode === 'object'
 											? config.expressiveCode.styleOverrides

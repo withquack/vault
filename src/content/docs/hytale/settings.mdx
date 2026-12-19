@@ -1,0 +1,66 @@
+---
+title: Changing Server Settings
+description: Change your Hytale server's name, password, player limit, view distance and PvP.
+summary: Change the name, password, player limit, PvP and more
+words: config, configure, view distance, lag, memory, fall damage, MOTD
+sidebar:
+  order: 5
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
+
+Your Hytale server's settings are in two files: one for the server itself, and one for how its world plays. Stop your server before you change either, as it writes to them while it runs and can undo your changes.
+
+## Changing the server's settings
+<Steps>
+
+1. Stop your Hytale server.
+
+2. On QuackPlane's **Files** page, open the `Server` folder, then `config.json`, and change the values you want. Keep every quote, comma and bracket: a mistake in the file can stop your server from starting.
+
+   ```json title="Server/config.json"
+   {
+     "ServerName": "Quackcraft",
+     "MOTD": "",
+     "Password": "geese-only",
+     "MaxPlayers": 10,
+     "MaxViewRadius": 12,
+     "Defaults": {
+       "World": "default",
+       "GameMode": "Adventure"
+     }
+   }
+   ```
+
+3. Start your Hytale server.
+
+</Steps>
+
+The file has more in it than this. Leave the rest as it is.
+
+<Rows>
+
+| Setting | |
+| --- | --- |
+| `ServerName` | Your server's name. |
+| `MOTD` | Your server's message of the day. |
+| `Password` | What players have to enter to join. With nothing between the quotes, there's no password. |
+| `MaxPlayers` | How many players can be online at once. |
+| `MaxViewRadius` | How far players can see, in chunks of 32 blocks. It takes more memory than anything else, so lower it first if your server runs short. |
+| `GameMode` | The game mode players start in: `Adventure` or `Creative`. |
+
+</Rows>
+
+## Changing how the world plays
+The world has a `config.json` of its own, in `Server/universe/worlds/default`. Change it the same way, with your server stopped. Each of these is `true` or `false`.
+
+<Rows>
+
+| Setting | |
+| --- | --- |
+| `IsPvpEnabled` | Players can hurt each other. |
+| `IsFallDamageEnabled` | Falling hurts. |
+| `IsSpawningNPC` | New creatures appear. |
+| `IsGameTimePaused` | The time of day stands still. Nobody can sleep while it does. |
+
+</Rows>

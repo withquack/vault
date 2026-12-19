@@ -3,10 +3,28 @@
  * A page's title, set as the page titles on quack.host are: the same
  * sizes, and light. The id is the one Starlight's "skip to
  * content" link and "On this page" list point at.
+ *
+ * Search takes two things from here. The page's name with its game, as in
+ * the browser's title, so two guides of one name, such as "Making a Player
+ * an Operator", are told apart in the results. And the guide's `words`,
+ * what else readers call what it is about, which the page itself does not
+ * show.
  */
+import { nameOf } from './head.js';
+
+const route = Astro.locals.starlightRoute;
+const { title, words } = route.entry.data;
 ---
 
-<h1 id="_top">{Astro.locals.starlightRoute.entry.data.title}</h1>
+<h1
+	id="_top"
+	data-name={nameOf(route)}
+	data-words={words}
+	data-pagefind-meta="title[data-name]"
+	data-pagefind-index-attrs="data-words"
+>
+	{title}
+</h1>
 
 <style>
 	h1 {

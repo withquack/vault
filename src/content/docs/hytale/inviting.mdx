@@ -1,0 +1,41 @@
+---
+title: Inviting Friends
+description: Connect your Hytale account to your Hytale server, and send your friends the address to join at.
+summary: Connect your Hytale account and send friends the address
+words: authenticate, authorize, device code, log in, port 5520, connect, invite
+sidebar:
+  order: 1
+---
+import { Steps } from '@astrojs/starlight/components';
+
+The first time your Hytale server starts, it asks for a Hytale account that owns the game. Nobody can join until it has one.
+
+## Connecting your Hytale account
+<Steps>
+
+1. Open your server's **Console** page in QuackPlane, and start your server.
+
+2. Open the link the console shows after `Please visit:`, log in to your Hytale account, and approve the request.
+
+   ```
+   Please visit: https://accounts.hytale.com/device?user_code=ABCD-1234
+   Or enter code: ABCD-1234 at https://accounts.hytale.com/device
+   Waiting for authorization (expires in 900s)...
+   ```
+
+3. Wait for your server to download Hytale. It's ready when the console shows `Hytale Server Booted!`.
+
+</Steps>
+
+The link works for 15 minutes. If it runs out, start your server again to get a new one.
+
+Your server remembers the account. If it asks again, such as after being stopped for more than 30 days, open the new link the same way.
+
+:::caution
+The login is kept in `.hytale-auth.json`, in your Hytale server's root file directory. Leave that file out when you share your server's files with anyone.
+:::
+
+## Sending friends the address
+Friends join at your server's address with `:5520` after it, such as `203.0.113.61:5520`. Hytale needs the port, even though it's the usual one.
+
+A friend whose Hytale is a different version from your server's can't join. See [Updating Your Server](/hytale/updating/).

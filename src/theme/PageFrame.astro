@@ -15,6 +15,11 @@
  * from the button in the navbar. It uses the browser's popover, so it
  * opens, closes on Escape and closes on a tap outside without any script;
  * the script below only adds what the popover leaves out.
+ *
+ * The list is longer than most windows. It opens where it was left, so a
+ * guide pressed in it stays under the pointer, and a page reached any other
+ * way finds its own guide in view. That is settled by the script straight
+ * after the list, before anything is drawn.
  */
 const { hasSidebar } = Astro.locals.starlightRoute;
 ---
@@ -33,6 +38,28 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 				>
 					<slot name="sidebar" />
 				</nav>
+			)
+		}
+		{
+			hasSidebar && (
+				<script is:inline>
+					{
+						const list = document.getElementById('qv-guides');
+						const key = 'qv-guides';
+						const show = () => {
+							const row = list.querySelector('[aria-current="page"]')?.getBoundingClientRect();
+							const box = list.getBoundingClientRect();
+							if (row && (row.top < box.top || row.bottom > box.bottom))
+								list.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+						};
+						try {
+							list.scrollTop = Number(sessionStorage.getItem(key));
+							addEventListener('pagehide', () => sessionStorage.setItem(key, list.scrollTop));
+						} catch {}
+						show();
+						list.addEventListener('toggle', (event) => event.newState === 'open' && show());
+					}
+				</script>
 			)
 		}
 		<div class="qv-main"><slot /></div>
@@ -72,11 +99,23 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		color: var(--qv-nav-text);
 	}
 
-	/* quack.host's container: 1584px at most, with Carbon's outer margins. */
+	/*
+	 * quack.host's container: 1584px at most, with Carbon's outer margins.
+	 * Every edge in it is a whole multiple of 4px from the window's left, so
+	 * at 125% every line on the page falls on whole screen pixels: past
+	 * 1584px the container is centered to the 4px below, and the page's
+	 * column is cut to a multiple of 4px wide, leaving at most 3px over on its
+	 * right, as a window's width is any number of pixels.
+	 */
 	.qv-shell {
 		max-width: 99rem;
-		margin-inline: auto;
+		margin-left: max(0px, round(down, calc((100% - 99rem) / 2), 4px));
+		margin-right: auto;
 		padding-inline: 1rem;
+	}
+
+	.qv-shell :global(.content-panel) {
+		width: round(down, 100%, 4px);
 	}
 
 	/*
@@ -170,11 +209,17 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		}
 	}
 
-	/* From here, quack.host's sixteen columns: four for the list, one left
-	   empty, and the title and the text from the sixth. */
+	/*
+	 * From here, quack.host's sixteen columns: four for the list, one left
+	 * empty, and the title and the text from the sixth. A column is a
+	 * sixteenth of the room its gutters leave, to the nearest 4px, and the
+	 * last takes what is over, so each column's edge is a whole multiple of
+	 * 4px: an even sixteenth put the text at 497.3px in a 1536px window.
+	 */
 	@media (min-width: 66rem) {
 		.qv-shell {
-			grid-template-columns: repeat(16, minmax(0, 1fr));
+			--qv-column: round(calc((100% - 30rem) / 16), 4px);
+			grid-template-columns: repeat(15, var(--qv-column)) minmax(0, 1fr);
 		}
 
 		.qv-side {

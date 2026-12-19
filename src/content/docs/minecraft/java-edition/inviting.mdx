@@ -1,0 +1,52 @@
+---
+title: Inviting Friends
+description: What a friend needs to join your Minecraft server, and what to do when Minecraft won't let them in.
+summary: Get friends onto your server, whatever Minecraft says
+words: invite, join, can't connect, outdated client, outdated server, incompatible client, connection refused, timed out, not white-listed, IP
+sidebar:
+  order: 0
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A friend needs three things to join your Java Edition server: a place on its whitelist, its address, and the same version of Minecraft.
+
+## Adding a friend to the whitelist
+On your server's **Console** page in QuackPlane, run this with their Minecraft name. Do the same with your own.
+
+```
+whitelist add FriendName
+```
+
+Servers set up on Minecraft 26.3 or newer need this from the start, as their whitelist is on. To let anyone join instead, see [Setting Up a Whitelist](/minecraft/java-edition/whitelist/).
+
+## Joining your server
+Send your friend your server's address, from the top of its pages in QuackPlane, and the Minecraft version it runs, which its console shows as it starts. Then they do this:
+
+<Steps>
+
+1. In the Minecraft Launcher, go to **Installations**, select **New installation**, choose your server's version and create it. If your server runs the newest version, **Latest release** is already there.
+
+2. Play that installation, and select **Multiplayer**, then **Add Server**.
+
+3. Enter the address under **Server Address**, with nothing after it, select **Done**, and join your server from the list.
+
+</Steps>
+
+If your server has [mods](/minecraft/java-edition/mods/), they need the same ones.
+
+## When Minecraft won't let them in
+<Rows>
+
+| Minecraft says | |
+| --- | --- |
+| You are not white-listed on this server! | They aren't on the whitelist, or they play under another name than the one you added. |
+| Incompatible client! | Their Minecraft isn't your server's version. The message ends with the version to play. |
+| Outdated client! | Their Minecraft is older than your server's version. The message ends with the version to play. |
+| Outdated server! | Their Minecraft is newer than your server's version. The message ends with the version to play. |
+| Connection refused | Nothing answers at the address. Your server is stopped or still starting, or the address has a typo. |
+| Connection timed out | Their network keeps them from your server, as many school and work networks do. Another one works, such as their phone's hotspot. |
+| Failed to verify username! | Minecraft couldn't check their account. They quit Minecraft, log out of the launcher and in again, then join. |
+| The server is full! | Every place is taken. [`max-players`](/minecraft/java-edition/settings/) sets how many there are. |
+
+</Rows>

@@ -1,0 +1,38 @@
+---
+/**
+ * The page that is not found: quack.host's, with the same goose alone on
+ * its strip of grass, right of the words, or under them on a narrow screen.
+ * The way on is the guide list, and on a phone, where that is a menu, the
+ * link to it.
+ */
+import Art from './Art.astro';
+---
+
+<div class="qv-lost">
+	<div><slot /></div>
+	<Art name="lost" />
+</div>
+
+<style>
+	.qv-lost {
+		display: grid;
+		gap: 3rem;
+	}
+
+	.qv-lost > div {
+		max-width: var(--sl-content-width);
+	}
+
+	.qv-lost :global(img) {
+		width: 13rem;
+		height: auto;
+		margin: 0;
+	}
+
+	@media (min-width: 66rem) {
+		.qv-lost {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: start;
+		}
+	}
+</style>

@@ -9,11 +9,13 @@ export default defineConfig({
       title: "QuackVault",
       favicon: "/favicon.svg",
       description:
-        "Step-by-step guides for running a Minecraft: Java Edition, Minecraft: Bedrock Edition or Hytale server on QuackHost.",
+        "Step-by-step guides for running a Minecraft: Java Edition, Minecraft: Bedrock Edition, Hytale or Valheim server on QuackHost.",
       // The whole look: the navbar from quack.host, the guide list, and
       // everything inside a guide. See src/theme.
       plugins: [quackhost()],
       pagination: false,
+      // Long commands wrap instead of scrolling sideways, as on the design site; the copy button still copies them whole.
+      expressiveCode: { defaultProps: { wrap: true } },
       // One group for each thing to host, named as on quack.host, and last
       // QuackPlane, for what every server does the same way. A guide is a
       // file in the group's folder; it is listed without being added here.
@@ -31,6 +33,10 @@ export default defineConfig({
         {
           label: "Hytale",
           items: [{ autogenerate: { directory: "hytale" } }],
+        },
+        {
+          label: "Valheim",
+          items: [{ autogenerate: { directory: "valheim" } }],
         },
         {
           label: "QuackPlane",

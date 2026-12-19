@@ -1,0 +1,54 @@
+---
+title: Inviting Friends
+description: Set your Valheim server's password, let friends on Xbox and Steam play together, and choose exactly who can join.
+summary: Set the password and send friends the address or join code
+words: join code, crossplay, Xbox, PlayStation, PS5, Switch, Steam, port 2456, invite, whitelist, admin, operator, ban
+sidebar:
+  order: 1
+---
+import { Steps } from '@astrojs/starlight/components';
+
+A new Valheim server's password is `secret`, and anyone can find the server in Valheim's list. Give it a password of your own before your friends join.
+
+## Setting the password
+<Steps>
+
+1. On QuackPlane's **Startup** page, set **Server Password** to one of 5 to 20 characters.
+
+2. On the same page, check **Enable Crossplay**. With it on, friends can join from every platform Valheim has crossplay on, such as Xbox. With it off, only friends on Steam can.
+
+3. Restart your Valheim server.
+
+</Steps>
+
+To keep your server out of Valheim's list, turn off **Public Server** too. Friends can still join with the address.
+
+## Sending friends the address
+Friends join at your server's address with `:2456` after it, such as `203.0.113.61:2456`.
+
+<Steps>
+
+1. In Valheim, choose a character, then go to **Join Game** and select **Add server**.
+
+2. Paste the address, and join.
+
+3. Enter the password.
+
+</Steps>
+
+With crossplay on, a join code works in place of the address. Anyone playing on your server sees it in the pause menu. It changes when your server restarts, and the address doesn't.
+
+## Choosing exactly who can join
+<Steps>
+
+1. Have each player join once, and write down their ID from the panel that opens with F2. It names the platform first, such as `Steam_76561198000000000`.
+
+2. On QuackPlane's **Files** page, open `.config/unity3d/IronGate/Valheim`, then `permittedlist.txt`.
+
+3. Add each ID on a line of its own, with capitals as they are in the panel. Include your own: with one ID in the file, everyone who isn't in it is kept out.
+
+4. Restart your Valheim server.
+
+</Steps>
+
+`adminlist.txt`, in the same folder, takes IDs the same way. The players in it can use `kick`, `ban` and `unban` with a player's name, in the console that opens with F5.

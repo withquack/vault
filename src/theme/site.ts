@@ -4,11 +4,6 @@
  * src/data/site.ts and src/data/hosts.ts in the landing site, so the two
  * read as one family.
  */
-import bedrock from './art/bedrock.svg?url';
-import hytale from './art/hytale.svg?url';
-import java from './art/java.svg?url';
-import plane from './art/plane.svg?url';
-
 /** Where the name in the navbar leads: the list of every guide. */
 export const home = '/';
 
@@ -28,9 +23,20 @@ export const account: { label: string; does: string; href: string; key: string }
 
 export const discord = 'https://discord.gg/asMbYVQkWA';
 
+/** The pictures this site shows, from design's scenes (src/art/scenes.ts): each host's, and the 404 page's. */
+export const pictures = ['java', 'bedrock', 'hytale', 'valheim', 'plane', 'lost'] as const;
+
+export type Picture = (typeof pictures)[number];
+
+/** The link card of a page that is not about one host: the home page's pictures. */
+export const siteCard = 'vault';
+
+/** The link cards the pages name, from design's (src/art/cards.ts). A host's has its picture's name. */
+export const linkCards = [siteCard, 'java', 'bedrock', 'hytale', 'valheim', 'plane'] as const;
+
 export interface Host {
-	/** The picture the host has in the picker on quack.host. */
-	art: string;
+	/** The picture the host has in the picker on quack.host, and the name of its link card. */
+	picture: Exclude<(typeof linkCards)[number], typeof siteCard>;
 	/** The color of its box there, from the Carbon palette. */
 	tone: string;
 }
@@ -41,10 +47,11 @@ export interface Host {
  * that is not listed still gets its guides shown, on a plain tile.
  */
 export const hosts: Record<string, Host> = {
-	'minecraft/java-edition': { art: java, tone: '#044317' },
-	'minecraft/bedrock-edition': { art: bedrock, tone: '#002d9c' },
-	hytale: { art: hytale, tone: '#491d8b' },
-	quackplane: { art: plane, tone: '#003a6d' },
+	'minecraft/java-edition': { picture: 'java', tone: '#044317' },
+	'minecraft/bedrock-edition': { picture: 'bedrock', tone: '#002d9c' },
+	hytale: { picture: 'hytale', tone: '#491d8b' },
+	valheim: { picture: 'valheim', tone: '#740937' },
+	quackplane: { picture: 'plane', tone: '#003a6d' },
 };
 
 /** The folder a guide is in, from its address: "/a/b/guide/" gives "a/b". */
