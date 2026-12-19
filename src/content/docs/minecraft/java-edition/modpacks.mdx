@@ -1,0 +1,51 @@
+---
+title: Installing a Modpack
+description: Put a whole modpack from Modrinth on your Minecraft server, give your friends the same one, then update or remove it.
+summary: Play a whole modpack with your friends
+words: modpacks, mrpack, Modrinth, CurseForge, Fabric, NeoForge, Forge, Cobblemon, one-click, Modrinth App, Prism Launcher, ram, memory, size
+sidebar:
+  order: 2.5
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A modpack is a set of mods and their settings, made to be played together. QuackPlane puts one on your server whole, with the Minecraft version, mod loader and Java it needs. It takes packs from [Modrinth](https://modrinth.com/modpacks) that are made for Fabric or NeoForge.
+
+## Installing a modpack
+Only a server's owner can do this, not its staff.
+
+<Steps>
+
+1. On QuackPlane's **Plugins** page, or **Mods** if your server has that instead, select the **Modpack** link beside the list.
+
+2. Search for a pack by its name or by what it is, and select it. The page says which Minecraft version your friends will play, and whether the pack wants more memory than your server has.
+
+3. Under **The world**, choose a new world for the pack, or to keep playing the one you have. In the one you have, only land nobody has visited yet is made with the pack's mods.
+
+4. Select **Install** with the pack's name, then **Back up and install**. The page says each step, and the work goes on if you close it. A server that was running starts again by itself; otherwise, start it.
+
+</Steps>
+
+If your server had plugins, they stay in its `plugins` folder, but don't load while it runs a modpack.
+
+## Giving your friends the pack
+Everyone who joins needs the same pack, at the same version. Send them the link to your server's [join page](/minecraft/java-edition/inviting/): they download the pack there, and open it in [Modrinth App](https://modrinth.com/app) or [Prism Launcher](https://prismlauncher.org), as the Minecraft Launcher doesn't take packs. Your server is in the pack's server list already.
+
+## Updating and removing the pack
+Select the pack at the top of the **Modpack** page.
+
+<Rows>
+
+| Button | |
+| --- | --- |
+| Update to … | Puts on the pack's newest version, and keeps your world and the settings you changed. It's there only when you don't have it yet. Your friends then download the pack again. |
+| Remove the pack | Takes its mods off. Your worlds stay, and so do your server's Minecraft version and mod loader. To have your server just as it was before the pack, restore the backup named "Before", then the pack's name, on the **Backups** page. |
+
+</Rows>
+
+Each change takes a backup first. A server takes two backups in ten minutes at most, so a third change in a row has to wait.
+
+## When your server doesn't start
+Mods that only run in a player's own game are left off your server by themselves, but a few packs still hold one that stops it. Its console names the mod. On the **Modpack** page, select that mod in the list, then **Turn off**, and start your server.
+
+If the page says after installing that a mod is missing, add it on the **Mods** page.
