@@ -8,8 +8,9 @@
  * on a game's page: the guide, then the passage that has the words, which
  * the row leads to.
  *
- * Nothing is fetched until the window opens. A result leaves the window open
- * behind it, so Back from the wrong guide returns to the other results.
+ * Nothing is fetched until the window opens. Back from a result returns to
+ * the others: the page keeps what was searched for in its place in the
+ * browser's history, and opens the window on it again.
  */
 import { discord } from './site';
 ---
@@ -194,12 +195,22 @@ import { discord } from './site';
 		found.querySelector('a')?.click();
 	});
 
-	// A section of the page already open is behind the window.
+	const remember = (search?: string) => history.replaceState({ ...history.state, search }, '');
+
+	// A section of the page already open is behind the window, which closes; any other page is left with its search.
 	found.addEventListener('click', (event) => {
 		const link = (event.target as Element).closest('a');
-		const aside = event.ctrlKey || event.metaKey || event.shiftKey;
-		if (link && !aside && link.pathname === location.pathname) dialog.close();
+		if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+		if (link.pathname === location.pathname) dialog.close();
+		else remember(field.value);
 	});
+	dialog.addEventListener('close', () => remember());
+
+	const [arrived] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+	if (arrived?.type === 'back_forward' && history.state?.search) {
+		field.value = history.state.search;
+		start();
+	}
 
 	// Escape closes the window at once, where Chrome would first empty the field. The arrow keys go from the field
 	// down through the results, and back.
