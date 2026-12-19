@@ -211,7 +211,7 @@ body {
 .sl-markdown-content .sl-heading-wrapper.level-h2,
 .sl-markdown-content h2:not(:where(.not-content *)) {
 	font-size: 1.75rem;
-	line-height: 1.28572;
+	line-height: 2.25rem;
 }
 
 .sl-markdown-content :is(.sl-heading-wrapper.level-h3, .sl-heading-wrapper.level-h4, .sl-heading-wrapper.level-h5, .sl-heading-wrapper.level-h6),
@@ -308,7 +308,7 @@ body {
  * console: design's Table (src/components/Table.astro there), so a table
  * looks the same on every site. Its header row on Layer 02 in Carbon's
  * heading-01, its rows on Layer in body-01, a hairline above each row and
- * one under the last, 20px in from the sides. A value in code is never
+ * one under the last, 16px in from the sides. A value in code is never
  * broken across lines.
  *
  * Every row is a whole multiple of 4px tall, a hairline included: the line
@@ -336,7 +336,7 @@ body {
 /* On 20px lines, a heading that wraps stays on the grid: 44px, 64px. */
 .sl-markdown-content thead th:not(:where(.not-content *)) {
 	border: 0;
-	padding: 0.75rem 1.25rem;
+	padding: 0.75rem 1rem;
 	background-color: var(--qv-layer-2);
 	color: var(--qv-text);
 	font-weight: 600;
@@ -347,7 +347,7 @@ body {
 .sl-markdown-content tbody :is(th, td):not(:where(.not-content *)) {
 	border: 0;
 	border-top: 1px solid var(--qv-layer-2);
-	padding: calc(1rem - 1px) 1.25rem 1rem;
+	padding: calc(1rem - 1px) 1rem 1rem;
 	background-color: var(--qv-layer);
 	font-weight: 400;
 	line-height: 1.25rem;
@@ -426,10 +426,10 @@ starlight-file-tree {
 	--y-space: 0.25rem;
 
 	border: 0;
-	padding: 1rem 1.25rem;
+	padding: 1rem;
 	background-color: var(--qv-layer);
 	font-size: 0.875rem;
-	line-height: 1.6;
+	line-height: 1.5rem;
 }
 
 starlight-file-tree ul {
@@ -477,7 +477,7 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 
 .starlight-aside {
 	border-inline-start-width: 0.1875rem;
-	padding: 1rem 1.25rem;
+	padding: 1rem;
 	background-color: var(--qv-layer);
 	color: var(--qv-text-2);
 }
@@ -546,7 +546,7 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 .sl-link-card {
 	border: 0;
 	border-radius: 0;
-	padding: 1rem 1.25rem;
+	padding: 1rem;
 	background-color: var(--qv-layer);
 	box-shadow: none;
 	transition: background-color 70ms var(--qv-ease);
@@ -586,7 +586,7 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 	color: var(--qv-text);
 	font-size: 0.875rem;
 	font-weight: 600;
-	line-height: 1.42857;
+	line-height: 1.25rem;
 	letter-spacing: 0.16px;
 }
 
@@ -605,7 +605,7 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 	padding: 0.375rem 0 0.375rem 1rem;
 	color: var(--qv-text-2);
 	font-size: 0.875rem;
-	line-height: 1.42857;
+	line-height: 1.25rem;
 	letter-spacing: 0.16px;
 	text-decoration: none;
 	overflow-wrap: anywhere;

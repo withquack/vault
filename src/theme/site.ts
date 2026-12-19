@@ -16,13 +16,15 @@ export const home = '/';
 export const landing = 'https://quack.host';
 
 /**
- * The account menu: the two places to sign in, what each is for, and the
- * single key that opens it. The same as on quack.host.
+ * The account menu: the two places to log in, what each is for, and the
+ * single key that opens it, as on quack.host. Neither answers yet, and a
+ * link to a site that does not answer is left out (design.md, under
+ * Components), so there is no Log in: each goes back as it opens.
+ *
+ *	{ label: 'Client Portal', does: 'Orders and invoices', href: 'https://client.quack.host', key: 'C' }
+ *	{ label: 'QuackPlane', does: 'Run your server', href: 'https://plane.quack.host', key: 'Q' }
  */
-export const account = [
-	{ label: 'Client Portal', does: 'Orders and invoices', href: 'https://client.quack.host', key: 'C' },
-	{ label: 'QuackPlane', does: 'Run your server', href: 'https://plane.quack.host', key: 'Q' },
-] as const;
+export const account: { label: string; does: string; href: string; key: string }[] = [];
 
 export const discord = 'https://discord.gg/asMbYVQkWA';
 

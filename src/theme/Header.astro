@@ -3,8 +3,8 @@
  * The navbar: a strip built like the one on quack.host, at the same sizes
  * and in the same colors, but QuackVault's own. At the near end, the
  * mascot and the name, which lead to the list of guides; in the middle of
- * the strip, Starlight's search as a bar; and at the far end the account
- * button, as on quack.host.
+ * the strip, Starlight's search as a bar; and at the far end the way home to
+ * quack.host, and the account button once there is something to log in to.
  *
  * It does not carry quack.host's three links. "QuackVault" and "QuackHost"
  * are different widths, so the links would sit in different places on the
@@ -55,33 +55,35 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 	<div class="qv-end">
 		<FlyHome />
 
-		<div class="qv-account">
-			<button
-				type="button"
-				id="account-button"
-				class="qv-item"
-				aria-label="Log in"
-				aria-controls="account-menu"
-				aria-expanded="false"
-			>
-				<span class="qv-login">Log in</span>
-				<GooseAvatar />
-			</button>
+		{
+			account.length > 0 && (
+				<div class="qv-account">
+					<button
+						type="button"
+						id="account-button"
+						class="qv-item"
+						aria-label="Log in"
+						aria-controls="account-menu"
+						aria-expanded="false"
+					>
+						<span class="qv-login">Log in</span>
+						<GooseAvatar />
+					</button>
 
-			<div id="account-menu" class="qv-dropdown" hidden>
-				{
-					account.map((item) => (
-						<a href={item.href}>
-							<span>
-								<span class="qv-name">{item.label}</span>
-								<span class="qv-does">{item.does}</span>
-							</span>
-							<kbd>{item.key}</kbd>
-						</a>
-					))
-				}
-			</div>
-		</div>
+					<div id="account-menu" class="qv-dropdown" hidden>
+						{account.map((item) => (
+							<a href={item.href}>
+								<span>
+									<span class="qv-name">{item.label}</span>
+									<span class="qv-does">{item.does}</span>
+								</span>
+								<kbd>{item.key}</kbd>
+							</a>
+						))}
+					</div>
+				</div>
+			)
+		}
 	</div>
 </div>
 
@@ -91,9 +93,8 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 	/*
 	 * Single-key shortcuts, the same keys as on quack.host:
 	 *   0      home: the list of guides
-	 *   L      open or close the account menu
-	 *   C      Client Portal
-	 *   Q      QuackPlane
+	 *   L      open or close the account menu, where there is one
+	 *   C      Client Portal, and Q QuackPlane, once they are in it
 	 * With the account menu open, the arrow keys move between its links.
 	 */
 	const button = document.getElementById('account-button');
@@ -147,7 +148,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 
 		if (key === '0') {
 			document.getElementById('nav-home')?.click();
-		} else if (key === 'l') {
+		} else if (key === 'l' && button) {
 			setOpen(!isOpen());
 		} else {
 			const item = account.find((entry) => entry.key.toLowerCase() === key);
@@ -329,7 +330,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 	.qv-does {
 		color: var(--text-3);
 		font-size: 0.875rem;
-		line-height: 1.42857;
+		line-height: 1.25rem;
 		letter-spacing: 0.16px;
 	}
 
@@ -337,7 +338,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		color: var(--text-3);
 		font-family: var(--__sl-font-mono);
 		font-size: 0.75rem;
-		line-height: 1.33333;
+		line-height: 1rem;
 		letter-spacing: 0.32px;
 	}
 
