@@ -1,50 +1,65 @@
 ---
-title: Installing Custom Plugins
-description: Install, update and configure plugins on your Paper or Spigot Minecraft server.
-summary: Add new features to your Paper or Spigot server
+title: Installing Plugins
+description: Add plugins to your Minecraft server from QuackPlane, or upload ones from elsewhere, then update, configure and remove them.
+summary: Add new features that players don't have to install
+words: custom plugins, Paper, Spigot, Bukkit, Hangar, Modrinth, jar, uninstall
 sidebar:
   order: 1
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
-Plugins add features to your Minecraft server, such as custom join and leave messages, anti-cheat systems and whole mini-games. They run on Paper and Spigot servers, and players don't have to install anything.
+Plugins add features to your Minecraft server, such as custom join and leave messages, anti-cheat systems and whole mini-games. Players don't have to install anything.
 
 :::note
-Fabric, NeoForge and Forge servers take mods, not plugins. See [Installing Custom Mods](/minecraft/java-edition/mods/).
+Plugins run on Paper servers. If QuackPlane shows a **Mods** page for your server instead of **Plugins**, it runs Fabric or NeoForge, which take mods. See [Installing Mods](/minecraft/java-edition/mods/).
 :::
 
-## Finding plugins
-[Bukkit](https://dev.bukkit.org/bukkit-plugins) / [Spigot](https://www.spigotmc.org/resources/categories/spigot.4/) / [Hangar](https://hangar.papermc.io) / [Modrinth](https://modrinth.com/plugins)
-
-Run `version` on your server's **Console** page to see its server software and Minecraft version, and check that the plugin supports both before you download it.
-
-## Installing and updating plugins
+## Adding a plugin
 <Steps>
 
-1. Download the plugin's `.jar` file.
+1. On QuackPlane's **Plugins** page, under **Add a plugin**, search for a plugin by its name or by what it does. The search covers [Modrinth](https://modrinth.com/plugins) and [Hangar](https://hangar.papermc.io).
 
-2. On QuackPlane's **Files** page, open the `plugins` folder and upload the `.jar` file. When updating a plugin, delete its old `.jar` file first, so there's only one version of each plugin.
+2. Select **Add**. You get the newest version that fits your server, with any other plugins it needs. If something has to be added first, the page says what.
 
-   <FileTree>
+3. Select **Restart now**, above the list of your plugins. If your server is stopped, start it instead.
 
-   - config/
-   - logs/
-   - **plugins/**
-     - geese-mzing.jar plugin you uploaded
-   - world/
+</Steps>
 
-   </FileTree>
+If a plugin doesn't work after that, run `plugins` on your server's **Console** page. One that's missing from the list, or listed in red, didn't start, and the console's output from when the server started says why.
 
-3. Restart your Minecraft server.
+## Updating and removing plugins
+Select a plugin in the list on the **Plugins** page. Whatever you choose takes effect when your server next starts.
 
-4. Run `plugins` on your server's **Console** page. A plugin that's missing from the list, or listed in red, didn't start, and the console's output from when the server started says why.
+<Rows>
+
+| Button | |
+| --- | --- |
+| Update to … | Puts on the newest version that fits your server. It's there only when you don't have it yet. |
+| Turn off | Keeps the plugin, but your server runs without it until you turn it on again. |
+| Remove | Deletes the plugin. The folder with its settings and data stays, in case you add it again. |
+
+</Rows>
+
+## Adding a plugin from elsewhere
+Plugins that are only on [Spigot](https://www.spigotmc.org/resources/categories/spigot.4/) or [Bukkit](https://dev.bukkit.org/bukkit-plugins), or that you've bought, go on by hand, and are updated by hand too.
+
+<Steps>
+
+1. Check that the plugin supports your server's Minecraft version, which the **Plugins** page shows under its search.
+
+2. Download the plugin's `.jar` file.
+
+3. On QuackPlane's **Files** page, open the `plugins` folder and upload the `.jar` file. When updating a plugin, delete its old `.jar` file first, so there's only one version of each plugin.
+
+4. Restart your Minecraft server.
 
 </Steps>
 
 ## Configuring plugins
 <Steps>
 
-1. In the `plugins` folder, open the folder named after the plugin. The plugin creates it the first time your server starts with the plugin installed.
+1. On QuackPlane's **Files** page, open the `plugins` folder, then the folder named after the plugin. The plugin creates it the first time your server starts with the plugin installed.
 
    <FileTree>
 

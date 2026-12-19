@@ -2,9 +2,9 @@
 title: Changing Server Settings
 description: Change your Bedrock Edition server's name, game mode, difficulty, player limit and game rules.
 summary: Change the name, game mode, difficulty, game rules and more
-words: configure, seed, sleep, gamerule
+words: configure, sleep, gamerule
 sidebar:
-  order: 5
+  order: 6
 ---
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../../theme/Rows.astro';
@@ -22,7 +22,6 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 | **Gamemode** | The game mode players start in: `survival`, `creative` or `adventure`. A world keeps the one it was made with, unless you also set `force-gamemode` to `true` in `server.properties`. |
 | **Difficulty** | `peaceful`, `easy`, `normal` or `hard`. |
 | **Allow cheats** | With `true`, [operators](/minecraft/bedrock-edition/operators/) can use commands such as `/gamemode` and `/tp`. |
-| **Choose World** | The folder in `worlds` your server runs. See [Uploading a Custom World](/minecraft/bedrock-edition/worlds/). |
 | **Bedrock Version** | See [Updating Your Server](/minecraft/bedrock-edition/updating/). |
 
 </Rows>
@@ -32,7 +31,7 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 
 1. Stop your Minecraft server.
 
-2. Open `server.properties` in your Minecraft server's root file directory, and change the settings you want. Each one is a line of `name=value`.
+2. On QuackPlane's **Files** page, open `server.properties`, and change the settings you want. Each one is a line of `name=value`.
 
    ```properties title="server.properties"
    max-players=20
@@ -51,7 +50,6 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 | `view-distance` | The furthest players can see, in chunks of 16 blocks. |
 | `tick-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. From `4` to `12`. |
 | `player-idle-timeout` | Minutes a player can stand still before they're kicked. `0` never kicks. |
-| `allow-list` | Whether only players on the [allowlist](/minecraft/bedrock-edition/allowlist/) can join. |
 | `default-player-permission-level` | What players can do the first time they join. See [Making a Player an Operator](/minecraft/bedrock-edition/operators/#choosing-what-new-players-can-do). |
 | `texturepack-required` | With `true`, players have to download your [resource packs](/minecraft/bedrock-edition/addons/) to join. |
 

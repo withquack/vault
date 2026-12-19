@@ -1,27 +1,31 @@
 ---
 title: Inviting Friends
-description: What a friend needs to join your Minecraft server, and what to do when Minecraft won't let them in.
+description: Send your friends one link with everything they need to join your Minecraft server, and see what to do when Minecraft won't let them in.
 summary: Get friends onto your server, whatever Minecraft says
-words: invite, join, can't connect, outdated client, outdated server, incompatible client, connection refused, timed out, not white-listed, IP
+words: invite, join page, can't connect, outdated client, outdated server, incompatible client, connection refused, timed out, not white-listed, IP
 sidebar:
   order: 0
 ---
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../../theme/Rows.astro';
 
-A friend needs three things to join your Java Edition server: a place on its whitelist, its address, and the same version of Minecraft.
+Your Java Edition server has a join page: one link to send your friends, with the server's address, the Minecraft version to play, any [mods](/minecraft/java-edition/mods/) they need and the steps to join. While your [whitelist](/minecraft/java-edition/whitelist/) is on, they can ask there to be let in.
 
-## Adding a friend to the whitelist
-On your server's **Console** page in QuackPlane, run this with their Minecraft name. Do the same with your own.
+## Sending your friends the link
+<Steps>
 
-```
-whitelist add FriendName
-```
+1. On QuackPlane's **Players** page, add your own Minecraft name under **Whitelist**, so you can join too.
 
-Servers set up on Minecraft 26.3 or newer need this from the start, as their whitelist is on. To let anyone join instead, see [Setting Up a Whitelist](/minecraft/java-edition/whitelist/).
+2. Under **Join page**, select **Copy**, and send the link to your friends.
 
-## Joining your server
-Send your friend your server's address, from the top of its pages in QuackPlane, and the Minecraft version it runs, which its console shows as it starts. Then they do this:
+3. When a friend has asked to join, select **Let in** beside their name, under **Asking to join**. An ask waits there for 7 days.
+
+</Steps>
+
+If the link reaches someone it shouldn't, **Make a new link** stops the old one from working.
+
+## Joining with the address
+A friend can also join without the link. Send them your server's address, from the top of its pages in QuackPlane, and the Minecraft version it runs, which its console shows as it starts.
 
 <Steps>
 
@@ -33,14 +37,12 @@ Send your friend your server's address, from the top of its pages in QuackPlane,
 
 </Steps>
 
-If your server has [mods](/minecraft/java-edition/mods/), they need the same ones.
-
 ## When Minecraft won't let them in
 <Rows>
 
 | Minecraft says | |
 | --- | --- |
-| You are not white-listed (or whitelisted) on this server! | They aren't on the whitelist, or they play under another name than the one you added. |
+| You are not white-listed (or whitelisted) on this server! | They aren't on the [whitelist](/minecraft/java-edition/whitelist/), or they play under another name than the one you added. |
 | Incompatible client! | Their Minecraft isn't your server's version. The message ends with the version to play. |
 | Outdated client! | Their Minecraft is older than your server's version. The message ends with the version to play. |
 | Outdated server! | Their Minecraft is newer than your server's version. The message ends with the version to play. |

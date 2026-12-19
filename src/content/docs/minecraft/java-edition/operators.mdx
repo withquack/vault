@@ -2,29 +2,18 @@
 title: Making a Player an Operator
 description: Let yourself or another player use server commands in-game on your Minecraft server.
 summary: Let a player use commands in-game
-words: admin, OP, moderator, permissions, cheats
+words: admin, OP, deop, moderator, permissions, cheats
 sidebar:
-  order: 6
+  order: 7
 ---
-import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../../theme/Rows.astro';
 
 An operator can run server commands in-game on your Java Edition server, such as `/gamemode`, `/tp` and `/ban`, and can join even when the [whitelist](/minecraft/java-edition/whitelist/) is on. Your server's **Console** page runs every command without being an operator.
 
 ## Making a player an operator
-<Steps>
+On QuackPlane's **Players** page, under **Operators**, enter their Minecraft name under **Player to make an operator**, and select **Add**. They don't need to be online, or to have joined your server before.
 
-1. Open your server's **Console** page in QuackPlane.
-
-2. Run `op` with the player's name. They don't need to be online, or to have joined your server before.
-
-   ```
-   op YourName
-   ```
-
-</Steps>
-
-To take it away again, run `deop` with their name.
+To take it away again, select **Remove** beside their name. In-game, an operator does the same with `/op` and `/deop`.
 
 Once your server has an operator, players who aren't one can't build within 16 blocks of the world's spawn point. [`spawn-protection`](/minecraft/java-edition/settings/) sets that distance, and `0` turns it off.
 

@@ -1,8 +1,8 @@
 ---
-title: Uploading a Custom World
+title: Uploading a World
 description: Upload a singleplayer world, a downloaded map or a server backup to your Minecraft server.
 summary: Bring your singleplayer world or a downloaded map to your server
-words: transfer, import, migrate, move a save
+words: custom world, transfer, import, migrate, move a save
 sidebar:
   order: 3
 ---
@@ -61,17 +61,13 @@ Your server needs to run your world's Minecraft version, or a newer one. A newer
 
    </FileTree>
 
-3. Open `server.properties` and set `level-name` to the name of your world folder.
-
-   ```properties
-   level-name=quackcraft
-   ```
+3. On QuackPlane's **Worlds** page, select your world in the list, then **Play this one**.
 
 4. Start your Minecraft server.
 
 </Steps>
 
-Your server's previous world stays in its `world` folder, so you can switch back by changing `level-name` again. Delete it once you're sure you don't need it anymore.
+Your server's previous world stays on the **Worlds** page too. You can switch back to it the same way, or delete it there once you're sure you don't need it anymore.
 
 ## Moving a world from another server
 A backup from a Spigot server, or from a Paper server on Minecraft 1.21.11 or older, keeps the Nether and the End outside the world folder, in folders named after it.
@@ -80,12 +76,12 @@ A backup from a Spigot server, or from a Paper server on Minecraft 1.21.11 or ol
 
 | Going to | |
 | --- | --- |
-| To a Spigot or Paper server | Upload `quackcraft_nether` and `quackcraft_the_end` beside your world folder. If you renamed your world folder, give them its new name too. Without them, your server makes a new Nether and End. |
-| To a vanilla, Fabric, NeoForge or Forge server | Before you upload your world, move the `DIM-1` folder out of `quackcraft_nether`, and the `DIM1` folder out of `quackcraft_the_end`, into your world folder. |
+| To a Paper server | Upload `quackcraft_nether` and `quackcraft_the_end` beside your world folder. If you renamed your world folder, give them its new name too. Without them, your server makes a new Nether and End. |
+| To a Fabric or NeoForge server | Before you upload your world, move the `DIM-1` folder out of `quackcraft_nether`, and the `DIM1` folder out of `quackcraft_the_end`, into your world folder. |
 
 </Rows>
 
-A backup from a Paper server on Minecraft 26.1 or newer goes onto another Paper server as it is. For a vanilla, Fabric, NeoForge or Forge server, move these files before you upload the world, from `dimensions/minecraft/overworld/data/minecraft` in your world folder to `data/minecraft`:
+A backup from a Paper server on Minecraft 26.1 or newer goes onto another Paper server as it is. For a Fabric or NeoForge server, move these files before you upload the world, from `dimensions/minecraft/overworld/data/minecraft` in your world folder to `data/minecraft`:
 
 - `world_gen_settings.dat`, the world's seed. Without it, your server picks a new one, and land nobody has visited yet won't fit the rest.
 - `game_rules.dat`, `world_clocks.dat`, `weather.dat`, `scheduled_events.dat` and `wandering_trader.dat`, the rest of the world's state, such as its game rules, the time of day and the weather.

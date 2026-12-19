@@ -2,9 +2,9 @@
 title: Changing Server Settings
 description: Change your Minecraft server's difficulty, game mode, player limit, message of the day and game rules.
 summary: Change the difficulty, player limit, game rules and more
-words: keepinventory, mobgriefing, dodaylightcycle, reset the world, regenerate, seed, sleep, configure
+words: keepinventory, mobgriefing, dodaylightcycle, sleep, configure
 sidebar:
-  order: 5
+  order: 6
 ---
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../../theme/Rows.astro';
@@ -16,7 +16,7 @@ Your Java Edition server's settings are in two places: `server.properties`, for 
 
 1. Stop your Minecraft server.
 
-2. Open `server.properties` in your Minecraft server's root file directory, and change the settings you want. Each one is a line of `name=value`.
+2. On QuackPlane's **Files** page, open `server.properties`, and change the settings you want. Each one is a line of `name=value`.
 
    ```properties title="server.properties"
    difficulty=hard
@@ -43,7 +43,6 @@ QuackPlane sets `server-ip`, `server-port` and the query settings each time your
 | `simulation-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. |
 | `allow-flight` | With `true`, players who fly in survival aren't kicked. Mods and plugins that let players fly need it. |
 | `spawn-protection` | How many blocks around the world's spawn point only [operators](/minecraft/java-edition/operators/) can build in. |
-| `white-list` | Whether only players on the [whitelist](/minecraft/java-edition/whitelist/) can join. |
 
 </Rows>
 
@@ -73,21 +72,3 @@ gamerule keep_inventory true
 </Rows>
 
 Before Minecraft 1.21.9, PvP wasn't a game rule: it was set with `pvp` in `server.properties`.
-
-## Starting a new world
-<Steps>
-
-1. Stop your Minecraft server.
-
-2. In `server.properties`, set `level-name` to a name no folder in your server's root file directory has yet. To choose the new world's seed, set `level-seed` too.
-
-   ```properties title="server.properties"
-   level-name=quackcraft2
-   level-seed=goose
-   ```
-
-3. Start your Minecraft server. It makes the new world in a folder of that name.
-
-</Steps>
-
-Your old world stays in its folder, so you can switch back by changing `level-name` again.

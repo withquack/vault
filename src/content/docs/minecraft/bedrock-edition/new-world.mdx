@@ -1,0 +1,43 @@
+---
+title: Starting a New World
+description: Start your Bedrock Edition server over in a new world, with the seed and type you choose, and keep the old world to go back to.
+summary: Start over, and keep the old world to go back to
+words: reset the world, regenerate, wipe, delete world, seed, superflat, switch worlds
+sidebar:
+  order: 4
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+Your Minecraft server plays one world at a time, and can start over in a new one whenever you like. The old world stays on your server until you delete it.
+
+## Making a new world
+<Steps>
+
+1. On QuackPlane's **Worlds** page, under **New world**, enter a name for it.
+
+2. To choose its seed, enter a number or words under **Seed (optional)**. Left empty, the seed is random.
+
+3. Choose its **Type**: **Normal** or **Flat**.
+
+4. Select **Make it**, then **Restart now**, above the list of your worlds. If your server is stopped, start it instead. Minecraft makes the world as the server starts.
+
+</Steps>
+
+## What carries over
+<Rows>
+
+| | |
+| --- | --- |
+| Carries over | The allowlist, operators, and your server's settings. |
+| Starts over | What players carry, their ender chests and experience, which stay with the old world. So do its [game rules](/minecraft/bedrock-edition/settings/#changing-game-rules). |
+
+</Rows>
+
+Add-ons are turned on for each world. To use the same ones in the new world, stop your server, copy `world_behavior_packs.json` and `world_resource_packs.json` from the old world's folder in `worlds` to the new one's, and start it again.
+
+## Going back to the old world
+On the **Worlds** page, select the old world in the list, then **Play this one**, then **Restart now**. The new world stays too, so you can switch between them.
+
+## Deleting a world
+Select the world in the list, then **Delete**, then **Delete it**. QuackPlane takes a backup first. The world your server plays can't be deleted, so choose another one to play before you do.

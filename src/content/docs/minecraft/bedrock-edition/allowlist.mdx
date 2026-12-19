@@ -2,57 +2,28 @@
 title: Setting Up an Allowlist
 description: Make sure only the players you choose can join your Bedrock Edition server.
 summary: Choose exactly who can join your server
-words: whitelist, private server, You're not invited to play on this server
+words: whitelist, private server, kick, You're not invited to play on this server
 sidebar:
-  order: 4
+  order: 5
 ---
-import { Steps } from '@astrojs/starlight/components';
-import Rows from '../../../../theme/Rows.astro';
 
 An allowlist is the list of players who are allowed to join your Bedrock Edition server, by their Xbox gamertag. While it's on, everyone else is turned away, even if they know your server's address.
 
 A new server starts with the allowlist on, so nobody can join until you add them.
 
 ## Letting players in
-On your server's **Console** page in QuackPlane, add yourself and every player you want to let in. They don't need to be online, or to have joined your server before. Put a gamertag with a space in it in quotes.
+On QuackPlane's **Players** page, under **Allowlist**, enter a gamertag under **Gamertag to add**, and select **Add**. Start with your own. Players don't need to be online, or to have joined your server before.
 
-```
-allowlist add YourGamertag
-allowlist add "Friend Gamertag"
-```
+Your friends can also ask to be let in, from your server's [join page](/minecraft/bedrock-edition/inviting/).
 
-## Managing the allowlist
-Run these commands on your server's **Console** page.
-
-<Rows>
-
-| Command | |
-| --- | --- |
-| `allowlist add <gamertag>` | Adds a player to the allowlist. |
-| `allowlist remove <gamertag>` | Takes a player off the allowlist. |
-| `allowlist list` | Shows everyone on the allowlist. |
-
-</Rows>
+## Taking a player off
+Select **Remove** beside their name. If they're online, select **Kick** too, under **Online now**.
 
 ## Turning the allowlist on or off
-<Steps>
+Check **Only players on the allowlist can join** to turn it on, or uncheck it to let anyone join.
 
-1. Stop your Minecraft server.
-
-2. In `server.properties`, set `allow-list` to `true` to turn the allowlist on, or to `false` to let anyone join.
-
-   ```properties title="server.properties"
-   allow-list=true
-   ```
-
-3. Start your Minecraft server.
-
-</Steps>
-
-`allowlist on` and `allowlist off` on the **Console** page last only until your server restarts.
-
-## Editing the allowlist file
-The allowlist is saved in `allowlist.json`, in your Minecraft server's root file directory. Each player's `xuid`, the ID of their Xbox account, is filled in the first time they join.
+## Letting a player in when your server is full
+On QuackPlane's **Files** page, open `allowlist.json`, and set `ignoresPlayerLimit` to `true` for that player. Then run `allowlist reload` on your server's **Console** page.
 
 ```json title="allowlist.json"
 [
@@ -62,5 +33,3 @@ The allowlist is saved in `allowlist.json`, in your Minecraft server's root file
   }
 ]
 ```
-
-With `ignoresPlayerLimit` set to `true`, that player can join even when your server is full. Run `allowlist reload` on your server's **Console** page after editing the file.

@@ -1,10 +1,10 @@
 ---
-title: Uploading a Custom World
+title: Uploading a World
 description: Export a world from your own Bedrock Edition game and upload it to your Minecraft server.
 summary: Upload a world from your own game to your server
-words: transfer, import, migrate, move a save, mcworld
+words: custom world, transfer, import, migrate, move a save, mcworld
 sidebar:
-  order: 2
+  order: 3
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
 
@@ -56,10 +56,10 @@ Only Minecraft on Windows has the **Export World** button.
 
    </FileTree>
 
-3. On QuackPlane's **Settings** page, under **Software**, set **Choose World** to the name of your world folder, and select **Save**. QuackPlane writes it into `server.properties` as `level-name` each time your server starts, so changing `level-name` in the file itself doesn't stick.
+3. On QuackPlane's **Worlds** page, select your world in the list, then **Play this one**.
 
 4. Start your Minecraft server.
 
 </Steps>
 
-Your server's old world stays in the `worlds` folder, so you can switch back the same way. Delete it once you're sure you don't need it anymore.
+Your server's previous world stays on the **Worlds** page too. You can switch back to it the same way, or delete it there once you're sure you don't need it anymore.

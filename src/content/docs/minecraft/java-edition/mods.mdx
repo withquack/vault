@@ -1,63 +1,75 @@
 ---
-title: Installing Custom Mods
-description: Install, update and configure mods on your Fabric, NeoForge or Forge Minecraft server.
-summary: Add new blocks, items and creatures with Fabric, NeoForge or Forge
+title: Installing Mods
+description: Add mods to your Fabric or NeoForge Minecraft server from QuackPlane, or upload ones from elsewhere, then update, configure and remove them.
+summary: Add new blocks, items and creatures with Fabric or NeoForge
+words: custom mods, Forge, Modrinth, CurseForge, Fabric API, jar, uninstall
 sidebar:
   order: 2
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
-Mods add new content to Minecraft itself, such as blocks, items, creatures and dimensions.
-
-Unlike plugins, mods also have to be installed by every player who joins, in the same versions as on your server. Mods that only run on the server are the exception.
+Mods add new content to Minecraft itself, such as blocks, items, creatures and dimensions. Unlike plugins, most of them also have to be installed by every player who joins, in the same versions as on your server.
 
 :::note
-Paper and Spigot servers take plugins, not mods. See [Installing Custom Plugins](/minecraft/java-edition/plugins/).
+Mods run on Fabric and NeoForge servers. If QuackPlane shows a **Plugins** page for your server instead of **Mods**, it runs Paper, which takes plugins. See [Installing Plugins](/minecraft/java-edition/plugins/).
 :::
 
-## Mod loaders
-A mod is made for one mod loader and one Minecraft version, and only loads on a server running both. Each mod's download page lists them, and your server's **Console** page names its own as the server starts.
-
-- **Fabric**: a light mod loader, often the first with mods for a new Minecraft version.
-- **NeoForge**: a fork of Forge from 2023, where many mods for newer versions moved.
-- **Forge**: the original mod loader, from 2011, with the most mods for Minecraft 1.20.1 and older.
-
-On Minecraft 1.20.1, NeoForge also loads most mods made for Forge.
-
-## Finding mods
-[Modrinth](https://modrinth.com/mods) / [CurseForge](https://www.curseforge.com/minecraft/mc-mods)
-
-Some mods only run on the player's game, such as minimaps or shader mods. These don't belong on your server, and some will even stop it from starting. Modrinth shows whether a mod is needed on the client, the server, or both.
-
-## Installing and updating mods
+## Adding a mod
 <Steps>
 
-1. Download the mod's `.jar` file for your server's mod loader and Minecraft version. Most Fabric mods also need the [Fabric API](https://modrinth.com/mod/fabric-api) mod, which you install the same way.
+1. On QuackPlane's **Mods** page, under **Add a mod**, search for a mod by its name or by what it does. The search covers [Modrinth](https://modrinth.com/mods).
 
-2. On QuackPlane's **Files** page, open the `mods` folder and upload the `.jar` file. When updating a mod, delete its old `.jar` file first, so there's only one version of each mod.
+2. Select **Add**. You get the newest version that fits your server, with any other mods it needs, such as Fabric API. If something has to be added first, the page says what.
 
-   <FileTree>
+3. Select **Restart now**, above the list of your mods. If your server is stopped, start it instead.
 
-   - config/
-   - libraries/
-   - logs/
-   - **mods/**
-     - fabric-api.jar
-     - geese-mzing.jar mod you uploaded
-   - world/
-
-   </FileTree>
-
-3. Restart your Minecraft server.
+4. Select the mod in the list. **Players** says whether your friends need it too.
 
 </Steps>
 
-If your server doesn't start after adding a mod, its console names the mod and what it's missing, such as another mod it needs or a different Minecraft version.
+Your server's [join page](/minecraft/java-edition/inviting/) shows your friends the mods they need, in the right versions.
+
+If your server doesn't start after you add a mod, its console names the mod and what it's missing, such as another mod it needs or a different Minecraft version.
+
+## Updating and removing mods
+Select a mod in the list on the **Mods** page. Whatever you choose takes effect when your server next starts.
+
+<Rows>
+
+| Button | |
+| --- | --- |
+| Update to … | Puts on the newest version that fits your server. It's there only when you don't have it yet. |
+| Turn off | Keeps the mod, but your server runs without it until you turn it on again. |
+| Remove | Deletes the mod. Its settings stay, in case you add it again. |
+
+</Rows>
+
+:::caution
+A world played without a mod loses the blocks and items that came from it. Before you turn one off or remove it, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up now** again to confirm.
+:::
+
+## Adding a mod from elsewhere
+Mods that are only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods) go on by hand, and are updated by hand too.
+
+<Steps>
+
+1. Check that the mod is made for your server's mod loader and Minecraft version, which the **Mods** page shows under its search. It only loads with both. On Minecraft 1.20.1, NeoForge also loads most mods made for Forge.
+
+2. Check that the mod is meant for servers. Some only run in the player's own game, such as minimaps or shader mods, and can stop your server from starting.
+
+3. Download the mod's `.jar` file.
+
+4. On QuackPlane's **Files** page, open the `mods` folder and upload the `.jar` file. When updating a mod, delete its old `.jar` file first, so there's only one version of each mod.
+
+5. Restart your Minecraft server.
+
+</Steps>
 
 ## Configuring mods
 <Steps>
 
-1. In the `config` folder, find the file named after the mod. It usually ends in `.toml` or `.json`, and the mod creates it the first time your server starts with the mod installed.
+1. On QuackPlane's **Files** page, open the `config` folder and find the file named after the mod. It's usually a `.toml` or `.json` file, which the mod creates the first time your server starts with it.
 
    <FileTree>
 
@@ -77,5 +89,5 @@ If your server doesn't start after adding a mod, its console names the mod and w
 </Steps>
 
 :::tip
-On Forge, some mods keep their settings per world instead, in `world/serverconfig/`. NeoForge keeps those in `config/` with the rest, in files ending in `-server.toml`, unless the world has its own copy in `world/serverconfig/`, which takes precedence.
+On NeoForge, a file ending in `-server.toml` can have a copy of its own for a world, in `world/serverconfig/`, which takes precedence.
 :::
