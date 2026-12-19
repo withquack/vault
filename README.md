@@ -2,7 +2,7 @@
 
 Built with [Astro Starlight]. Hosted on [Cloudflare Pages].
 
-QuackVault, our step-by-step guides to running a game server, such as adding mods, moving a world or letting console players join.
+QuackVault, our step-by-step guides to running a game server, such as adding mods, moving a world or inviting friends.
 
 [Astro Starlight]: https://starlight.astro.build
 [Cloudflare Pages]: https://pages.cloudflare.com

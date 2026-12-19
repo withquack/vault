@@ -1,51 +1,19 @@
 ---
 title: Joining From a Console
-description: How players on Xbox, PlayStation and Nintendo Switch join your Bedrock Edition server with BedrockConnect.
-summary: Get players on Xbox, PlayStation and Nintendo Switch onto your server
-words: PS5, PS4, Xbox Series X, Xbox One, Switch, friends, can't add server, DNS, BCMain, error code Door, InitialConnection
+description: Why players on Xbox, PlayStation and Nintendo Switch can't join your Bedrock Edition server yet, and what they can play on instead.
+summary: Why players on Xbox, PlayStation and Nintendo Switch can't join yet
+words: PS5, PS4, Xbox Series X, Xbox One, Switch, friends, can't add server, DNS, BedrockConnect, BCMain, error code Door, InitialConnection
 sidebar:
   order: 3
 ---
-import { Steps } from '@astrojs/starlight/components';
+Players on Xbox, PlayStation and Nintendo Switch can't join your Minecraft server yet. Since Minecraft 26.70, the December 2026 update, consoles only join a server that has a security certificate, and yours has none. Nothing on the console or in your server's settings changes that.
 
-Minecraft on Xbox, PlayStation and Nintendo Switch has no button for adding a server by its address. Its **Servers** tab only lists featured servers.
+## Playing on something else
+Your server takes players on Windows, phones and tablets. A friend who signs in there with the Microsoft account they use on their console is the same player on your server. They add your server by its address, with **Add Server** on the **Servers** tab.
 
-[BedrockConnect](https://github.com/Pugmatt/BedrockConnect) is a free service run by volunteers that gets around this. Its account, BCMain, is a friend you add in Minecraft, and joining it opens a list where you can type in any server's address, including yours.
+## If you use BedrockConnect
+Minecraft on a console has no button for adding a server by its address, so many players use [BedrockConnect](https://github.com/Pugmatt/BedrockConnect), a free service run by volunteers. Its account, BCMain, is a friend you add in Minecraft, and joining it opens a list where you can type in any server's address.
 
-:::caution
-Since Minecraft 26.70, the December 2026 update, consoles only join a server that has a security certificate, and yours has none. BedrockConnect's list still opens, but joining your server from it fails with the error code Door, and nothing on the console or in your server's settings changes that.
-:::
-
-:::note
-Players on Windows, phones and tablets don't need any of this. They add your server with **Add Server** on the **Servers** tab.
-:::
-
-## Adding BedrockConnect as a friend
-Every player on a console does this on their own console.
-
-<Steps>
-
-1. In Minecraft's main menu, select **Play**, then the **Social** tab.
-
-2. Select **Search for people** or **Find Cross-Platform Friends**, whichever your game has, then search for `BCMain` and add it as a friend.
-
-3. Go back to the main menu and wait about 30 seconds.
-
-</Steps>
-
-BedrockConnect removes friends who haven't joined for one to three days. If BCMain is gone from your friends, add it again.
-
-## Joining your server
-<Steps>
-
-1. Select **Play**, then the **Social** tab. BCMain is under **Joinable friends**. If it isn't there after another minute, add `BCMain1`, `BCMain2` or `BCMain3` instead, which open the same list.
-
-2. Select it, then **Join game**. BedrockConnect's server list opens.
-
-3. Select **Connect to a Server**, enter your server's address under **Server Address**, and leave **Server Port** as `19132`.
-
-4. Turn on **Add to server list**, so your server is in the list the next time, then connect.
-
-</Steps>
+That list still opens, but joining your server from it fails with the error code Door, because your server has no certificate.
 
 If you once set your console's DNS to BedrockConnect's address, switch it back to **Automatic**. Since Minecraft 26.70, the list no longer opens that way.
