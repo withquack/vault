@@ -273,6 +273,7 @@ body {
 
 /* The link icon beside a heading keeps the heading's color. */
 .sl-markdown-content .sl-anchor-link {
+	min-width: 1.5rem;
 	color: var(--qv-text-3);
 	text-decoration: none;
 }
@@ -453,6 +454,32 @@ starlight-file-tree {
 starlight-file-tree ul ul {
 	border-inline-start-color: var(--qv-layer-2);
 	padding-inline-start: 0.1875rem;
+}
+
+/*
+ * On a phone a tree fits its panel, never scrolled sideways: each folder in is
+ * 24px, and a name or a comment too long for its line goes on to the next.
+ */
+@media (max-width: 41.99rem) {
+	starlight-file-tree {
+		--x-space: 0.75rem;
+	}
+
+	starlight-file-tree .tree-entry > :first-child {
+		display: flex;
+		flex-shrink: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	/* Only a folder has a triangle to leave room for. */
+	starlight-file-tree .file > .tree-entry {
+		max-width: 100%;
+	}
+
+	starlight-file-tree .comment {
+		min-width: 0;
+	}
 }
 
 starlight-file-tree .directory > details > summary:hover,

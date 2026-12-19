@@ -2,7 +2,7 @@
 title: Joining From a Console
 description: How players on Xbox, PlayStation and Nintendo Switch join your Bedrock Edition server with BedrockConnect.
 summary: Get players on Xbox, PlayStation and Nintendo Switch onto your server
-words: PS5, PS4, Xbox Series X, Xbox One, Switch, friends, can't add server
+words: PS5, PS4, Xbox Series X, Xbox One, Switch, friends, can't add server, DNS, BCMain, error code Door, InitialConnection
 sidebar:
   order: 3
 ---
@@ -10,47 +10,37 @@ import { Steps } from '@astrojs/starlight/components';
 
 Minecraft on Xbox, PlayStation and Nintendo Switch has no button for adding a server by its address. Its **Servers** tab only lists featured servers.
 
-[BedrockConnect](https://github.com/Pugmatt/BedrockConnect) is a free service run by volunteers that gets around this. Once a console looks up addresses through BedrockConnect, joining a featured server opens a list where you can type in any server's address instead, including yours.
-
-Every player on a console does this once, on their own console.
+[BedrockConnect](https://github.com/Pugmatt/BedrockConnect) is a free service run by volunteers that gets around this. Its account, BCMain, is a friend you add in Minecraft, and joining it opens a list where you can type in any server's address, including yours.
 
 :::caution
-Since Minecraft 26.70, the December 2026 update, joining this way can fail on PlayStation and Nintendo Switch, with nothing to fix on the console or your server. [BedrockConnect's report](https://github.com/Pugmatt/BedrockConnect/issues/748) is open until it works again.
+Since Minecraft 26.70, the December 2026 update, consoles only join a server that has a security certificate, and yours has none. BedrockConnect's list still opens, but joining your server from it fails with the error code Door, and nothing on the console or in your server's settings changes that.
 :::
 
 :::note
 Players on Windows, phones and tablets don't need any of this. They add your server with **Add Server** on the **Servers** tab.
 :::
 
-## Changing the DNS settings
+## Adding BedrockConnect as a friend
+Every player on a console does this on their own console.
+
 <Steps>
 
-1. Open the console's DNS settings and switch them to **Manual**.
+1. In Minecraft's main menu, select **Play**, then the **Social** tab.
 
-   - **Xbox:** Settings, General, Network settings, Advanced settings, DNS settings.
-   - **Nintendo Switch:** System Settings, Internet, Internet Settings, your network, Change Settings, DNS Settings.
-   - **PlayStation 5:** Settings, Network, Settings, Set Up Internet Connection, Advanced Settings, DNS Settings.
-   - **PlayStation 4:** Settings, Network, Set Up Internet Connection, then choose **Custom** and leave every other setting as it is until you reach DNS Settings.
+2. Select **Search for people** or **Find Cross-Platform Friends**, whichever your game has, then search for `BCMain` and add it as a friend.
 
-2. Enter BedrockConnect's address for your console as the **Primary DNS**, and `8.8.8.8` as the **Secondary DNS**.
-
-   | Console | Primary DNS |
-   | --- | --- |
-   | Xbox, Nintendo Switch | `104.238.130.180` |
-   | PlayStation 4, PlayStation 5 | `45.55.68.52` |
-
-3. Save the settings and let the console test its connection.
+3. Go back to the main menu and wait about 30 seconds.
 
 </Steps>
 
-To undo this later, switch the console's DNS settings back to **Automatic**.
+BedrockConnect removes friends who haven't joined for one to three days. If BCMain is gone from your friends, add it again.
 
 ## Joining your server
 <Steps>
 
-1. Open Minecraft and go to the **Servers** tab.
+1. Select **Play**, then the **Social** tab. BCMain is under **Joinable friends**. If it isn't there after another minute, add `BCMain1`, `BCMain2` or `BCMain3` instead, which open the same list.
 
-2. Join Mineville, Lifeboat, Enchanted, Galaxite or The Hive. Instead of that server, BedrockConnect's server list opens.
+2. Select it, then **Join game**. BedrockConnect's server list opens.
 
 3. Select **Connect to a Server**, enter your server's address under **Server Address**, and leave **Server Port** as `19132`.
 
@@ -58,4 +48,4 @@ To undo this later, switch the console's DNS settings back to **Automatic**.
 
 </Steps>
 
-If the server list doesn't open, check the DNS addresses for typos first. BedrockConnect's [troubleshooting page](https://github.com/Pugmatt/BedrockConnect/wiki/Troubleshooting) covers the rest.
+If you once set your console's DNS to BedrockConnect's address, switch it back to **Automatic**. Since Minecraft 26.70, the list no longer opens that way.
