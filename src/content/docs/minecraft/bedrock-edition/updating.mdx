@@ -10,19 +10,19 @@ import { Steps } from '@astrojs/starlight/components';
 
 Minecraft updates itself on phones, tablets and consoles, and players can't join a server running an older version than their game. When a Minecraft update comes out, update your Bedrock Edition server too.
 
-QuackPlane downloads your server's version when it installs the server, so updating is a reinstall. Your worlds, add-ons, `server.properties`, `permissions.json` and `allowlist.json` stay as they are.
+QuackPlane downloads your server's version when it installs the server, so updating sets the server up again. Your worlds, add-ons, `server.properties`, `permissions.json` and `allowlist.json` stay as they are, and QuackPlane takes a backup first.
 
 ## Updating your server
 <Steps>
 
-1. Take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up now** again to confirm.
+1. On QuackPlane's **Settings** page, under **Software**, check that **Bedrock Version** is `latest`.
 
-2. On QuackPlane's **Startup** page, check that **Bedrock Version** is `latest`. To stay on one version instead, enter it there, such as `1.26.66.1`.
+2. Select **Set up again**, then **Back up and set up again**. QuackPlane takes a backup, sets the newest version up, and starts your server again if it was running.
 
-3. At the top of the same page, select **Reinstall**, then **Reinstall** again to confirm.
-
-4. Start your Minecraft server. Its console shows its new version as it starts.
+3. If it wasn't, start your Minecraft server. Its console shows its new version as it starts.
 
 </Steps>
+
+To stay on one version instead, enter it in **Bedrock Version**, such as `1.26.66.1`, and select **Save**, then **Back up and change**.
 
 Some add-ons stop working after a Minecraft update until their makers update them. If one does, check its download page for a new version, and install it as in [Installing Add-Ons](/minecraft/bedrock-edition/addons/).

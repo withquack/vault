@@ -8,7 +8,7 @@ sidebar:
 ---
 import { Steps } from '@astrojs/starlight/components';
 
-QuackPlane downloads your Java Edition server's version when it installs the server, so changing the version is a setting and a reinstall. Your worlds, plugins, mods and settings stay where they are.
+QuackPlane downloads your Java Edition server's version when it installs the server, so changing the version sets the server up again. Your worlds, plugins, mods and settings stay where they are, and QuackPlane takes a backup first.
 
 :::caution
 A world opened on a newer version of Minecraft can't be opened on an older one again. Before you update, check that each of your plugins or mods has a version for the Minecraft version you're moving to.
@@ -17,15 +17,15 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
 ## Changing the version
 <Steps>
 
-1. Take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up now** again to confirm.
+1. Stop your Minecraft server.
 
-2. On QuackPlane's **Startup** page, set **Minecraft Version** to the version you want, such as `1.21.11`. On vanilla servers it's called **Server Version**, and on Spigot servers **Spigot Version**. With `latest`, your server gets the newest version each time it's reinstalled.
+2. On QuackPlane's **Settings** page, under **Software**, set **Minecraft Version** to the version you want, such as `1.21.11`. On vanilla servers it's called **Server Version**, and on Spigot servers **Spigot Version**. With `latest`, your server gets the newest version each time it's set up again.
 
    On Forge and NeoForge servers, also empty **Forge Version** or **NeoForge version** if there's a version in it, as that overrides **Minecraft Version**.
 
-3. On the same page, set **Docker image** to the Java version your Minecraft version needs.
+3. Under **Software** too, set **Java** to the version your Minecraft version needs.
 
-   | Minecraft version | Docker image |
+   | Minecraft version | Java |
    | --- | --- |
    | 26.1 and newer | Java 25 |
    | 1.20.5 to 1.21.11 | Java 21 |
@@ -33,7 +33,7 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
    | 1.17 | Java 16 |
    | 1.16.5 and older | Java 8 |
 
-4. At the top of the same page, select **Reinstall**, then **Reinstall** again to confirm.
+4. Select **Save**, then **Back up and change**. QuackPlane takes a backup, then sets the new version up.
 
 5. Replace your plugins or mods with their versions for the new Minecraft version, as in [Installing Custom Plugins](/minecraft/java-edition/plugins/) or [Installing Custom Mods](/minecraft/java-edition/mods/).
 
@@ -41,4 +41,4 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
 
 </Steps>
 
-If your server won't start, check its **Docker image** against the table first. For most Java version errors, QuackPlane also shows **Unsupported Java version**, where you can pick the image and select **Update Docker image**.
+If your server won't start, check its **Java** against the table first. For most Java version errors, QuackPlane also shows **Unsupported Java version**, where you can pick the image and select **Update Docker image**.
