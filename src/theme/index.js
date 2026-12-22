@@ -18,7 +18,7 @@
  *   PageSidebar.astro       "On this page"
  *   PageTitle.astro         a guide's title
  *   Footer.astro            where to ask for help, under every guide
- *   Head.astro              font preloads
+ *   Head.astro              keeps a page still while it loads, and Night
  *   head.js                 every page's browser title and link card
  *   Art.astro               one of design's pictures, drawn in src/art
  *   GuideIndex.astro        the home page's list of every guide

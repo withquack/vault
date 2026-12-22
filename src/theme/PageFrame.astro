@@ -20,10 +20,19 @@
  * guide pressed in it stays under the pointer, and a page reached any other
  * way finds its own guide in view. That is settled by the script straight
  * after the list, before anything is drawn.
+ *
+ * The fonts are in the stylesheet (astro.config.mjs), and the first script
+ * has the browser unpack all four while it reads the rest of the page. It
+ * would otherwise begin on each where a line first uses it, and could draw
+ * the first frame without one and move the text in the next.
  */
 const { hasSidebar } = Astro.locals.starlightRoute;
 ---
 
+<script is:inline>
+	for (const font of ['300 1em "IBM Plex Sans"', '400 1em "IBM Plex Sans"', '600 1em "IBM Plex Sans"', '400 1em "IBM Plex Mono"'])
+		document.fonts.load(font);
+</script>
 <div class="qv-page">
 	<header class="qv-header"><slot name="header" /></header>
 

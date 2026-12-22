@@ -54,5 +54,10 @@ export default defineConfig({
     // The dev server keeps its port, 4322 from package.json, or stops: never
     // the next one, another site's. Every repository's port is in design.md.
     server: { strictPort: true },
+    build: {
+      // The four fonts a guide is drawn in go inside the stylesheet, which a page waits for before it shows anything.
+      // Fetched beside it, they came after the text on a slow phone line, and the page moved as its lines broke anew.
+      assetsInlineLimit: (file) => /ibm-plex-(sans|mono)-latin-(300|400|600)-normal\.woff2$/.test(file) || undefined,
+    },
   },
 });
