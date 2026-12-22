@@ -1,0 +1,225 @@
+/**
+ * Whether search finds what readers type (src/search/find.ts), in the guides
+ * as they were last built: `npm test` builds them first. A search that finds
+ * the wrong guide is most often one whose guide lacks the reader's own word
+ * for it, which goes in that guide's `words:`.
+ */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { searcher } from '../src/search/find.ts';
+import type { Guide } from '../src/search/guides.ts';
+
+const guides: Guide[] = JSON.parse(readFileSync(new URL('../dist/search.json', import.meta.url), 'utf8'));
+const find = searcher(guides);
+
+/** The game's folder a guide is in: "/minecraft/java-edition/mods/" is in "/minecraft/java-edition/". */
+const gameOf = (url: string) => url.replace(/[^/]+\/$/, '');
+
+/** What is typed among a game's guides, by the guide there that is to come first. */
+const among: Record<string, string[]> = {
+	'minecraft/java-edition/bedrock-friends': ['bedrock friends', 'bedrockfriends', 'cross play', 'mcpe'],
+	'minecraft/java-edition/data-packs': [
+		'data pack', 'datapacks', 'datapack not working', 'terralith', 'custom crafting recipes', 'graves',
+	],
+	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load': ['Failed to load datapacks', 'Missing metadata in pack file/x.zip'],
+	'minecraft/java-edition/inviting': [
+		"can't connect", 'how do i add friends', 'own domain', 'invite link', 'join link', 'ip address', 'server address',
+		'child account',
+	],
+	'minecraft/java-edition/inviting or minecraft/java-edition/bedrock-friends': ["my friend can't join my server"],
+	'minecraft/java-edition/modpacks': ['mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack'],
+	'minecraft/java-edition/mods': [
+		'mods', 'fabric', 'neo forge', 'server wont start after adding mod', 'mods crash', 'mod mismatch',
+	],
+	'minecraft/java-edition/mods or minecraft/java-edition/modpacks': ['curseforge', 'curse forge'],
+	'minecraft/java-edition/mods or minecraft/java-edition/worlds': ['change from paper to fabric'],
+	'minecraft/java-edition/new-world': [
+		'newworld', 'new map', 'reset world', 'start over', 'delete world', 'seed', 'change seed', 'super flat',
+	],
+	'minecraft/java-edition/new-world or minecraft/java-edition/worlds': ['old world', 'switch back to old world'],
+	'minecraft/java-edition/operators': [
+		'op', 'give op', 'operater', 'admin', 'make my friend admin', 'permissions', 'ranks', 'luckperms', 'luck perms',
+	],
+	'minecraft/java-edition/plugins': [
+		'plugin', 'plugns', 'how to install plugins', 'bukkit', 'open port', 'open a port', 'port forwarding', 'bluemap',
+		'blue map', 'dynmap',
+	],
+	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voicechat', 'simple voice chat'],
+	'minecraft/java-edition/resource-pack': ['resource pack', 'resourcepack', 'texturepack', 'resource pack not loading'],
+	'minecraft/java-edition/settings': [
+		'serversettings', 'difficulty', 'dificulty', 'max players', 'motd', 'lag', 'server lagging', 'render distance',
+		'game mode', 'change game mode', 'creative mode', 'survival mode', 'peaceful mode', 'hardcore', 'hardcore mode',
+		'gamerules', 'game rules', 'keep inventory', 'keepInventory', 'how to keep items when you die', 'mob griefing',
+		'creeper', 'stop creepers blowing up', 'sleep one player', 'command blocks', 'allow flight', 'flying kicked',
+		'server icon not showing',
+	],
+	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['gamemode'],
+	'minecraft/java-edition/version': ['update', 'minecraftversion', '1.21.11', 'update to 1.20.1'],
+	'minecraft/java-edition/whitelist': [
+		'whitelist', 'whitlist', 'white list', 'white-list', 'whitelist off', 'private server', 'online mode', 'offline mode',
+		'cracked players', 'kick someone', 'ban someone', 'ban player', 'unban', 'griefer',
+	],
+	'minecraft/java-edition/whitelist#keeping-one-player-out': ['ban'],
+	'minecraft/java-edition/whitelist or minecraft/java-edition/operators': ['kick player'],
+	'minecraft/java-edition/worlds': [
+		'upload world', 'upload my world', 'world folder', 'copy my singleplayer world', 'nether missing',
+		'inventory lost after moving world',
+	],
+	'minecraft/bedrock-edition/addons': [
+		'add on pack', 'mc addon', 'mc pack', 'behaviour pack', 'resource pack', 'texture pack', 'texturepack',
+	],
+	'minecraft/bedrock-edition/allowlist': ['allow list', 'whitelist', 'ban'],
+	'minecraft/bedrock-edition/consoles': ['play station', 'x box', 'nintendo switch'],
+	'minecraft/bedrock-edition/inviting': ['phone', 'port', 'cant connect', 'child account'],
+	'minecraft/bedrock-edition/new-world': ['new world', 'new seed', 'realistic seed'],
+	'minecraft/bedrock-edition/operators': ['moderator', 'cheats'],
+	'minecraft/bedrock-edition/settings': [
+		'player limit', 'game mode', 'creative mode', 'daylight cycle', 'coordinates', 'phantoms',
+	],
+	'minecraft/bedrock-edition/updating': ['latest version', 'server version', 'update server', '26.71'],
+	'minecraft/bedrock-edition/updating or minecraft/bedrock-edition/inviting': ['outdated server'],
+	'minecraft/bedrock-edition/worlds': ['transfer world', 'realm'],
+	'terraria/inviting': ['playstation', 'server password', 'kick'],
+	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9'],
+	'terraria/new-world': ['expert mode', 'master mode', 'world size'],
+	'hytale/mods': ['mod'],
+	'hytale/operators': ['operator', 'uuid'],
+	'hytale/settings': ['view distance', 'pvp'],
+	'hytale/updating': ['update', '0.8.3'],
+	'hytale/whitelist': ['whitelist', 'white list'],
+	'hytale/worlds': ['import save'],
+	'valheim/admins or valheim/whitelist': ['steam id'],
+	'valheim/inviting': ['password', 'crossplay', 'cross play', 'cross-play', 'ps5', 'public server'],
+	'valheim/mods': ['r2 modman', 'bep inex'],
+	'valheim/whitelist': ['ban'],
+	'valheim/worlds': ['world upload'],
+};
+
+/** What is typed anywhere else. Where the games' guides have one name, Java Edition's is first, as the site has them. */
+const anywhere: Record<string, string[]> = {
+	'minecraft/java-edition/bedrock-friends': [
+		'geyser', 'floodgate', 'flood gate', 'viaversion', 'crossplay java bedrock', 'can bedrock join java',
+		'bedrock players on java server', 'play java on phone',
+	],
+	'minecraft/java-edition/bedrock-friends or minecraft/bedrock-edition/consoles': ['xbox friends on java server'],
+	'minecraft/java-edition/data-packs': ['data pack', 'data packs', 'datapack', 'vanilla tweaks'],
+	'minecraft/java-edition/inviting': [
+		'invite friends', 'custom domain', "can't connect", 'connection refused', 'connection timed out', 'outdated client',
+		'unknown host', 'invalid session', 'you are not white-listed', 'Connection refused: no further information',
+		'Failed to verify username!', 'The server is full!', 'You are banned from this server',
+	],
+	'minecraft/java-edition/modpacks': ['modpack', 'modpacks', 'mod pack', 'mrpack', 'cobblemon', 'neoforge modpack'],
+	'minecraft/java-edition/mods': [
+		'mods', 'install mods', 'java mods', 'mods 1.20.1', 'modded', 'forge', 'neoforge', 'fabric api', 'incompatible mods',
+		'Internal Exception: io.netty.handler.codec.DecoderException',
+	],
+	'minecraft/java-edition/mods or minecraft/java-edition/plugins or minecraft/java-edition/modpacks': ['modrinth'],
+	'minecraft/java-edition/mods or minecraft/java-edition/worlds': ['paper to fabric'],
+	'minecraft/java-edition/new-world': ['new world', 'seed', 'superflat', 'amplified'],
+	'minecraft/java-edition/new-world or terraria/new-world': ['world seed'],
+	'minecraft/java-edition/operators': ['deop'],
+	'minecraft/java-edition/operators or valheim/admins': ['admin', 'how to become admin'],
+	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'votifier'],
+	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voice chat'],
+	'minecraft/java-edition/resource-pack': ['resourcepack', "Server resource pack couldn't be applied"],
+	'minecraft/java-edition/resource-pack or minecraft/bedrock-edition/addons': ['texture pack', 'texturepacks'],
+	'minecraft/java-edition/settings': [
+		'server settings', 'game mode', 'keep inventory', 'keep_inventory', 'keepinventory', 'server icon', 'server-icon.png',
+	],
+	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['spawn protection'],
+	'minecraft/java-edition/version': [
+		'26.4', '1.20.1', 'update to 26.4', 'change version to 1.21.4', 'downgrade', 'downgrade to 1.20.4', 'java version',
+		'java 21', 'UnsupportedClassVersionError',
+	],
+	'minecraft/java-edition/whitelist': ['whitelist', 'white list', 'ban', 'pardon', 'online-mode', 'cracked'],
+	'minecraft/java-edition/worlds': ['upload world', 'singleplayer', 'nether'],
+	'minecraft/bedrock-edition/addons': [
+		'addon', 'addons', 'add-ons', 'add ons', 'mcpack', 'behavior pack', 'manifest.json', 'experimental features',
+	],
+	'minecraft/bedrock-edition/allowlist': ['allowlist', 'allow list'],
+	'minecraft/bedrock-edition/consoles': ['ps5', 'xbox', 'switch', 'BedrockConnect', '26.70'],
+	'minecraft/bedrock-edition/inviting': [
+		'port 19132', 'unable to connect to world', "You're not invited to play on this server", 'Wow this server is popular',
+	],
+	'minecraft/bedrock-edition/worlds': ['mcworld'],
+	'terraria/inviting': ['terraria password', 'terraria mobile'],
+	'terraria/inviting or terraria/new-world': ['journey', 'journey mode'],
+	'terraria/mods': ['tmodloader', 'tmod loader', 'calamity'],
+	'hytale/inviting': ['authenticate hytale', '5520'],
+	'hytale/mods': ['hytale mods'],
+	'hytale/operators': ['hytale op'],
+	'hytale/settings': ['fall damage', 'MaxViewRadius'],
+	'hytale/updating': ['auto update'],
+	'hytale/whitelist': ['hytale whitelist'],
+	'hytale/worlds': ['hytale world', 'hytale world upload'],
+	'valheim/admins': ['valheim admin'],
+	'valheim/inviting': ['valheim password', 'join code', 'joincode'],
+	'valheim/mods': ['bepinex', 'thunderstore', 'thunder store', 'valheim plus'],
+	'quackplane/api': [
+		'api', 'api key', 'api token', 'bearer', 'curl', 'discord bot', 'python script', 'restart command api',
+	],
+};
+
+/** What no guide is about: better nothing than whatever starts alike. */
+const nowhere = ['asdfgh', 'filezilla', 'invoice', 'mysql', 'refund', 'roblox', 'shcematic', 'vpn', 'wordpress'];
+
+/** Each search whose first result is another guide than one of those it should be, and what it is. */
+const astray = (searches: Record<string, string[]>, from: (guide: string) => string) =>
+	Object.entries(searches).flatMap(([answers, all]) =>
+		all.flatMap((typed) => {
+			const wanted = answers.split(' or ').map((answer) => `/${answer.replace(/#|$/, '/$&')}`);
+			const first = find(typed, from(wanted[0].replace(/#.*/, ''))).hits[0]?.url;
+			return first && wanted.some((url) => first === url || first.startsWith(`${url}#`)) ? [] : `${typed} → ${first}, not ${answers}`;
+		})
+	);
+
+test('among a game’s guides, a search leads to its own guide', () => assert.deepEqual(astray(among, gameOf), []));
+
+test('anywhere else, a search leads to the guide that is meant', () => assert.deepEqual(astray(anywhere, () => ''), []));
+
+test('what no guide is about finds nothing', () =>
+	assert.deepEqual(nowhere.filter((typed) => find(typed).hits.length), []));
+
+test('guides of one name are in the site’s order of games', () =>
+	assert.deepEqual(
+		find('install mods').hits.slice(0, 4).map(({ url }) => url),
+		['/minecraft/java-edition/mods/', '/terraria/mods/', '/hytale/mods/', '/valheim/mods/']
+	));
+
+test('a message pasted from a game leads to a row that quotes it, and shows its answer', () => {
+	const rows = guides.flatMap(({ url, sections }) =>
+		sections.flatMap(({ id, passages }) =>
+			passages.filter((passage) => passage.includes('\n')).map((passage) => {
+				const messages = passage.split('\n');
+				return { at: `${url}#${id}`, answer: messages.pop()!, messages };
+			})
+		)
+	);
+	assert.ok(rows.length > 40, `only ${rows.length} rows of messages`);
+
+	/** A message without its codeword, and its letters alone: Paper has "whitelisted" where Minecraft has "white-listed". */
+	const plain = (message: string) => message.replace(/ (or )?“[^”]*”|:$/g, '');
+	const letters = (message: string) => message.toLowerCase().replace(/[^\p{L}…]/gu, '');
+
+	const wrong = rows.flatMap(({ at, messages }) =>
+		messages.filter((message) => plain(message).includes(' ')).flatMap((message) => {
+			const game = gameOf(at.replace(/#.*/, ''));
+			const quotes = (pasted: string, same: (other: string) => boolean) =>
+				['', game].flatMap((from) => {
+					const hit = find(pasted, from).hits[0];
+					const shown = hit?.text.map(({ text }) => text).join('') ?? '';
+					const right = rows.some((row) => row.at === hit?.url && row.messages.some((other) => same(other) && shown === `${other} ${row.answer}`));
+					return right ? [] : `${pasted} (from ${from || 'home'}) → ${hit?.url}: ${shown.slice(0, 90)}`;
+				});
+			// Whole, with its codeword; without it; and as a game says it, with a number and more after it.
+			return [
+				...quotes(message, (other) => letters(other) === letters(message)),
+				...[plain(message), `${plain(message).replace('…', '12')} (code 7: see the log)`].flatMap((pasted) =>
+					quotes(pasted, (other) => letters(plain(other)) === letters(plain(message)))
+				),
+			];
+		})
+	);
+	assert.deepEqual(wrong, []);
+});

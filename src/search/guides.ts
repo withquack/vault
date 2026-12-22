@@ -2,7 +2,8 @@
  * What search reads: every guide, cut into its sections, and each section
  * into passages: a paragraph, a step or a row of a list. A passage is what a
  * result shows, so a reader who searches for a message Minecraft gave them
- * sees the answer to that message, not the top of a long page.
+ * sees the answer to that message, not the top of a long page. In a list of
+ * what a game says, each message is a line of its own, and its answer the last.
  *
  * It is made from the guides' own files when the site is built, and served
  * at /search.json (src/pages/search.json.ts). src/search/find.ts looks
@@ -35,9 +36,13 @@ export interface Guide {
 export const set = (text: string) =>
 	text.replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’');
 
-/** Markdown as it reads on the page: no marks, and a link is its words. Code is kept as it is written. */
+/**
+ * Markdown as it reads on the page: no marks, and a link is its words. Code is kept as it is written. A sentence that
+ * only points to another guide, as "See Installing Mods." does, is left out: that guide is the one about it.
+ */
 const plain = (text: string) =>
 	text
+		.replace(/(^|\s)See \[[^\]]*\]\([^)]*\)\./g, '')
 		.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
 		.split(/`([^`]*)`/)
 		.map((part, index) => (index % 2 ? part : set(part.replace(/<\/?[A-Za-z][^>]*>|\*\*/g, '').replace(/\\(.)/g, '$1'))))
@@ -46,15 +51,15 @@ const plain = (text: string) =>
 		.trim();
 
 /**
- * A row of a table: its first cell and what is said of it, as a passage, and
- * what is in any further column, such as a setting's older name.
+ * A row of a table: what its first cell names, which is several where they are answered alike, and what is said of it,
+ * as a passage, and what is in any further column, such as a setting's older name.
  */
-const rowOf = (line: string) => {
-	const [first, said, ...more] = line
-		.replace(/^\s*\||\|\s*$/g, '')
-		.split('|')
-		.map(plain);
-	return { passage: said ? `${first}${/[.!?:]$/.test(first) ? '' : ':'} ${said}` : first, more: more.join(' ') };
+const rowOf = (line: string, messages: boolean) => {
+	const [first, ...cells] = line.replace(/^\s*\||\|\s*$/g, '').split('|');
+	const [said, ...more] = cells.map(plain);
+	const names = first.split('<br />').map(plain);
+	const named = said ? names.map((name) => (/[.!?:]$/.test(name) ? name : `${name}:`)) : names;
+	return { passage: [...named, said].filter(Boolean).join(messages ? '\n' : ' '), more: more.join(' ') };
 };
 
 /**
@@ -66,6 +71,7 @@ export function sectionsOf(body: string, ids: string[]): Section[] {
 	const titles = [...ids];
 	let code: string[] = [];
 	let inside: 'fence' | 'tree' | undefined;
+	let messages = false;
 
 	const last = () => sections[sections.length - 1];
 	const close = () => {
@@ -96,10 +102,13 @@ export function sectionsOf(body: string, ids: string[]): Section[] {
 			return;
 		}
 
-		// A table's head is the line over its dashes: names of columns, not an answer.
-		if (line.startsWith('|') && /^\s*\|[\s:|-]+\|\s*$/.test(lines[index + 1] ?? '')) return;
+		// A table's head is the line over its dashes: names of columns, not an answer. Under "Minecraft says" are messages.
+		if (line.startsWith('|') && /^\s*\|[\s:|-]+\|\s*$/.test(lines[index + 1] ?? ''))
+			return void (messages = / says /.test(line));
 
-		const { passage, more } = line.startsWith('|') ? rowOf(line) : { passage: plain(line.replace(/^(\d+\.|-) /, '')), more: '' };
+		const { passage, more } = line.startsWith('|')
+			? rowOf(line, messages)
+			: { passage: plain(line.replace(/^(\d+\.|-) /, '')), more: '' };
 		if (passage) last().passages.push(passage);
 		if (more) code.push(more);
 	});

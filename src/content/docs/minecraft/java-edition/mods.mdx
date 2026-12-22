@@ -2,7 +2,7 @@
 title: Installing Mods
 description: Add mods to your Fabric, NeoForge or Forge Minecraft server from QuackPlane, or upload ones from elsewhere, then update, configure and remove them.
 summary: Add new blocks, items and creatures with Fabric, NeoForge or Forge
-words: custom mods, Modrinth, CurseForge, Fabric API, jar, uninstall, crash, server crashed, open a port, voice chat, Simple Voice Chat, BlueMap
+words: custom mods, Modrinth, CurseForge, Fabric API, jar, uninstall, crash, server crashed, mod mismatch, incompatible mods, Internal Exception, DecoderException, open a port, voice chat, Simple Voice Chat, BlueMap
 sidebar:
   order: 2
 ---
@@ -30,7 +30,7 @@ For a whole set of mods made to be played together, see [Installing a Modpack](/
 
 </Steps>
 
-Your server's [join page](/minecraft/java-edition/inviting/) shows your friends the mods they need, in the right versions.
+Your friends get the mods they need from your server's [join page](/minecraft/java-edition/inviting/), as one pack in the right versions. They open it in [Modrinth App](https://modrinth.com/app) or [Prism Launcher](https://prismlauncher.org), as the Minecraft Launcher doesn't take packs.
 
 Some mods, such as Simple Voice Chat, take connections on a port of their own. Open it [as for a plugin](/minecraft/java-edition/plugins/#opening-a-port-for-a-plugin).
 
@@ -70,6 +70,8 @@ Mods that are only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods)
 
 </Steps>
 
+If your friends need the mod too, send them the same `.jar` file. The pack on your server's join page doesn't have it.
+
 ## Configuring mods
 <Steps>
 
@@ -95,3 +97,13 @@ Mods that are only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods)
 :::tip
 On NeoForge, a file ending in `-server.toml` can have a copy of its own for a world, in `world/serverconfig/`, which takes precedence. On Forge, that folder is the only place for these files.
 :::
+
+## When a friend can't join
+<Rows>
+
+| Minecraft says | |
+| --- | --- |
+| This server requires Fabric Loader and Fabric API installed on your client!<br />You are trying to connect to a server that is running NeoForge, but you are not.<br />This server has mods that require Forge to be installed on the client. | They're playing without the mods. In Modrinth App or Prism Launcher, they play what the pack from your [join page](/minecraft/java-edition/inviting/) made. |
+| Received … registry entries that are unknown to this client.<br />The server sent registries with unknown keys<br />This channel is missing on the client side, but required on the server!<br />Your client is missing the following mods | Your mods have changed since they downloaded the pack. They download it again. If it still says so, they need a mod you [added from elsewhere](#adding-a-mod-from-elsewhere). |
+
+</Rows>

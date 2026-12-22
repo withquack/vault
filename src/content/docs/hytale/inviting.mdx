@@ -18,18 +18,20 @@ The first time your Hytale server starts, it asks for a Hytale account that owns
 2. Open the link the console shows after `Please visit:`, log in to your Hytale account, and approve the request.
 
    ```
-   Please visit: https://accounts.hytale.com/device?user_code=ABCD-1234
-   Or enter code: ABCD-1234 at https://accounts.hytale.com/device
-   Waiting for authorization (expires in 900s)...
+   Please visit: https://oauth.accounts.hytale.com/oauth2/device/verify?user_code=ABCDefgh
+   Or enter code: ABCDefgh at https://accounts.hytale.com/device
+   Waiting for authorization (expires in 599s)...
    ```
 
 3. Wait for your server to download Hytale. It's ready when the console shows `Hytale Server Booted!`.
 
 </Steps>
 
-The link works for 15 minutes. If it runs out, start your server again to get a new one.
+The link works for 10 minutes, and then the console shows a new one. If your server has stopped, start it again.
 
 Your server remembers the account. If it asks again, such as after being stopped for more than 30 days, open the new link the same way.
+
+To connect another account, stop your server, delete `.hytale-auth.json` on QuackPlane's **Files** page, and start your server again. Do that too if the console says `Download failed` after you log in, as the account may not own Hytale.
 
 :::caution
 The login is kept in `.hytale-auth.json`, in your Hytale server's root file directory. Leave that file out when you share your server's files with anyone.

@@ -8,6 +8,7 @@
     "start": "astro dev --port 4322",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "astro check && astro build && node --test test/*.test.ts",
     "astro": "astro"
   },
   "dependencies": {
