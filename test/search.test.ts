@@ -18,7 +18,12 @@ const gameOf = (url: string) => url.replace(/[^/]+\/$/, '');
 
 /** What is typed among a game's guides, by the guide there that is to come first. */
 const among: Record<string, string[]> = {
-	'minecraft/java-edition/bedrock-friends': ['bedrock friends', 'bedrockfriends', 'cross play', 'mcpe'],
+	'minecraft/java-edition/bedrock-friends': [
+		'bedrock friends', 'bedrockfriends', 'cross play', 'mcpe', 'fwhitelist', 'whitelist bedrock player',
+	],
+	'minecraft/java-edition/bedrock-friends#when-the-console-cant-find-a-friend': [
+		'We were unable to find any existing account with the given username. Try it again later if the account was just created',
+	],
 	'minecraft/java-edition/data-packs': [
 		'data pack', 'datapacks', 'datapack not working', 'terralith', 'custom crafting recipes', 'graves',
 	],
@@ -100,7 +105,7 @@ const among: Record<string, string[]> = {
 const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends': [
 		'geyser', 'floodgate', 'flood gate', 'viaversion', 'crossplay java bedrock', 'can bedrock join java',
-		'bedrock players on java server', 'play java on phone',
+		'bedrock players on java server', 'can bedrock players join', "bedrock player can't join", 'play java on phone',
 	],
 	'minecraft/java-edition/bedrock-friends or minecraft/bedrock-edition/consoles': ['xbox friends on java server'],
 	'minecraft/java-edition/data-packs': ['data pack', 'data packs', 'datapack', 'vanilla tweaks'],
@@ -186,6 +191,12 @@ test('guides of one name are in the site’s order of games', () =>
 		find('install mods').hits.slice(0, 4).map(({ url }) => url),
 		['/minecraft/java-edition/mods/', '/terraria/mods/', '/hytale/mods/', '/valheim/mods/']
 	));
+
+test('a result shows the passage about the word that says most', () => {
+	const shown = (typed: string) => find(typed, '/minecraft/java-edition/').hits[0].text.map(({ text }) => text).join('');
+	assert.match(shown('hardcore mode'), /^hardcore: /);
+	assert.match(shown('can bedrock join java'), /^Two plugins, Geyser and Floodgate, /);
+});
 
 test('a message pasted from a game leads to a row that quotes it, and shows its answer', () => {
 	const rows = guides.flatMap(({ url, sections }) =>

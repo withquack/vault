@@ -6,7 +6,8 @@
  * where a comma follows, and the comma then starts the next line.
  *
  * In a file tree, a name may break after an underscore, so one too long for
- * a phone, such as world_resource_packs.json, never breaks inside a word.
+ * a phone, such as world_resource_packs.json, never breaks inside a word. A
+ * path in a sentence may after a slash, so its folders' names stay whole.
  *
  * And Starlight's own drawings go, as every icon here is QuackHost's
  * (design.md, Pictures). A note says what it is in its title and its rail,
@@ -26,9 +27,11 @@ const together = (html: string) =>
 	);
 
 const breakable = (html: string) =>
-	html.replace(/<starlight-file-tree[\s\S]*?<\/starlight-file-tree>/g, (tree) =>
-		tree.replace(/>[^<]+/g, (words) => words.replaceAll('_', '_<wbr>'))
-	);
+	html
+		.replace(/<starlight-file-tree[\s\S]*?<\/starlight-file-tree>/g, (tree) =>
+			tree.replace(/>[^<]+/g, (words) => words.replaceAll('_', '_<wbr>'))
+		)
+		.replace(/(?<=<code(?: [^>]*)?>)[^<]+(?=<\/code>)/g, (code) => code.replace(/(?<=\S)[\\/](?=.)/g, '$&<wbr>'));
 
 const undrawn = (html: string) => {
 	const page = html

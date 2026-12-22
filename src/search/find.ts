@@ -168,7 +168,7 @@ export function searcher(guides: Guide[]) {
 		let total = 0;
 		const guideHas = guides.map(() => ({ score: 0, worth: 0, terms: new Set<string>(), named: new Set<string>() }));
 		const sectionHas = guides.map(({ sections }) => sections.map(() => ({ score: 0 })));
-		const met = new Map<string, Set<string>>();
+		const met = new Map<string, { words: Set<string>; worth: number }>();
 
 		for (const term of terms) {
 			const words = new Set<string>();
@@ -190,11 +190,11 @@ export function searcher(guides: Guide[]) {
 				}
 			}
 			best.forEach(({ own, section }, guide) => (guideHas[guide].score += own + section));
-			met.set(term, words);
 			// The fewer guides have a word, the more it says: "seed" counts for more than "change". One that none has
 			// says little, as the rest of "realistic seed" still says what is wanted.
 			const having = guideHas.filter((guide) => guide.terms.has(term)).length;
 			const worth = having ? Math.log(1 + guides.length / having) : 1;
+			met.set(term, { words, worth });
 			total += worth;
 			guideHas.forEach((guide) => guide.terms.has(term) && (guide.worth += worth));
 		}
@@ -239,11 +239,12 @@ export function searcher(guides: Guide[]) {
 		const enough = (home: boolean) => Math.max(...ranked.filter((hit) => hit.home === home).map(({ score }) => score)) / 5;
 		const floor = new Map([true, false].map((home) => [home, enough(home)]));
 
-		const all = new Set([...met.values()].flatMap((words) => [...words]));
-		/** How many of the words searched for a text has. */
+		const all = new Set([...met.values()].flatMap(({ words }) => [...words]));
+		/** How many of the words searched for a text has, and what they are worth. */
 		const has = (text: string) => {
 			const words = new Set(tokenize(text));
-			return terms.filter((term) => [...met.get(term)!].some((word) => words.has(word))).length;
+			const there = [...met.values()].filter((term) => [...term.words].some((word) => words.has(word)));
+			return { count: there.length, worth: there.reduce((sum, { worth }) => sum + worth, 0) };
 		};
 		const mark = (text: string) => {
 			const pieces: Hit['text'] = [];
@@ -266,22 +267,25 @@ export function searcher(guides: Guide[]) {
 				const whole = { url, title, game, tone, text: mark(summary) };
 				if (named) return whole;
 
-				let best = { count: 0, score: 0, section: 0, passage: '' };
+				// The passage with the most of the words. Of two with as many, the one whose words are worth more: "hardcore
+				// mode" is about hardcore. Then the one in the section that fits better.
+				let best = { count: 0, worth: 0, score: 0, section: 0, passage: '' };
 				sections.forEach(({ passages }, section) =>
 					passages.forEach((passage, line) => {
-						const count = has(passage) + Number(quotes(lines[guide][section][line]));
+						const there = has(passage);
+						const count = there.count + Number(quotes(lines[guide][section][line]));
 						const { score } = sectionHas[guide][section];
-						if (count > best.count || (count && count === best.count && score > best.score))
-							best = { count, score, section, passage };
+						if (count && (count - best.count || there.worth - best.worth || score - best.score) > 0)
+							best = { count, worth: there.worth, score, section, passage };
 					})
 				);
 				// One word of several, met in passing, says less than the guide's own line.
-				if (!best.count || (best.count === 1 && terms.length > 1 && has(`${title} ${words}`))) return whole;
+				if (!best.count || (best.count === 1 && terms.length > 1 && has(`${title} ${words}`).count)) return whole;
 
 				// The message that has the words, and its answer. A long passage starts at the sentence that has them.
 				const messages = best.passage.split('\n');
 				const sentences = messages.pop()!.split(/(?<=[.!?]) (?=\p{Lu})/u);
-				const counts = [...messages, ...sentences].map(has);
+				const counts = [...messages, ...sentences].map((part) => has(part).count);
 				const from = counts.indexOf(Math.max(...counts));
 				const shown = from < messages.length ? [messages[from], ...sentences] : sentences.slice(from - messages.length);
 				const { id } = sections[best.section];
