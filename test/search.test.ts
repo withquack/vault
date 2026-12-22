@@ -27,13 +27,15 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/data-packs': [
 		'data pack', 'datapacks', 'datapack not working', 'terralith', 'custom crafting recipes', 'graves',
 	],
+	'minecraft/java-edition/data-packs#removing-a-data-pack': ['remove data pack', 'uninstall datapack'],
 	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load': ['Failed to load datapacks', 'Missing metadata in pack file/x.zip'],
 	'minecraft/java-edition/inviting': [
 		"can't connect", 'how do i add friends', 'own domain', 'invite link', 'join link', 'ip address', 'server address',
-		'child account',
+		'child account', 'add people', "people can't join",
 	],
 	'minecraft/java-edition/inviting or minecraft/java-edition/bedrock-friends': ["my friend can't join my server"],
 	'minecraft/java-edition/modpacks': ['mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack'],
+	'minecraft/java-edition/modpacks#updating-and-removing-the-pack': ['remove modpack', 'uninstall modpack'],
 	'minecraft/java-edition/mods': [
 		'mods', 'fabric', 'neo forge', 'server wont start after adding mod', 'mods crash', 'mod mismatch',
 	],
@@ -41,6 +43,9 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/mods or minecraft/java-edition/worlds': ['change from paper to fabric'],
 	'minecraft/java-edition/new-world': [
 		'newworld', 'new map', 'reset world', 'start over', 'delete world', 'seed', 'change seed', 'super flat',
+	],
+	'minecraft/java-edition/new-world#resetting-the-nether-or-the-end': [
+		'reset nether', 'reset the end', 'delete nether', 'ender dragon', 'respawn the dragon', 'new end cities',
 	],
 	'minecraft/java-edition/new-world or minecraft/java-edition/worlds': ['old world', 'switch back to old world'],
 	'minecraft/java-edition/operators': [
@@ -50,6 +55,7 @@ const among: Record<string, string[]> = {
 		'plugin', 'plugns', 'how to install plugins', 'bukkit', 'open port', 'open a port', 'port forwarding', 'bluemap',
 		'blue map', 'dynmap',
 	],
+	'minecraft/java-edition/plugins#updating-and-removing-plugins': ['remove plugin', 'uninstall plugin', 'delete plugin'],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voicechat', 'simple voice chat'],
 	'minecraft/java-edition/resource-pack': ['resource pack', 'resourcepack', 'texturepack', 'resource pack not loading'],
 	'minecraft/java-edition/settings': [
@@ -57,7 +63,8 @@ const among: Record<string, string[]> = {
 		'game mode', 'change game mode', 'creative mode', 'survival mode', 'peaceful mode', 'hardcore', 'hardcore mode',
 		'gamerules', 'game rules', 'keep inventory', 'keepInventory', 'how to keep items when you die', 'mob griefing',
 		'creeper', 'stop creepers blowing up', 'sleep one player', 'command blocks', 'allow flight', 'flying kicked',
-		'server icon not showing',
+		'server icon not showing', 'afk kick', 'idle timeout', 'always day', 'stop rain', 'stop fire spreading', 'locator bar',
+		'disable nether', 'world border', 'worldborder', 'keep inventory not working in nether', 'slots', 'laggy',
 	],
 	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['gamemode'],
 	'minecraft/java-edition/version': ['update', 'minecraftversion', '1.21.11', 'update to 1.20.1'],
@@ -87,8 +94,10 @@ const among: Record<string, string[]> = {
 	'minecraft/bedrock-edition/worlds': ['transfer world', 'realm'],
 	'terraria/inviting': ['playstation', 'server password', 'kick'],
 	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9'],
+	'terraria/mods#updating-and-removing-mods': ['uninstall mod'],
 	'terraria/new-world': ['expert mode', 'master mode', 'world size'],
 	'hytale/mods': ['mod'],
+	'hytale/mods#removing-a-mod': ['uninstall mod'],
 	'hytale/operators': ['operator', 'uuid'],
 	'hytale/settings': ['view distance', 'pvp'],
 	'hytale/updating': ['update', '0.8.3'],
@@ -97,6 +106,7 @@ const among: Record<string, string[]> = {
 	'valheim/admins or valheim/whitelist': ['steam id'],
 	'valheim/inviting': ['password', 'crossplay', 'cross play', 'cross-play', 'ps5', 'public server'],
 	'valheim/mods': ['r2 modman', 'bep inex'],
+	'valheim/mods#updating-and-removing-mods': ['uninstall mod'],
 	'valheim/whitelist': ['ban'],
 	'valheim/worlds': ['world upload'],
 };
@@ -138,7 +148,8 @@ const anywhere: Record<string, string[]> = {
 		'java 21', 'UnsupportedClassVersionError',
 	],
 	'minecraft/java-edition/whitelist': ['whitelist', 'white list', 'ban', 'pardon', 'online-mode', 'cracked'],
-	'minecraft/java-edition/worlds': ['upload world', 'singleplayer', 'nether'],
+	'minecraft/java-edition/worlds': ['upload world', 'singleplayer'],
+	'minecraft/java-edition/worlds or minecraft/java-edition/new-world or minecraft/java-edition/settings': ['nether'],
 	'minecraft/bedrock-edition/addons': [
 		'addon', 'addons', 'add-ons', 'add ons', 'mcpack', 'behavior pack', 'manifest.json', 'experimental features',
 	],
@@ -192,10 +203,13 @@ test('guides of one name are in the site’s order of games', () =>
 		['/minecraft/java-edition/mods/', '/terraria/mods/', '/hytale/mods/', '/valheim/mods/']
 	));
 
-test('a result shows the passage about the word that says most', () => {
-	const shown = (typed: string) => find(typed, '/minecraft/java-edition/').hits[0].text.map(({ text }) => text).join('');
-	assert.match(shown('hardcore mode'), /^hardcore: /);
-	assert.match(shown('can bedrock join java'), /^Two plugins, Geyser and Floodgate, /);
+test('a result shows the passage about the word that says most, or the row that is named so', () => {
+	const shown = (typed: string, game: string) =>
+		find(typed, `/minecraft/${game}/`).hits[0].text.map(({ text }) => text).join('');
+	assert.match(shown('hardcore mode', 'java-edition'), /^hardcore: /);
+	assert.match(shown('can bedrock join java', 'java-edition'), /^Two plugins, Geyser and Floodgate, /);
+	assert.match(shown('disable nether', 'java-edition'), /^allow_entering_nether_using_portals: /);
+	assert.match(shown('keep inventory', 'bedrock-edition'), /^keepinventory: /);
 });
 
 test('a message pasted from a game leads to a row that quotes it, and shows its answer', () => {

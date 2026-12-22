@@ -1,8 +1,8 @@
 ---
 title: Changing Server Settings
-description: Change your Minecraft server's difficulty, game mode, player limit, message of the day, game rules and icon.
+description: Change your Minecraft server's difficulty, game mode, player limit, message of the day, game rules, world border and icon.
 summary: Change the difficulty, player limit, game rules and more
-words: keepinventory, mobgriefing, dodaylightcycle, sleep, configure, server icon, server picture, logo
+words: keepinventory, mobgriefing, dodaylightcycle, sleep, disable nether, slots, configure, world border, server icon, server picture, logo
 sidebar:
   order: 6
 ---
@@ -42,6 +42,7 @@ QuackPlane sets `server-ip`, `server-port` and the query settings each time your
 | `hardcore` | With `true`, players who die can only watch from then on. It counts for [new worlds](/minecraft/java-edition/new-world/), not for one your server has already. |
 | `view-distance` | How far players can see, in chunks of 16 blocks. |
 | `simulation-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. |
+| `player-idle-timeout` | Minutes a player can stand still (AFK) before they're kicked. `0` never kicks. |
 | `allow-flight` | With `true`, players who fly in survival aren't kicked. Mods and plugins that let players fly need it. |
 | `spawn-protection` | How many blocks around the world's spawn point only [operators](/minecraft/java-edition/operators/) can build in. |
 
@@ -56,24 +57,60 @@ Game rules are kept with the world and take effect at once. Run `gamerule` on yo
 gamerule keep_inventory true
 ```
 
+On a Paper server, which has a **Plugins** page in QuackPlane, that counts in the Overworld alone. Run it for the Nether and the End too, or players still lose their items when they die there:
+
+```
+execute in minecraft:the_nether run gamerule keep_inventory true
+```
+
+```
+execute in minecraft:the_end run gamerule keep_inventory true
+```
+
 <Rows>
 
 | Rule | | Before 1.21.11 |
 | --- | --- | --- |
 | `keep_inventory` | Players keep their items and experience when they die. | `keepInventory` |
 | `mob_griefing` | Mobs change blocks: creepers blow holes, endermen pick blocks up. | `mobGriefing` |
+| `fire_spread_radius_around_player` | How far from players, in blocks, fire spreads and burns blocks away. `0` stops it. | `doFireTick`, `false` to stop it |
 | `pvp` | Players can hurt each other. | |
 | `command_blocks_work` | Command blocks run. Only an operator in creative mode can place one. | `commandBlocksEnabled` |
 | `players_sleeping_percentage` | How many of the players online, in percent, have to sleep to skip the night. | `playersSleepingPercentage` |
-| `advance_time` | Day turns into night. | `doDaylightCycle` |
-| `advance_weather` | The weather changes. | `doWeatherCycle` |
+| `advance_time` | Day turns into night. To have it always day, set it to `false` and run `time set day`. | `doDaylightCycle` |
+| `advance_weather` | The weather changes. To stop the rain for good, set it to `false` and run `weather clear`. | `doWeatherCycle` |
+| `allow_entering_nether_using_portals` | Players can go to the Nether. | `allowEnteringNetherUsingPortals` |
+| `locator_bar` | Players see which way the others are, on a bar at the bottom of the screen. | `locatorBar` |
 | `immediate_respawn` | Players respawn without the death screen. | `doImmediateRespawn` |
 | `spawn_phantoms` | Phantoms come for players who haven't slept for three days. | `doInsomnia` |
 | `show_death_messages` | Deaths are announced in chat. | `showDeathMessages` |
 
 </Rows>
 
-Before Minecraft 1.21.9, PvP and command blocks weren't game rules: they were set with `pvp` and `enable-command-block` in `server.properties`.
+Before Minecraft 1.21.9, PvP, command blocks and the Nether weren't game rules: they were set with `pvp`, `enable-command-block` and `allow-nether` in `server.properties`.
+
+## Setting a world border
+A world takes up more of your server's disk wherever players go. A border stops that, as nobody gets past it.
+
+:::caution
+A player outside the border dies within seconds, and what's built there can't be reached. Make it wide enough for everyone, or have them move in first.
+:::
+
+On your server's **Console** page, run `worldborder set` with how many blocks wide it should be. At `10000`, the world ends 5,000 blocks from its middle, at 0, 0, each way.
+
+```
+worldborder set 10000
+```
+
+The Nether and the End have borders of their own. A block in the Nether is eight in the Overworld, so an eighth of the width fits:
+
+```
+execute in minecraft:the_nether run worldborder set 1250
+```
+
+To take a border away, set it to `59999968`, the widest it goes.
+
+Before Minecraft 1.21.9, a server that isn't on Paper has one border for all three, so set it once.
 
 ## Setting a server icon
 The icon is the picture beside your server's name in players' server lists.

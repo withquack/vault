@@ -37,14 +37,18 @@ export interface Found {
 
 /** Words that say how something is asked, not what: "won't start" and "doesn't start" are one thing. */
 const asked = new Set(
-	'a after an and are as at be but by can cant do does doesnt dont for from get gets getting how i if in into is isnt it its me my no not of on or so that the their them then there these they this to someone somebody want was we what when where which who why will with wont would you your'.split(
+	'a after an and are as at be but by can cant disable disabled do does doesnt dont enable enabled for from get gets getting how i if in into is isnt it its me my no not of on or so that the their them then there these they this to someone somebody want was we what when where which who why will with wont would you your'.split(
 		' '
 	)
 );
 
+/** What readers may call a thing, whatever the guide, and the guides do. What one guide is called is in its `words:`. */
+const theirs = { laggy: 'lag', people: 'friends', reboot: 'restart', uninstall: 'remove' };
+
 /** "crashed" and "crash", "mods" and "mod", "settings" and "set" are one word each. A mode is not a mod. */
 const stem = (word: string) => {
-	if (word.length < 4 || /\d/.test(word)) return word;
+	// "adding" without its ending is "ad", so "add" is too, and "app" is as "apps".
+	if (word.length < 4 || /\d/.test(word)) return word.replace(/([dgp])\1$/, '$1');
 	if (/^modes?$/.test(word)) return 'mode';
 	const base = word
 		.replace(/ies$/, 'y')
@@ -89,10 +93,18 @@ const pairs = (text: string) => {
 	return words.slice(1).map((word, at) => solid(words[at] + word));
 };
 
+/** What a text can be found by: its words, and each two in a row as one, so "data pack" has "datapack". */
+const wordsOf = (text: string) => new Set([...tokenize(text), ...pairs(text).map(stem)]);
+
 interface Line {
 	all: string;
 	/** What a game says, that this answers. */
 	messages: string[];
+	words: Set<string>;
+	/** Those of its section's title. */
+	title: Set<string>;
+	/** Those of what a row is named, unless by numbers, as "1.20.5 to 1.21.11" is. */
+	name: Set<string>;
 }
 
 /** A text as its words in a row, to find a phrase in it whatever its capitals and marks. */
@@ -126,9 +138,16 @@ export function searcher(guides: Guide[]) {
 	// What each guide is called, and each passage as it is said.
 	const called = guides.map(({ title, words = '' }) => [title, ...words.split(',')].map(spoken).join('|'));
 	const lines = guides.map(({ sections }) =>
-		sections.map(({ passages }) =>
-			passages.map((passage): Line => ({ all: spoken(passage), messages: passage.split('\n').slice(0, -1).map(always) }))
-		)
+		sections.map(({ heading = '', passages }) => {
+			const title = wordsOf(heading);
+			return passages.map((passage): Line => ({
+				all: spoken(passage),
+				messages: passage.split('\n').slice(0, -1).map(always),
+				words: wordsOf(passage),
+				title,
+				name: wordsOf(/^\D+(?=\t)/.exec(passage)?.[0] ?? ''),
+			}));
+		})
 	);
 
 	/**
@@ -136,12 +155,14 @@ export function searcher(guides: Guide[]) {
 	 * the word itself, or ones that start with it as it is typed so far, so
 	 * "plug" finds plugins and "mods" never a moderator. Someone who types
 	 * "datapack" is also shown the name with those two words, and "mod pack"
-	 * the one word they make. A number such as 26.4 also means a version, as
-	 * guides name few of them, but one that names it is meant before. Where
-	 * nobody wrote any of it, what is spelled much like it.
+	 * the one word they make, and "uninstall" what the guides say of removing.
+	 * A number such as 26.4 also means a version, as guides name few of them,
+	 * but one that names it is meant before. Where nobody wrote any of it, what
+	 * is spelled much like it.
 	 */
 	const fields = Object.keys(boost).filter((field) => !field.endsWith('Pairs'));
 	const look = (term: string, sofar: string, made: string[]) => {
+		const ours = Object.entries(theirs).filter(([word]) => word === sofar || (sofar.length > 3 && word.startsWith(sofar)));
 		const found = [
 			...index.search(term, { fields, prefix: term === sofar && term.length > 1 }),
 			...index.search(term, { fields: ['titlePairs', 'wordPairs'] }),
@@ -151,6 +172,7 @@ export function searcher(guides: Guide[]) {
 				match: {},
 			})),
 			...made.flatMap((word) => index.search(stem(word), { fields, prefix: word === stem(word) })),
+			...ours.flatMap(([, word]) => index.search(stem(word), { fields })),
 		];
 		if (found.length || term.length < 5 || /\d/.test(term)) return found;
 		return index.search(term, { fuzzy: sofar.length < 8 ? 1 : 2, prefix: term === sofar });
@@ -240,10 +262,10 @@ export function searcher(guides: Guide[]) {
 		const floor = new Map([true, false].map((home) => [home, enough(home)]));
 
 		const all = new Set([...met.values()].flatMap(({ words }) => [...words]));
-		/** How many of the words searched for a text has, and what they are worth. */
-		const has = (text: string) => {
-			const words = new Set(tokenize(text));
-			const there = [...met.values()].filter((term) => [...term.words].some((word) => words.has(word)));
+		const searched = [...met.values()].map(({ words, worth }) => ({ words: [...words], worth }));
+		/** How many of the words searched for are in these, and what they are worth. */
+		const has = (...texts: Set<string>[]) => {
+			const there = searched.filter(({ words }) => words.some((word) => texts.some((text) => text.has(word))));
 			return { count: there.length, worth: there.reduce((sum, { worth }) => sum + worth, 0) };
 		};
 		const mark = (text: string) => {
@@ -267,25 +289,29 @@ export function searcher(guides: Guide[]) {
 				const whole = { url, title, game, tone, text: mark(summary) };
 				if (named) return whole;
 
-				// The passage with the most of the words. Of two with as many, the one whose words are worth more: "hardcore
-				// mode" is about hardcore. Then the one in the section that fits better.
-				let best = { count: 0, worth: 0, score: 0, section: 0, passage: '' };
+				// The passage that has the most of the words with its section's title. Of two with as many, the one that has
+				// more of them itself, then the one whose words are worth more, as "hardcore mode" is about hardcore, then the
+				// row that is named so, then the one in the section that fits better.
+				let best = { count: 0, own: 0, worth: 0, name: 0, score: 0, section: 0, passage: '' };
 				sections.forEach(({ passages }, section) =>
-					passages.forEach((passage, line) => {
-						const there = has(passage);
-						const count = there.count + Number(quotes(lines[guide][section][line]));
+					passages.forEach((passage, at) => {
+						const line = lines[guide][section][at];
+						const { count: own, worth } = has(line.words);
+						const count = has(line.words, line.title).count + Number(quotes(line));
+						const name = has(line.name).count;
 						const { score } = sectionHas[guide][section];
-						if (count && (count - best.count || there.worth - best.worth || score - best.score) > 0)
-							best = { count, worth: there.worth, score, section, passage };
+						const better =
+							count - best.count || own - best.own || worth - best.worth || name - best.name || score - best.score;
+						if (count && better > 0) best = { count, own, worth, name, score, section, passage };
 					})
 				);
 				// One word of several, met in passing, says less than the guide's own line.
-				if (!best.count || (best.count === 1 && terms.length > 1 && has(`${title} ${words}`).count)) return whole;
+				if (!best.count || (best.count === 1 && terms.length > 1 && has(wordsOf(`${title} ${words}`)).count)) return whole;
 
 				// The message that has the words, and its answer. A long passage starts at the sentence that has them.
-				const messages = best.passage.split('\n');
+				const messages = best.passage.replaceAll('\t', ' ').split('\n');
 				const sentences = messages.pop()!.split(/(?<=[.!?]) (?=\p{Lu})/u);
-				const counts = [...messages, ...sentences].map((part) => has(part).count);
+				const counts = [...messages, ...sentences].map((part) => has(wordsOf(part)).count);
 				const from = counts.indexOf(Math.max(...counts));
 				const shown = from < messages.length ? [messages[from], ...sentences] : sentences.slice(from - messages.length);
 				const { id } = sections[best.section];

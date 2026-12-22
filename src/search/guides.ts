@@ -4,6 +4,7 @@
  * result shows, so a reader who searches for a message Minecraft gave them
  * sees the answer to that message, not the top of a long page. In a list of
  * what a game says, each message is a line of its own, and its answer the last.
+ * In any other list, a tab parts what a row names from what is said of it.
  *
  * It is made from the guides' own files when the site is built, and served
  * at /search.json (src/pages/search.json.ts). src/search/find.ts looks
@@ -59,7 +60,7 @@ const rowOf = (line: string, messages: boolean) => {
 	const [said, ...more] = cells.map(plain);
 	const names = first.split('<br />').map(plain);
 	const named = said ? names.map((name) => (/[.!?:]$/.test(name) ? name : `${name}:`)) : names;
-	return { passage: [...named, said].filter(Boolean).join(messages ? '\n' : ' '), more: more.join(' ') };
+	return { passage: [...named, said].filter(Boolean).join(messages ? '\n' : '\t'), more: more.join(' ') };
 };
 
 /**
