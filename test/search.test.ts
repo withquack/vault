@@ -33,7 +33,7 @@ const among: Record<string, string[]> = {
 		'out of memory', 'corrupted world', 'neruina', 'disk full', 'Encountered an unexpected exception',
 		'java.lang.OutOfMemoryError: Java heap space',
 		"Could not execute entrypoint stage 'main' due to errors, provided by 'geeseclient' at 'geese.Client'!",
-		'The server has stopped responding! This is (probably) not a Paper bug.',
+		'The server has stopped responding! This is (probably) not a Paper bug.', 'Mod geesemissing requires curios 5.3 or above',
 	],
 	'minecraft/java-edition/crashes#going-back-to-a-backup': ['restore backup'],
 	'minecraft/java-edition/data-packs': [
@@ -66,6 +66,9 @@ const among: Record<string, string[]> = {
 		'blue map', 'dynmap',
 	],
 	'minecraft/java-edition/plugins#updating-and-removing-plugins': ['remove plugin', 'uninstall plugin', 'delete plugin'],
+	'minecraft/java-edition/plugins#when-a-plugin-doesnt-work': [
+		'plugin not working', 'plugins not loading', "Could not load plugin 'Essentials.jar' in folder 'plugins'",
+	],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voicechat', 'simple voice chat'],
 	'minecraft/java-edition/resource-pack': ['resource pack', 'resourcepack', 'texturepack', 'resource pack not loading'],
 	'minecraft/java-edition/settings': [

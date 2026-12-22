@@ -26,7 +26,7 @@ Plugins run on Paper servers. If QuackPlane shows a **Mods** page for your serve
 
 </Steps>
 
-If a plugin doesn't work after that, run `plugins` on your server's **Console** page. One that's missing from the list, or listed in red, didn't start, and the console's output from when the server started says why.
+If a plugin doesn't work after that, [find out why](#when-a-plugin-doesnt-work).
 
 ## Updating and removing plugins
 Select a plugin in the list on the **Plugins** page. Whatever you choose takes effect when your server next starts.
@@ -89,3 +89,19 @@ Some plugins take connections on a port of their own, such as `24454` for Simple
 2. Restart your Minecraft server.
 
 </Steps>
+
+## When a plugin doesn't work
+Run `plugins` on your server's **Console** page. A plugin that's listed in red, or missing from the list, didn't start. The red lines from when your server started say why: "Could not load plugin" names the plugin, and the line under it what's wrong.
+
+<Rows>
+
+| The console says | |
+| --- | --- |
+| Unknown/missing dependency plugins: […] | The plugin can't run without the plugins it names there. [Add them](#adding-a-plugin), then restart your server. |
+| Error occurred while enabling … (Is it up to date?) | Update the plugin. If you have its newest version, the line under the message says what's wrong: a mistake in the plugin's settings, or a Minecraft version it isn't ready for. |
+| Unsupported API version … | The plugin is for a newer Minecraft version than your server runs. Get an older version of it, or [update your server](/minecraft/java-edition/version/#updating-your-server). |
+| UnsupportedClassVersionError: … has been compiled by a more recent version of the Java Runtime | The plugin needs a newer Java than your server runs. [Choose a later one](/minecraft/java-edition/version/#when-a-plugin-or-mod-needs-a-newer-java). |
+| Ambiguous plugin name '…' for files '…' and '…' | Your server has two versions of the plugin, and runs only one of them. On the **Plugins** page, remove the older one. |
+| Directory '…' does not contain a paper-plugin.yml or plugin.yml!<br />Error loading plugin: zip END header not found | The file isn't a plugin for Paper, or didn't download whole. On the **Plugins** page, remove it. Then download it again, choosing the one for Paper or Spigot. |
+
+</Rows>
