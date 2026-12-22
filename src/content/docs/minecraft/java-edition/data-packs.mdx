@@ -1,0 +1,59 @@
+---
+title: Installing Data Packs
+description: Add data packs from Modrinth or Vanilla Tweaks to your Minecraft server's world, start a new world with one, and take them off again.
+summary: Add graves, new recipes or whole new landscapes to your world
+words: Vanilla Tweaks, Terralith, Incendium, VeinMiner, crafting recipes, biomes, structures, world generation, worldgen, server won't start, crash
+sidebar:
+  order: 2.7
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A data pack changes how a world plays, such as its recipes, its mobs or the land itself. Every Java Edition server takes them, with or without plugins or mods, and players don't have to install anything.
+
+:::caution
+Choose a pack's file for exactly the Minecraft version your server runs. One for another version can keep your server from starting.
+:::
+
+## Installing a data pack
+<Steps>
+
+1. Download a pack from [Modrinth](https://modrinth.com/datapacks) or [Vanilla Tweaks](https://vanillatweaks.net/picker/datapacks/). On Modrinth, its files are under **Versions**: take the one with **Data Pack** as its platform.
+
+2. Leave the `.zip` file as it is, unless its name ends in `UNZIP_ME`, as Vanilla Tweaks has it. Unzip that one: it holds a `.zip` file for each pack you picked.
+
+3. On QuackPlane's **Files** page, open the folder of the world your server plays, which is `world` unless you've chosen another, then `datapacks`. Upload the pack's `.zip` file there. When updating a pack, delete its old file first.
+
+4. Restart your Minecraft server.
+
+</Steps>
+
+To see which packs your server loaded, run `datapack list` on its **Console** page.
+
+## Starting a new world with a pack
+A pack that changes the land only does so where nobody has been yet. To have it everywhere, put it in before Minecraft makes the world.
+
+<Steps>
+
+1. On QuackPlane's **Worlds** page, [make a new world](/minecraft/java-edition/new-world/#making-a-new-world) with a name of one lowercase word, such as `quackcraft`, but don't restart your server yet.
+
+2. On the **Files** page, make a folder with that name, and in it one named `datapacks`. Upload the pack's `.zip` file there.
+
+3. Restart your Minecraft server.
+
+</Steps>
+
+## Taking a pack off
+If the pack made land, take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**. The land stays when the pack goes, but its biomes turn into plains.
+
+Then delete the pack's `.zip` file from `datapacks`, and restart your server.
+
+## When a pack doesn't load
+<Rows>
+
+| The console says | |
+| --- | --- |
+| Failed to load datapacks, can't proceed with server load | A pack doesn't work with your server's Minecraft version, and your server can't start with it. The lines above name its file. Delete it from `datapacks`, then start your server. |
+| Missing metadata in pack file/… | The file isn't a pack itself, but holds one in a folder, or several. Unzip it, and upload what's in it. |
+
+</Rows>

@@ -11,6 +11,7 @@
  *   a Java Edition guide means Java Edition's.
  * - A word nobody wrote finds nothing, rather than whatever starts alike. A
  *   misspelled one finds what it is a letter or two from.
+ * - A name counts written in one word or in two: "datapack" finds Data Packs, and "mod pack" a modpack.
  * - Words that stand together in a guide, as "join code" does, count for more than the same words apart. So a
  *   message pasted from a game finds where a guide quotes it, or the part of it that the guide quotes.
  * - A result shows the passage that has the words, and leads to its section.
@@ -40,9 +41,10 @@ const asked = new Set(
 	)
 );
 
-/** "crashed" and "crash", "mods" and "mod", "settings" and "set" are one word each. */
+/** "crashed" and "crash", "mods" and "mod", "settings" and "set" are one word each. A mode is not a mod. */
 const stem = (word: string) => {
 	if (word.length < 4 || /\d/.test(word)) return word;
+	if (/^modes?$/.test(word)) return 'mode';
 	const base = word
 		.replace(/ies$/, 'y')
 		.replace(/(?<=[^su])s$/, '')
@@ -76,6 +78,15 @@ const termsOf = (word: string): string[] => {
 
 const tokenize = (text: string) => (text.match(written) ?? []).flatMap(termsOf);
 
+/** A word as it is typed so far, without the marks inside it. */
+const solid = (word: string) => bare(word).replace(/[-._]/g, '');
+
+/** Each two words in a row, as one. */
+const pairs = (text: string) => {
+	const words = text.match(written) ?? [];
+	return words.slice(1).map((word, at) => solid(words[at] + word));
+};
+
 interface Line {
 	all: string;
 	start: string;
@@ -84,7 +95,7 @@ interface Line {
 /** A text as its words in a row, to find a phrase in it whatever its capitals and marks. */
 const spoken = (text: string) => ` ${(text.match(written) ?? []).map((word) => termsOf(word)[0]).join(' ')} `;
 
-const boost = { title: 6, words: 5, game: 3, heading: 3, summary: 2, text: 1, code: 0.5 };
+const boost = { title: 6, titlePairs: 6, words: 5, wordPairs: 5, game: 3, heading: 3, summary: 2, text: 1, code: 0.5 };
 
 export function searcher(guides: Guide[]) {
 	const index = new MiniSearch({
@@ -94,40 +105,50 @@ export function searcher(guides: Guide[]) {
 		searchOptions: { boost, tokenize: (term) => [term] },
 	});
 	// A guide is one entry for its name and what it is called, and one for each section: "3" and "3.0", "3.1".
-	guides.forEach(({ title, words, game, summary, sections }, guide) => {
-		index.add({ id: `${guide}`, title, words, game, summary });
+	guides.forEach(({ title, words = '', game, summary, sections }, guide) => {
+		const wordPairs = words.split(',').flatMap(pairs).join(' ');
+		index.add({ id: `${guide}`, title, titlePairs: pairs(title).join(' '), words, wordPairs, game, summary });
 		sections.forEach(({ heading, passages, code }, section) =>
 			index.add({ id: `${guide}.${section}`, heading, text: passages.join(' '), code })
 		);
 	});
 
-	// Each passage as it is said, and how it starts: in a list of what a game says, the message itself. And what each
-	// guide is called.
+	// Each passage as it is said, and how it starts: in a list of what a game says, the message itself, and never a
+	// command. And what each guide is called.
 	const called = guides.map(({ title, words = '' }) => [title, ...words.split(',')].map(spoken).join('|'));
 	const lines = guides.map(({ sections }) =>
 		sections.map(({ passages }) =>
-			passages.map((passage): Line => ({ all: spoken(passage), start: spoken(/^[^.!?:]+(?=[!:])/.exec(passage)?.[0] ?? '') }))
+			passages.map((passage): Line => ({ all: spoken(passage), start: spoken(/^(?!\/)[^.!?:]+(?=[!:])/.exec(passage)?.[0] ?? '') }))
 		)
 	);
 
 	/**
 	 * How well one word fits each entry, and the words there that it met:
 	 * the word itself, or ones that start with it as it is typed so far, so
-	 * "plug" finds plugins and "mods" never a moderator.
+	 * "plug" finds plugins and "mods" never a moderator. Someone who types
+	 * "datapack" is also shown the name with those two words, and "mod pack"
+	 * the one word they make. Where nobody wrote any of it, what is spelled
+	 * much like it.
 	 */
-	const look = (term: string, sofar: string) => {
-		const found = index.search(term, { prefix: term === sofar && term.length > 1 });
+	const fields = Object.keys(boost).filter((field) => !field.endsWith('Pairs'));
+	const look = (term: string, sofar: string, made: string[]) => {
+		const found = [
+			...index.search(term, { fields, prefix: term === sofar && term.length > 1 }),
+			...index.search(term, { fields: ['titlePairs', 'wordPairs'] }),
+			...made.flatMap((word) => index.search(stem(word), { fields, prefix: word === stem(word) })),
+		];
 		if (found.length || term.length < 5 || /\d/.test(term)) return found;
-		return index.search(term, { fuzzy: sofar.length < 8 ? 1 : 2 });
+		return index.search(term, { fuzzy: sofar.length < 8 ? 1 : 2, prefix: term === sofar });
 	};
 
 	return (query: string, here = ''): Found => {
 		const typed = query.match(written) ?? [];
 		const meant = typed.filter((word) => !asked.has(bare(word)));
 		const sofar = new Map(
-			(meant.length ? meant : typed).map((word) => [termsOf(word)[0], bare(word).replace(/[-._]/g, '')])
+			(meant.length ? meant : typed).map((word) => [termsOf(word)[0], solid(word)])
 		);
 		const terms = [...sofar.keys()];
+		const two = pairs(query);
 
 		let total = 0;
 		const guideHas = guides.map(() => ({ score: 0, worth: 0, terms: new Set<string>(), named: new Set<string>() }));
@@ -137,13 +158,16 @@ export function searcher(guides: Guide[]) {
 		for (const term of terms) {
 			const words = new Set<string>();
 			const best = guides.map(() => ({ own: 0, section: 0 }));
-			for (const { id, score, match } of look(term, sofar.get(term)!)) {
+			const made = typed.flatMap((word, at) =>
+				termsOf(word)[0] === term ? two.slice(Math.max(at - 1, 0), at + 1) : []
+			);
+			for (const { id, score, match } of look(term, sofar.get(term)!, made)) {
 				const [guide, section] = String(id).split('.').map(Number);
 				for (const word of Object.keys(match)) words.add(word);
 				guideHas[guide].terms.add(term);
 				if (section === undefined) {
-					best[guide].own = score;
-					if (Object.values(match).some((fields) => fields.includes('title') || fields.includes('game')))
+					best[guide].own = Math.max(best[guide].own, score);
+					if (Object.values(match).some((fields) => fields.some((field) => /^(title|game)/.test(field))))
 						guideHas[guide].named.add(term);
 				} else {
 					best[guide].section = Math.max(best[guide].section, score);
@@ -161,6 +185,7 @@ export function searcher(guides: Guide[]) {
 		}
 
 		const phrase = spoken(query);
+		const inOne = spoken(two.join(' '));
 		// Most of what was asked, by worth; or, where no guide has that, what comes closest.
 		const most = Math.max(...guideHas.map(({ worth }) => worth)) >= total * 0.6 ? 0.6 : 0.4;
 		const starts = ({ start }: Line) => start.trim().includes(' ') && phrase.includes(start);
@@ -168,7 +193,8 @@ export function searcher(guides: Guide[]) {
 		const ranked = guideHas
 			.map(({ score, worth, named }, guide) => {
 				const quoted = lines[guide].flat().some(quotes);
-				const together = quoted || (terms.length > 1 && called[guide].includes(phrase));
+				const together =
+					quoted || (typed.length > 1 && [phrase, inOne].some((said) => called[guide].includes(said)));
 				// Four words in a row, or a message from its start, are no accident.
 				const weight = quoted && (typed.length > 3 || lines[guide].flat().some(starts)) ? 100 : together ? 2 : 1;
 				return {

@@ -2,7 +2,7 @@
 title: Inviting Friends
 description: Send your friends one link with everything they need to join your Minecraft server, and see what to do when Minecraft won't let them in.
 summary: Get friends onto your server, whatever Minecraft says
-words: invite, join page, can't connect, outdated client, outdated server, incompatible client, connection refused, timed out, not white-listed, IP
+words: invite, join page, can't connect, outdated client, outdated server, incompatible client, connection refused, timed out, not white-listed, IP, own domain, custom domain, DNS
 sidebar:
   order: 0
 ---
@@ -39,12 +39,14 @@ A friend can also join without the link. Send them your server's address, from t
 
 </Steps>
 
+If you have a domain name, an `A` record that points to your server's address lets friends enter a name instead, such as `play.example.com`. On Cloudflare, set the record to **DNS only**.
+
 ## When Minecraft won't let them in
 <Rows>
 
 | Minecraft says | |
 | --- | --- |
-| You are not white-listed (or whitelisted) on this server! | They aren't on the [whitelist](/minecraft/java-edition/whitelist/), or they play under another name than the one you added. |
+| You are not white-listed on this server! | They aren't on the [whitelist](/minecraft/java-edition/whitelist/), or they play under another name than the one you added. |
 | Incompatible client! | Their Minecraft isn't your server's version. The message ends with the version to play. |
 | Outdated client! | Their Minecraft is older than your server's version. The message ends with the version to play. |
 | Outdated server! | Their Minecraft is newer than your server's version. The message ends with the version to play. |
