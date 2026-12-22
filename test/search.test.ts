@@ -24,6 +24,18 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends#when-the-console-cant-find-a-friend': [
 		'We were unable to find any existing account with the given username. Try it again later if the account was just created',
 	],
+	'minecraft/java-edition/crashes': [
+		'crash', 'server crashed', 'server keeps crashing', 'mods crash', 'crash loop', "server won't start", 'server not starting',
+		'keeps restarting', 'crash report', 'exit code 137',
+		'Aborting automatic restart, last crash occurred less than 300 seconds ago.',
+	],
+	'minecraft/java-edition/crashes#finding-whats-wrong': [
+		'out of memory', 'corrupted world', 'neruina', 'disk full', 'Encountered an unexpected exception',
+		'java.lang.OutOfMemoryError: Java heap space',
+		"Could not execute entrypoint stage 'main' due to errors, provided by 'geeseclient' at 'geese.Client'!",
+		'The server has stopped responding! This is (probably) not a Paper bug.',
+	],
+	'minecraft/java-edition/crashes#going-back-to-a-backup': ['restore backup'],
 	'minecraft/java-edition/data-packs': [
 		'data pack', 'datapacks', 'datapack not working', 'terralith', 'custom crafting recipes', 'graves',
 	],
@@ -36,9 +48,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/inviting or minecraft/java-edition/bedrock-friends': ["my friend can't join my server"],
 	'minecraft/java-edition/modpacks': ['mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack'],
 	'minecraft/java-edition/modpacks#updating-and-removing-the-pack': ['remove modpack', 'uninstall modpack'],
-	'minecraft/java-edition/mods': [
-		'mods', 'server wont start after adding mod', 'mods crash', 'mod mismatch', 'server crashed',
-	],
+	'minecraft/java-edition/mods': ['mods', 'server wont start after adding mod', 'mod mismatch'],
 	'minecraft/java-edition/mods or minecraft/java-edition/modpacks': ['curseforge', 'curse forge'],
 	'minecraft/java-edition/mods or minecraft/java-edition/software': ['fabric', 'neo forge', 'mod loader'],
 	'minecraft/java-edition/new-world': [
@@ -156,6 +166,7 @@ const anywhere: Record<string, string[]> = {
 		'bedrock players on java server', 'can bedrock players join', "bedrock player can't join", 'play java on phone',
 	],
 	'minecraft/java-edition/bedrock-friends or minecraft/bedrock-edition/consoles': ['xbox friends on java server'],
+	'minecraft/java-edition/crashes': ['crash', 'server crashed', 'crash report', 'incompatible mods', 'Incompatible mods found!'],
 	'minecraft/java-edition/data-packs': ['data pack', 'data packs', 'datapack', 'vanilla tweaks'],
 	'minecraft/java-edition/inviting': [
 		'invite friends', 'custom domain', "can't connect", 'connection refused', 'connection timed out', 'outdated client',
@@ -164,7 +175,7 @@ const anywhere: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/modpacks': ['modpack', 'modpacks', 'mod pack', 'mrpack', 'cobblemon', 'neoforge modpack'],
 	'minecraft/java-edition/mods': [
-		'mods', 'install mods', 'java mods', 'mods 1.20.1', 'modded', 'fabric api', 'incompatible mods',
+		'mods', 'install mods', 'java mods', 'mods 1.20.1', 'modded', 'fabric api',
 		'Internal Exception: io.netty.handler.codec.DecoderException',
 	],
 	'minecraft/java-edition/mods or minecraft/java-edition/plugins or minecraft/java-edition/modpacks': ['modrinth'],

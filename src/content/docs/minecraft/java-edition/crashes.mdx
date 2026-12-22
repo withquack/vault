@@ -1,0 +1,63 @@
+---
+title: Fixing a Crashed Server
+description: Find out from the console why your Minecraft server crashed or won't start, and put it right, whether it's a mod, the memory or the world.
+summary: Find out why your server crashed or won't start, and put it right
+words: keeps crashing, crash loop, keeps restarting, crash report, exit code, won't start, not starting, server down, ram, corrupted world, watchdog
+sidebar:
+  order: 11
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+QuackPlane starts a crashed server again by itself. If it crashes again within five minutes, the console says "Aborting automatic restart", and it stays down until you start it.
+
+If you've just added or changed something, such as a mod, that's most likely what's wrong. Turn it off or change it back, then start your server. Otherwise, its console says why it crashed.
+
+:::caution
+A world played without a mod loses the blocks and items that came from it. Before you turn off one your world was built with, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+:::
+
+## Finding what's wrong
+<Steps>
+
+1. On QuackPlane's **Console** page, scroll up from the end to the lines in red. "Failed to start the minecraft server" and "Encountered an unexpected exception" only say that your server went down: the lines under them say why.
+
+2. Find what they say in the list below. If more than one of its messages is in your log, the one highest on the list is the cause.
+
+3. Put it right, then select **Start** on the **Console** page.
+
+</Steps>
+
+<Rows>
+
+| The console says | |
+| --- | --- |
+| java.lang.OutOfMemoryError<br />Out of memory: true | Your server ran out of memory. Turn off plugins or mods you can do without, and lower `view-distance` in [its settings](/minecraft/java-edition/settings/#changing-serverproperties). If it still runs out, get more: on the **Settings** page, under **Size**, select **Change size**. |
+| Server is exceeding the assigned disk space limit | Your server's storage is full, so it can't start until there's room. [Delete a world](/minecraft/java-edition/new-world/#deleting-a-world) you no longer play, or get more: on the **Settings** page, under **Size**, select **Change size**. |
+| UnsupportedClassVersionError: … has been compiled by a more recent version of the Java Runtime<br />requires version … of 'OpenJDK 64-Bit Server VM' | A mod needs a newer Java than your server runs. [Choose a later one](/minecraft/java-edition/version/#when-a-plugin-or-mod-needs-a-newer-java). |
+| Incompatible mods found!<br />Some of your mods are incompatible with the game or each other!<br />Missing or unsupported mandatory dependencies | The lines under it name a mod and what it needs. If that's another mod, [add it](/minecraft/java-edition/mods/#adding-a-mod). If it's another Minecraft version, update the mod on the **Mods** page, or turn it off. If it's a newer Fabric Loader, NeoForge or Forge, [update the software](/minecraft/java-edition/software/#updating-the-software). |
+| Could not execute entrypoint stage 'main' due to errors, provided by '…'<br />Failed to create mod instance. ModID: …<br />Attempted to load class … for invalid dist DEDICATED_SERVER<br />Mixin apply for mod … failed | The mod it names can't run on your server. It may only be for players' own game, or for another Minecraft version. On the **Mods** page, update it or turn it off. If it came with a modpack, turn it off on the **Modpack** page. |
+| Server attempted to load chunk saved with newer version of minecraft!<br />Unable to read or access the world gen settings file!<br />Failed to load world data. World files may be corrupted. | Your server can't read its world. If the world was played on a newer Minecraft version, [update your server](/minecraft/java-edition/version/#updating-your-server) to that one. If it wasn't, [go back to a backup](#going-back-to-a-backup). |
+| Failed to load configuration file: …<br />Failed loading config file … of type … for modid …<br />ParsingException | There's a mistake in a settings file, on the line it says. Correct it on the **Files** page, or delete the file: your server then makes a new one, with the settings it first had. If no file is named, it's one in the `config` folder. |
+| Failed to load datapacks, can't proceed with server load | A data pack doesn't work on your server. [Take it off](/minecraft/java-edition/data-packs/#when-a-pack-doesnt-load). |
+| Ticking entity<br />Ticking block entity | A mod fails on a mob or a block in your world whenever a player is near it. On the **Mods** page, [add](/minecraft/java-edition/mods/#adding-a-mod) **Neruina**. It holds that mob or block still, so your server stays up, and says in chat where it is. |
+| The server has stopped responding!<br />A single server tick took 60.00 seconds | Something kept your server busy for a whole minute, so it was stopped. If it keeps happening, look in the lines under it for a plugin or mod you have, such as `geese-mzing.jar`, and turn that one off. |
+
+</Rows>
+
+## Going back to a backup
+If nothing else helps, put your server back to how it was before it first crashed. QuackPlane takes a backup every night, and before each change it makes.
+
+:::caution
+Whatever players have built or found since that backup is lost.
+:::
+
+<Steps>
+
+1. On QuackPlane's **Backups** page, select the newest backup from before the first crash.
+
+2. Select **Restore**, read what it means for your server, then select **Restore this backup**. Your worlds, plugins, mods and settings are then as they were.
+
+3. Start your server.
+
+</Steps>

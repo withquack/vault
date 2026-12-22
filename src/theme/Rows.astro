@@ -48,7 +48,11 @@ const [head = [], ...rows] = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].ma
 			const labeled = cells.filter(({ label }) => label);
 			return (
 				<li class="row">
-					<p class="first" set:html={row[0]} />
+					<div class="first">
+						{row[0].split(/<br\s*\/?>/).map((name) => (
+							<p set:html={name.trim()} />
+						))}
+					</div>
 					{plain.map(({ cell }) => (
 						<p class="text" set:html={cell} />
 					))}
@@ -93,11 +97,19 @@ const [head = [], ...rows] = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].ma
 	}
 
 	.first {
-		margin: 0;
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.5rem;
 		letter-spacing: 0;
+	}
+
+	.first p {
+		margin: 0;
+	}
+
+	/* Several answered alike, as messages are: each may take two lines, so they stand apart. */
+	.first p + p {
+		margin-top: 0.5rem;
 	}
 
 	.text {
