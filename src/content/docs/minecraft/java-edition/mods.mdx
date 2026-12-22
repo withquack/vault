@@ -1,8 +1,8 @@
 ---
 title: Installing Mods
-description: Add mods to your Fabric or NeoForge Minecraft server from QuackPlane, or upload ones from elsewhere, then update, configure and remove them.
-summary: Add new blocks, items and creatures with Fabric or NeoForge
-words: custom mods, NeoForge, Forge, Modrinth, CurseForge, Fabric API, jar, uninstall, crash, server crashed, open a port, voice chat, Simple Voice Chat, BlueMap
+description: Add mods to your Fabric, NeoForge or Forge Minecraft server from QuackPlane, or upload ones from elsewhere, then update, configure and remove them.
+summary: Add new blocks, items and creatures with Fabric, NeoForge or Forge
+words: custom mods, Modrinth, CurseForge, Fabric API, jar, uninstall, crash, server crashed, open a port, voice chat, Simple Voice Chat, BlueMap
 sidebar:
   order: 2
 ---
@@ -12,7 +12,7 @@ import Rows from '../../../../theme/Rows.astro';
 Mods add new content to Minecraft itself, such as blocks, items, creatures and dimensions. Unlike plugins, most of them also have to be installed by every player who joins, in the same versions as on your server.
 
 :::note
-Mods run on Fabric and NeoForge servers. If QuackPlane shows a **Plugins** page for your server instead of **Mods**, it runs Paper, which takes plugins. See [Installing Plugins](/minecraft/java-edition/plugins/).
+Mods run on Fabric, NeoForge and Forge servers. If QuackPlane shows a **Plugins** page for your server instead of **Mods**, it runs Paper, which takes plugins. See [Installing Plugins](/minecraft/java-edition/plugins/).
 :::
 
 For a whole set of mods made to be played together, see [Installing a Modpack](/minecraft/java-edition/modpacks/).
@@ -93,5 +93,5 @@ Mods that are only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods)
 </Steps>
 
 :::tip
-On NeoForge, a file ending in `-server.toml` can have a copy of its own for a world, in `world/serverconfig/`, which takes precedence.
+On NeoForge, a file ending in `-server.toml` can have a copy of its own for a world, in `world/serverconfig/`, which takes precedence. On Forge, that folder is the only place for these files.
 :::

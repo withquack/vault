@@ -63,6 +63,7 @@ gamerule keep_inventory true
 | `keep_inventory` | Players keep their items and experience when they die. | `keepInventory` |
 | `mob_griefing` | Mobs change blocks: creepers blow holes, endermen pick blocks up. | `mobGriefing` |
 | `pvp` | Players can hurt each other. | |
+| `command_blocks_work` | Command blocks run. Only an operator in creative mode can place one. | `commandBlocksEnabled` |
 | `players_sleeping_percentage` | How many of the players online, in percent, have to sleep to skip the night. | `playersSleepingPercentage` |
 | `advance_time` | Day turns into night. | `doDaylightCycle` |
 | `advance_weather` | The weather changes. | `doWeatherCycle` |
@@ -72,7 +73,7 @@ gamerule keep_inventory true
 
 </Rows>
 
-Before Minecraft 1.21.9, PvP wasn't a game rule: it was set with `pvp` in `server.properties`.
+Before Minecraft 1.21.9, PvP and command blocks weren't game rules: they were set with `pvp` and `enable-command-block` in `server.properties`.
 
 ## Setting a server icon
 The icon is the picture beside your server's name in players' server lists.

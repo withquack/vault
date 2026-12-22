@@ -196,7 +196,7 @@ export function searcher(guides: Guide[]) {
 				const together =
 					quoted || (typed.length > 1 && [phrase, inOne].some((said) => called[guide].includes(said)));
 				// Four words in a row, or a message from its start, are no accident.
-				const weight = quoted && (typed.length > 3 || lines[guide].flat().some(starts)) ? 100 : together ? 2 : 1;
+				const weight = quoted && (typed.length > 3 || lines[guide].flat().some(starts)) ? 100 : together ? 3 : 1;
 				return {
 					guide,
 					score: worth < total * most && !quoted ? 0 : score * (worth / total) ** 2 * weight,
