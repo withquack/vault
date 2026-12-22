@@ -45,15 +45,18 @@ const asked = new Set(
 /** What readers may call a thing, whatever the guide, and the guides do. What one guide is called is in its `words:`. */
 const theirs = { laggy: 'lag', people: 'friends', reboot: 'restart', uninstall: 'remove' };
 
-/** "crashed" and "crash", "mods" and "mod", "settings" and "set" are one word each. A mode is not a mod. */
+/**
+ * "crashed" and "crash", "mods" and "mod", "settings" and "set" are one word each. A mode is not a mod. No pattern here
+ * looks back (?<=), as Safari before 16.4, an iPad on iPadOS 15, runs nothing of a script with one.
+ */
 const stem = (word: string) => {
 	// "adding" without its ending is "ad", so "add" is too, and "app" is as "apps".
 	if (word.length < 4 || /\d/.test(word)) return word.replace(/([dgp])\1$/, '$1');
 	if (/^modes?$/.test(word)) return 'mode';
 	const base = word
 		.replace(/ies$/, 'y')
-		.replace(/(?<=[^su])s$/, '')
-		.replace(/(?<=\w{3})(?:ing|ed|er|or)$/, '');
+		.replace(/([^su])s$/, '$1')
+		.replace(/(\w{3})(?:ing|ed|er|or)$/, '$1');
 	return base.replace(/([b-df-hj-np-tv-z])\1$/, '$1').replace(/e$/, '');
 };
 
@@ -313,7 +316,7 @@ export function searcher(guides: Guide[]) {
 
 				// The message that has the words, and its answer. A long passage starts at the sentence that has them.
 				const messages = best.passage.replaceAll('\t', ' ').split('\n');
-				const sentences = messages.pop()!.split(/(?<=[.!?]) (?=\p{Lu})/u);
+				const sentences = messages.pop()!.replace(/([.!?]) (?=\p{Lu})/gu, '$1\n').split('\n');
 				const counts = [...messages, ...sentences].map((part) => has(wordsOf(part)).count);
 				const from = counts.indexOf(Math.max(...counts));
 				const shown = from < messages.length ? [messages[from], ...sentences] : sentences.slice(from - messages.length);

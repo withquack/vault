@@ -14,7 +14,8 @@
  * On a narrow screen the guide list is the menu: it opens over the page
  * from the button in the navbar. It uses the browser's popover, so it
  * opens, closes on Escape and closes on a tap outside without any script;
- * the script below only adds what the popover leaves out.
+ * the script below only adds what the popover leaves out, and stands in for
+ * it in a browser that has none.
  *
  * The list is longer than most windows. It opens where it was left, so a
  * guide pressed in it stays under the pointer, and a page reached any other
@@ -87,9 +88,31 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 			document.querySelector('.qv-main')?.toggleAttribute('inert', open);
 		});
 
+		let close = () => {
+			if (menu.matches(':popover-open')) menu.hidePopover();
+		};
+
+		// Safari before 17, the newest an iPhone X takes, has no popover: the list would lie over the page for good. There
+		// the button marks the page, which shows the list by it, and tells of it as a popover does.
+		if (!('popover' in HTMLElement.prototype)) {
+			const page = document.documentElement;
+			const button = document.querySelector('[popovertarget="qv-guides"]');
+			const show = (open: boolean) => {
+				page.toggleAttribute('data-guides', open);
+				button?.setAttribute('aria-expanded', String(open));
+				menu.dispatchEvent(Object.assign(new Event('toggle'), { newState: open ? 'open' : 'closed' }));
+			};
+			close = () => show(false);
+			button?.setAttribute('aria-expanded', 'false');
+			button?.addEventListener('click', () => show(!page.hasAttribute('data-guides')));
+			addEventListener('keydown', ({ key }) => {
+				if (key === 'Escape' && page.hasAttribute('data-guides')) close();
+			});
+		}
+
 		// From 800px the list is a column of the page, never a menu.
 		wide.addEventListener('change', () => {
-			if (wide.matches && menu.matches(':popover-open')) menu.hidePopover();
+			if (wide.matches) close();
 		});
 	}
 </script>
@@ -149,6 +172,18 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 
 	.qv-side:popover-open {
 		display: flex;
+	}
+
+	/* Where the browser has no popover, the list is out of sight until the button marks the page (the script above). */
+	@supports not selector(:popover-open) {
+		.qv-side {
+			display: none;
+			z-index: var(--sl-z-index-menu);
+		}
+
+		:global(html[data-guides]) .qv-side {
+			display: flex;
+		}
 	}
 
 	.qv-main {
@@ -270,6 +305,10 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 	/* The page behind the open menu does not scroll. */
 	@media (max-width: 49.99rem) {
 		html:has(#qv-guides:popover-open) {
+			overflow: hidden;
+		}
+
+		html[data-guides] {
 			overflow: hidden;
 		}
 	}

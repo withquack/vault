@@ -235,6 +235,18 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		display: none;
 	}
 
+	/* The same where the browser has no popover, by the mark PageFrame's script sets. */
+	@supports not selector(:popover-open) {
+		:global(html[data-guides]) .qv-menu {
+			background-color: var(--layer);
+		}
+
+		:global(html[data-guides]) .qv-open,
+		:global(html:not([data-guides])) .qv-close {
+			display: none;
+		}
+	}
+
 	.qv-start {
 		display: flex;
 	}

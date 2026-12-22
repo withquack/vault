@@ -58,6 +58,9 @@ export default defineConfig({
       // The four fonts a guide is drawn in go inside the stylesheet, which a page waits for before it shows anything.
       // Fetched beside it, they came after the text on a slow phone line, and the page moved as its lines broke anew.
       assetsInlineLimit: (file) => /ibm-plex-(sans|mono)-latin-(300|400|600)-normal\.woff2$/.test(file) || undefined,
+      // Tailwind's own list, but for Safari, which it takes from 16.4: an iPad on iPadOS 15 skips a rule for a screen's width as
+      // newer ones are written, so it got a phone's page, stretched.
+      cssTarget: ["chrome111", "firefox128", "safari15.4", "ios15.4"],
     },
   },
 });
