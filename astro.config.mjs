@@ -14,8 +14,9 @@ export default defineConfig({
       // everything inside a guide. See src/theme.
       plugins: [quackhost()],
       pagination: false,
-      // Long commands wrap instead of scrolling sideways, as on the design site; the copy button still copies them whole.
-      expressiveCode: { defaultProps: { wrap: true } },
+      // Long commands wrap instead of scrolling sideways, as on the design site; Copy still copies them whole.
+      // A command stands in a plain frame, never a pretend terminal window.
+      expressiveCode: { defaultProps: { wrap: true, frame: "code" } },
       // One group for each thing to host, named as on quack.host, and last
       // QuackPlane, for what every server does the same way. A guide is a
       // file in the group's folder; it is listed without being added here.

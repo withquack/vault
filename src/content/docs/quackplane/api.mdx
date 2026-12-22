@@ -32,7 +32,7 @@ Whoever has your key can act as you, so keep it out of code you share, such as a
 ## Sending a request
 Every request takes two headers: `Authorization`, with your key after `Bearer`, and `Accept: application/json`. Without the second, QuackPlane answers a request it refuses with a web page, such as its login page, instead of JSON saying why. This lists your servers:
 
-```sh frame="none"
+```sh copy
 curl https://plane.quack.host/api/client \
   -H "Authorization: Bearer pacc_YourKey" \
   -H "Accept: application/json"
@@ -61,7 +61,7 @@ The ID is the `identifier` in the list of your servers, and it's in the address 
 
 This restarts the server with the ID `1a2b3c4d`:
 
-```sh frame="none"
+```sh copy
 curl -H "Authorization: Bearer pacc_YourKey" \
   -H "Accept: application/json" \
   -H "Content-Type: application/json" \

@@ -16,8 +16,8 @@ import { discord } from './site';
 ---
 
 <button type="button" id="search-open" class="open" aria-haspopup="dialog" aria-keyshortcuts="Control+K">
-	<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-		<path d="M29,27.5859l-7.5521-7.5521a11.0177,11.0177,0,1,0-1.4141,1.4141L27.5859,29ZM4,13a9,9,0,1,1,9,9A9.01,9.01,0,0,1,4,13Z"></path>
+	<svg class="pixel-arrow" width="20" height="20" viewBox="-2 -2 20 20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+		<path d="M3 1h8v2h-8zM1 3h2v2h-2zM11 3h2v2h-2zM1 5h2v2h-2zM11 5h2v2h-2zM1 7h2v2h-2zM11 7h2v2h-2zM3 9h8v2h-8zM11 11h2v2h-2zM13 13h2v2h-2z"></path>
 	</svg>
 	<span>Search</span>
 	<kbd aria-hidden="true">Ctrl K</kbd>
@@ -346,14 +346,14 @@ import { discord } from './site';
 		appearance: none;
 	}
 
-	/* Chrome's and Safari's own button to empty the field, drawn as Carbon's close. */
+	/* Chrome's and Safari's own button to empty the field, drawn as the menu's close (Header.astro). */
 	input::-webkit-search-cancel-button {
 		appearance: none;
 		width: 1.5rem;
 		height: 1.5rem;
 		background-color: var(--qv-text);
-		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z'/%3E%3C/svg%3E")
-			center / contain no-repeat;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M3 3h2v2h-2zM11 3h2v2h-2zM5 5h2v2h-2zM9 5h2v2h-2zM7 7h2v2h-2zM5 9h2v2h-2zM9 9h2v2h-2zM3 11h2v2h-2zM11 11h2v2h-2z'/%3E%3C/svg%3E")
+			center / calc(1rem * var(--qv-whole, 1)) no-repeat;
 		cursor: pointer;
 	}
 

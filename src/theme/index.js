@@ -24,7 +24,10 @@
  *   GuideIndex.astro        the home page's list of every guide
  *   Lost.astro              the page that is not found
  *   Rows.astro              design's Rows: a table of sentences as a list
+ *   copy.js                 Copy, at the end of a code block that is pasted
  */
+
+import { copy } from './copy.js';
 
 /** Component overrides, by Starlight's name for each. */
 const components = Object.fromEntries(
@@ -64,13 +67,19 @@ export default function quackhost() {
 					// Their styles are written into the page, not linked. The link
 					// would sit in the body beside the first code block, and Firefox
 					// does not wait for a stylesheet there: it drew the block bare
-					// (its copy button showing) and then restyled it.
+					// and then restyled it.
 					expressiveCode:
 						config.expressiveCode === false
 							? false
 							: {
 									emitExternalStylesheet: false,
 									...(typeof config.expressiveCode === 'object' ? config.expressiveCode : {}),
+									// Its own copy button lay over the code, and its answer over that. Ours is copy.js.
+									frames: { showCopyToClipboardButton: false },
+									plugins: [
+										copy(),
+										...((typeof config.expressiveCode === 'object' && config.expressiveCode.plugins) || []),
+									],
 									styleOverrides: {
 										borderRadius: '0',
 										borderWidth: '0',

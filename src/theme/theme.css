@@ -271,7 +271,11 @@ body {
 	color: var(--qv-link-hover);
 }
 
-/* The link icon beside a heading keeps the heading's color. */
+/* A heading's link: a number sign (src/middleware.ts), as wide as Plex draws it, in the room Starlight keeps for an icon. */
+.sl-markdown-content .sl-heading-wrapper {
+	--sl-anchor-icon-size: 0.66em;
+}
+
 .sl-markdown-content .sl-anchor-link {
 	min-width: 1.5rem;
 	color: var(--qv-text-3);
@@ -466,10 +470,56 @@ starlight-file-tree {
 	line-height: 1.5rem;
 }
 
-/* The line down a folder's side is counted in its step, so each folder in is 36px, not 35, and stays on the 4px grid. */
+/*
+ * The line down a folder's side runs from under its chevron. It is counted in
+ * the folder's step, so each folder in is 36px and stays on the 4px grid.
+ */
 starlight-file-tree ul ul {
+	margin-inline-start: -0.75rem;
 	border-inline-start-color: var(--qv-layer-2);
-	padding-inline-start: 0.1875rem;
+	padding-inline-start: 1.4375rem;
+}
+
+/*
+ * A folder's name starts where a file's does beside it. What opens it, the
+ * chevron of design's Fold, hangs before it, in place of the browser's
+ * triangle, whose width no rule knows.
+ */
+starlight-file-tree .directory > details > summary {
+	position: relative;
+	max-width: none;
+	padding-inline: calc(var(--x-space) - 0.125rem) 0;
+	list-style: none;
+}
+
+starlight-file-tree .directory > details > summary::-webkit-details-marker {
+	display: none;
+}
+
+starlight-file-tree .directory > details > summary::before {
+	content: '';
+	position: absolute;
+	inset: 0.25rem auto auto calc(var(--x-space) - 1.25rem);
+	width: 1rem;
+	height: 1rem;
+	background-color: var(--qv-text-3);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M3 5h2v2h-2zM11 5h2v2h-2zM5 7h2v2h-2zM9 7h2v2h-2zM7 9h2v2h-2z'/%3E%3C/svg%3E")
+		center / calc(1rem * var(--qv-whole, 1)) no-repeat;
+}
+
+starlight-file-tree .directory > details:not([open]) > summary::before {
+	rotate: -90deg;
+}
+
+/* A name's comment stands beside it, or under its start where there is no room. */
+starlight-file-tree .tree-entry {
+	display: flex;
+	column-gap: 1rem;
+	max-width: 100%;
+}
+
+starlight-file-tree :is(.comment, .empty) {
+	padding-inline-start: 0;
 }
 
 /*
@@ -480,15 +530,8 @@ starlight-file-tree ul ul {
 @media (max-width: 41.99rem) {
 	starlight-file-tree {
 		--x-space: 0.75rem;
-	}
 
-	/* Only a folder has a triangle to leave room for. */
-	starlight-file-tree .file > .tree-entry {
-		max-width: 100%;
-	}
-
-	starlight-file-tree .directory > details > summary {
-		padding-inline: 0.125rem;
+		padding-inline-start: 1.25rem;
 	}
 
 	starlight-file-tree :is(.highlight, .directory > details > summary:hover .highlight) {
@@ -507,18 +550,8 @@ starlight-file-tree ul ul {
 	}
 }
 
-starlight-file-tree .directory > details > summary:hover,
-starlight-file-tree .directory > details > summary:hover .tree-icon {
+starlight-file-tree .directory > details > summary:hover {
 	color: var(--qv-text);
-}
-
-starlight-file-tree .directory > details > summary::marker,
-starlight-file-tree .directory > details > summary::-webkit-details-marker {
-	color: var(--qv-text-3);
-}
-
-starlight-file-tree svg {
-	fill: var(--qv-text-3);
 }
 
 starlight-file-tree .comment,
@@ -533,12 +566,6 @@ starlight-file-tree .directory > details > summary:hover .highlight {
 	background-color: var(--qv-layer-2);
 	box-shadow: var(--qv-rail);
 	color: var(--qv-text);
-}
-
-starlight-file-tree .highlight svg.tree-icon,
-starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
-	color: var(--qv-text);
-	fill: currentColor;
 }
 
 /* ---------------------------------------------------------------------
@@ -573,17 +600,10 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 	--sl-color-asides-border: var(--qv-danger);
 }
 
-/* On a 24px line, with an icon that fits it: Starlight's own is 21.3px, which put all under a note between pixels. */
 .starlight-aside__title {
 	color: var(--qv-text);
 	font-size: 1rem;
 	line-height: 1.5rem;
-}
-
-.starlight-aside__icon {
-	width: 1.25rem;
-	height: 1.25rem;
-	color: var(--sl-color-asides-text-accent);
 }
 
 .sl-markdown-content .starlight-aside__content a:not(:where(.not-content *)) {
@@ -599,8 +619,63 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 	border: 0;
 }
 
-.expressive-code .frame.is-terminal .header::before {
-	opacity: 0.4;
+/*
+ * Copy (copy.js): the end of the code's own box, and on a phone its foot. It
+ * is there only with the script that does it, and as wide for "Copied" as
+ * for "Copy", so nothing moves when it is pressed.
+ */
+.sl-markdown-content .qv-copy {
+	display: flex;
+	flex-direction: column;
+}
+
+.qv-copy > pre {
+	flex: 1;
+	min-width: 0;
+}
+
+.qv-copy > button {
+	min-height: 3rem;
+	border: 0;
+	padding: 0.75rem 1rem;
+	background-color: var(--qv-brand);
+	color: #161616;
+	font: inherit;
+	font-weight: 600;
+	text-align: start;
+	cursor: pointer;
+	transition: background-color 70ms var(--qv-ease);
+}
+
+.qv-copy > button:hover {
+	background-color: #ff8d00;
+}
+
+.qv-copy > button:active {
+	background-color: #cc6600;
+}
+
+/* Inside its edge, with a dark line under it, so it shows against the orange. */
+.qv-copy > button:focus-visible {
+	outline-color: #ffffff;
+	outline-offset: -2px;
+	box-shadow: inset 0 0 0 3px #161616;
+}
+
+@media (min-width: 42rem) {
+	.sl-markdown-content .qv-copy {
+		flex-direction: row;
+	}
+
+	.qv-copy > button {
+		width: 6rem;
+	}
+}
+
+@media (scripting: none) {
+	.qv-copy > button {
+		display: none;
+	}
 }
 
 /* ---------------------------------------------------------------------
@@ -710,30 +785,35 @@ starlight-file-tree .directory > details > summary:hover .highlight .tree-icon {
 }
 
 /*
- * The arrow is drawn on squares of 2px. On a display scaled to 125%, 175%
- * or 225% that is not a whole number of the screen's own pixels, so each
- * square came out a pixel wider or narrower, and differently in every
- * place the arrow stood. On those displays the drawing is brought down to
- * the nearest size at which a square is whole pixels. Its box stays 20px,
- * so nothing around it moves.
+ * The arrow and the icons are drawn on squares of 2px. On a display scaled
+ * to 125%, 175% or 225% that is not a whole number of the screen's own
+ * pixels, so each square came out a pixel wider or narrower, and differently
+ * in every place a drawing stood. On those displays the drawing is brought
+ * down to the nearest size at which a square is whole pixels, around its own
+ * middle: its box may start short of its grid, and the box's middle, which
+ * is counted from the grid's corner, is then off. Its box keeps its size, so
+ * nothing around it moves.
  */
+.pixel-arrow > path {
+	transform: scale(var(--qv-whole, 1));
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
 @media (resolution: 1.25dppx) {
-	.pixel-arrow > path {
-		transform: scale(0.8);
-		transform-origin: center;
+	:root {
+		--qv-whole: 0.8;
 	}
 }
 
 @media (resolution: 1.75dppx) {
-	.pixel-arrow > path {
-		transform: scale(calc(6 / 7));
-		transform-origin: center;
+	:root {
+		--qv-whole: calc(6 / 7);
 	}
 }
 
 @media (resolution: 2.25dppx) {
-	.pixel-arrow > path {
-		transform: scale(calc(8 / 9));
-		transform-origin: center;
+	:root {
+		--qv-whole: calc(8 / 9);
 	}
 }
