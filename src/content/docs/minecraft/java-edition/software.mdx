@@ -1,0 +1,51 @@
+---
+title: Changing the Server Software
+description: Change your Minecraft server from Paper to Fabric, NeoForge or Forge to play with mods, or back to Paper for plugins, and keep your world.
+summary: Go from plugins to mods or back, and keep your world
+words: Paper to Fabric, switch to Paper, convert, server type, server jar, mod loader, modloader, install Fabric, install Forge, install NeoForge, vanilla, PaperMC, Spigot, Purpur, Quilt, plugins and mods together, hybrid, Mohist, Arclight
+sidebar:
+  order: 9
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+The software your Minecraft server runs decides whether it takes plugins, which your friends don't have to install, or mods, which they mostly do. None takes both. A new server runs Paper, for plugins.
+
+## Choosing the software
+<Rows>
+
+| Software | |
+| --- | --- |
+| Paper | Takes plugins, also those made for Spigot and Bukkit. |
+| Fabric | Takes mods made for Fabric, and has the most for the newest Minecraft versions. Without any, it plays just like vanilla Minecraft. |
+| NeoForge | Takes mods made for NeoForge, and has the most for Minecraft 1.21.1. |
+| Forge | Takes mods made for Forge, and has the most for Minecraft 1.20.1 and older. |
+
+</Rows>
+
+Fabric, NeoForge and Forge are mod loaders. All your mods have to be made for the same mod loader and the same Minecraft version, which each one's page on [Modrinth](https://modrinth.com/mods) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods) names.
+
+## Changing the software
+Your world comes along, with its Nether and End. Plugins, mods and their settings stay on your server too, but plugins don't load on Fabric, NeoForge or Forge, and mods don't load on Paper.
+
+:::caution
+A world can't go back to an older Minecraft version. If you choose one, your server starts a new world, and the one you have waits on the **Worlds** page. And a world played without its mods loses the blocks and items that came from them.
+:::
+
+<Steps>
+
+1. On QuackPlane's **Settings** page, under **Software**, choose **Fabric**, **NeoForge**, **Forge** or **Paper**. Under **Version**, choose the Minecraft version your mods or plugins are made for.
+
+2. Select **Apply the change**, read what it means for your server, then select **Back up and change**. It takes about a minute, and a server that was running starts again by itself.
+
+3. [Add your mods](/minecraft/java-edition/mods/) or [your plugins](/minecraft/java-edition/plugins/).
+
+</Steps>
+
+## Going back
+Change the software back to Paper the same way, and the plugins you had load again. A world you left behind is on the **Worlds** page.
+
+To have your server just as it was before the change, without what's been built since, restore the backup QuackPlane took then, on the **Backups** page. Its name is "Before", then what you changed.
+
+## Updating the software
+Paper and the mod loaders get fixes of their own between Minecraft's versions. To put them on, select **Set up again** on the **Settings** page, under **Software**, then **Back up and set up again**. Your server stays on its Minecraft version, with your worlds, plugins, mods and settings.

@@ -1,44 +1,54 @@
 ---
 title: Changing the Minecraft Version
-description: Update your Minecraft server to a new version of Minecraft, or keep it on the version you choose.
-summary: Update to a new Minecraft version, or stay on one
-words: update server, upgrade, downgrade, UnsupportedClassVersionError, crash, server crashed
+description: Update your Minecraft server to a new version of Minecraft, or go back to an older one, with a backup taken before each change.
+summary: Update to a new Minecraft version, or go back to an older one
+words: update server, upgrade, downgrade, unsupported Java
 sidebar:
   order: 10
 ---
 import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
 
-QuackPlane downloads your Java Edition server's version when it installs the server, so changing the version sets the server up again. Your worlds, plugins, mods and settings stay where they are, and QuackPlane takes a backup first.
+Your Java Edition server stays on one version of Minecraft until you choose another, and your friends join with the same one. QuackPlane takes a backup before each change, and your worlds, plugins, mods and settings stay where they are.
 
 :::caution
 A world opened on a newer version of Minecraft can't be opened on an older one again. Before you update, check that each of your plugins, mods and data packs has a version for the Minecraft version you're moving to.
 :::
 
-## Changing the version
+## Updating your server
 <Steps>
 
-1. Stop your Minecraft server.
+1. On QuackPlane's **Settings** page, under **Software**, choose the **Version** of Minecraft to update to. The Java it needs comes with it. One that's still in testing can have bugs that harm your world.
 
-2. On QuackPlane's **Settings** page, under **Software**, set **Minecraft Version** to the version you want, such as `1.21.11`. With `latest`, your server gets the newest version each time it's set up again.
-
-   On a NeoForge or Forge server, also empty **NeoForge version** or **Forge version** if there's a version in it, as each is made for one Minecraft version.
-
-3. Under **Software** too, set **Java** to the version your Minecraft version needs.
-
-   | Minecraft version | Java |
-   | --- | --- |
-   | 26.1 and newer | Java 25 |
-   | 1.20.5 to 1.21.11 | Java 21 |
-   | 1.18 to 1.20.4 | Java 17 |
-   | 1.17 | Java 16 |
-   | 1.16.5 and older | Java 8 |
-
-4. Select **Save**, then **Back up and change**. QuackPlane takes a backup, then sets the new version up.
-
-5. Replace your plugins, mods and data packs with their versions for the new Minecraft version, as in [Installing Plugins](/minecraft/java-edition/plugins/), [Installing Mods](/minecraft/java-edition/mods/) or [Installing Data Packs](/minecraft/java-edition/data-packs/).
-
-6. Start your Minecraft server.
+2. Select **Apply the change**, read what it means for your server, then select **Back up and change**. It takes about a minute, and a server that was running starts again by itself.
 
 </Steps>
 
-If your server won't start, check its **Java** against the table first. For most Java version errors, QuackPlane also shows **Unsupported Java version** on the **Console** page: choose the right Java there and select **Update Docker image**, and your server restarts with it.
+## If you have plugins, mods or data packs
+<Rows>
+
+| | |
+| --- | --- |
+| Plugins | The **Plugins** page says which have an update for the new version. Select each, then **Update to …**, then **Restart now**. |
+| Mods | If any aren't made for the new version, your server waits for you to start it. On the **Mods** page, select each, then **Update to …**, and start your server. You can turn off one that has no update yet, but your world loses the blocks and items that came from it. |
+| Data packs | [Replace their files](/minecraft/java-edition/data-packs/#installing-a-data-pack) with the ones for the new version, then restart your server. It may not start until you do. |
+
+</Rows>
+
+## Going back to an older version
+To undo an update, restore the backup QuackPlane took before it, on the **Backups** page. Its name is "Before", then both versions. Your server runs the old one again, with everything as it was then.
+
+If you choose an older version under **Software** instead, your server starts a new world, as it can't open the one you have. That one stays on the **Worlds** page.
+
+## When a plugin or mod needs a newer Java
+QuackPlane says so when you add it, such as "needs Java 25", or the console says `UnsupportedClassVersionError` as your server starts. On the **Settings** page, under **Software**, choose a later **Java**, then select **Apply the change**, then **Back up and change**.
+
+## When the console says your server is behind
+<Rows>
+
+| The console says | |
+| --- | --- |
+| Currently you are … builds behind | Paper has newer fixes for the Minecraft version you're on. To get them, [update the software](/minecraft/java-edition/software/#updating-the-software). |
+| However, you are … releases behind the latest stable release<br />You are running an outdated version of Minecraft | There's a newer Minecraft version. Your server keeps working on the one it has, so change it once your plugins are ready. |
+
+</Rows>
