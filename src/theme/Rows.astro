@@ -80,15 +80,15 @@ const [head = [], ...rows] = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].ma
 		letter-spacing: 0.16px;
 	}
 
-	/* The hairline belongs to the row below, which gives its pixel back. */
+	/* The hairline belongs to the row below, which gives it back. */
 	.row {
 		margin: 0;
-		padding: calc(0.875rem - 1px) 0 0.875rem;
+		padding: calc(0.875rem - var(--hairline)) 0 0.875rem;
 		border-top: 1px solid var(--qv-layer-2);
 	}
 
 	.row:last-child {
-		padding-bottom: calc(0.875rem - 1px);
+		padding-bottom: calc(0.875rem - var(--hairline));
 		border-bottom: 1px solid var(--qv-layer-2);
 	}
 

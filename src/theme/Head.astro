@@ -8,11 +8,44 @@
  * (astro.config.mjs), so its text is in Plex from the start.
  *
  * And Night, which shows every picture at the reader's own hour.
+ *
+ * And before the stylesheet, which Astro puts last: for a minute after the
+ * site is published, Cloudflare can send a page from one machine and answer
+ * 404 for its stylesheet or its script from another, which hasn't got them
+ * yet. The page then asks for itself again, at once, then after one second
+ * and after two. Until it has its style it is blank, as a slow page is, and
+ * after the last try it is shown as it is. How often it has tried goes with
+ * its place in the browser's history, beside what was searched for there
+ * (Search.astro), so nothing is stored.
+ *
+ * The browser opens a page asked for again where it stood, which for a
+ * blank one is the top, and does so just after it has loaded: only then is
+ * a link to a section followed once more.
  */
 import Default from '@astrojs/starlight/components/Head.astro';
 import Night from '../art/night.astro';
 ---
 
 <Default />
+<script is:inline>
+	{
+		const tries = history.state?.tries ?? 0;
+		let again = false;
+		addEventListener(
+			'error',
+			({ target }) => {
+				if (again || tries > 2 || !target.matches?.('[rel=stylesheet][href^="/_astro/"], script[src^="/_astro/"]')) return;
+				again = true;
+				history.replaceState({ ...history.state, tries: tries + 1 }, '');
+				document.documentElement.hidden = target.rel === 'stylesheet';
+				setTimeout(() => location.reload(), tries * 1000);
+			},
+			true
+		);
+		addEventListener('load', () => {
+			if (tries && !again && location.hash) setTimeout(() => scrollY || location.replace(location.hash));
+		});
+	}
+</script>
 <Night />
 <link rel="expect" href="#qv-end" blocking="render" />

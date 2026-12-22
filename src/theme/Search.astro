@@ -168,7 +168,7 @@ import { discord } from './site';
 				say('');
 				show();
 			} catch {
-				say('The guides could not be fetched. Check your connection, then type again.');
+				say('The guides could not be fetched. Check your connection, then reload the page.');
 				asking = undefined;
 			} finally {
 				clearTimeout(slow);
@@ -413,10 +413,10 @@ import { discord } from './site';
 		list-style: none;
 	}
 
-	/* The hairline belongs to the row below, which gives its pixel back: 76px, and 20px for each further line. */
+	/* The hairline belongs to the row below, which gives it back: 76px, and 20px for each further line. */
 	li + li a {
 		border-top: 1px solid var(--qv-layer);
-		padding-top: calc(0.9375rem - 1px);
+		padding-top: calc(0.9375rem - var(--hairline));
 	}
 
 	li a {
