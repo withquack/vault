@@ -1,20 +1,20 @@
 ---
 title: Changing Server Settings
-description: Change your Hytale server's name, password, player limit, view distance and PvP.
+description: Change your Hytale server's name, password, player limit, view distance and PvP, or turn off the death penalty.
 summary: Change the name, password, player limit, PvP and more
-words: config, configure, view distance, lag, memory, fall damage, MOTD
+words: config, configure, view distance, slots, memory, day length, set spawn, MOTD
 sidebar:
   order: 5
 ---
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../theme/Rows.astro';
 
-Your Hytale server's settings are in two files: one for the server itself, and one for how its world plays. Stop your server before you change either, as it writes to them while it runs and can undo your changes.
+Your Hytale server's settings are in three places: a file for the server itself, commands for how its world plays, and the world's own file, for what the commands can't change.
 
 ## Changing the server's settings
 <Steps>
 
-1. Stop your Hytale server.
+1. Stop your Hytale server. It writes to the file while it runs, and can undo your changes.
 
 2. On QuackPlane's **Files** page, open the `Server` folder, then `config.json`, and change the values you want. Keep every quote, comma and bracket: a mistake in the file can stop your server from starting.
 
@@ -46,21 +46,52 @@ The file has more in it than this. Leave the rest as it is.
 | `MOTD` | Your server's message of the day. |
 | `Password` | What players have to enter to join. With nothing between the quotes, there's no password. |
 | `MaxPlayers` | How many players can be online at once. |
-| `MaxViewRadius` | How far players can see, in chunks of 32 blocks. It takes more memory than anything else, so lower it first if your server runs short. |
+| `MaxViewRadius` | How far players can see, in chunks of 32 blocks. It takes more memory than anything else, so lower it first if your server lags or runs short. |
 | `GameMode` | The game mode players start in: `Adventure` or `Creative`. |
 
 </Rows>
 
 ## Changing how the world plays
-The world has a `config.json` of its own, in `Server/universe/worlds/default`. Change it the same way, with your server stopped. Each of these is `true` or `false`.
+These take effect at once, and are kept with the world. Run `world settings` on your server's **Console** page with a setting and `true` or `false`. `default` is the name of your server's own world.
+
+```
+world settings pvp set true --world default
+```
 
 <Rows>
 
 | Setting | |
 | --- | --- |
-| `IsPvpEnabled` | Players can hurt each other. |
-| `IsFallDamageEnabled` | Falling hurts. |
-| `IsSpawningNPC` | New creatures appear. |
-| `IsGameTimePaused` | The time of day stands still. Nobody can sleep while it does. |
+| `pvp` | Players can hurt each other. |
+| `spawningnpc` | New creatures appear. |
+| `timepaused` | The time of day stands still. Nobody can sleep while it does. |
 
 </Rows>
+
+## Turning off the death penalty
+The world has a `config.json` of its own, in `Server/universe/worlds/default`. Stop your server, paste this right under the file's first line, the `{`, and start your server again.
+
+```json title="Server/universe/worlds/default/config.json"
+"Death": {
+  "ItemsLossMode": "None",
+  "ItemsDurabilityLossPercentage": 0
+},
+```
+
+Players then keep their whole inventory when they die, and their gear doesn't wear.
+
+## Changing fall damage and the length of a day
+These are in the world's file too. `IsFallDamageEnabled` is there already. The others go under the file's first line, each with a comma at the end.
+
+<Rows>
+
+| Setting | |
+| --- | --- |
+| `"IsFallDamageEnabled": false` | Falling doesn't hurt. |
+| `"DaytimeDurationSeconds": 3600` | Each day lasts an hour. |
+| `"NighttimeDurationSeconds": 600` | Each night lasts 10 minutes. |
+
+</Rows>
+
+## Setting the spawn point
+New players, and players who die with no bed of their own, appear at the world's spawn point. To change it, stand where you want it and run `/world config setspawn` in-game, as an [operator](/hytale/operators/).

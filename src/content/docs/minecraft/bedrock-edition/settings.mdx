@@ -2,7 +2,7 @@
 title: Changing Server Settings
 description: Change your Bedrock Edition server's name, game mode, difficulty, player limit and game rules.
 summary: Change the name, game mode, difficulty, game rules and more
-words: configure, sleep, gamerule, player limit, keep inventory, mob griefing, daylight cycle, weather cycle
+words: configure, sleep, gamerule, player limit, slots, keep inventory, mob griefing, daylight cycle, weather cycle, set spawn
 sidebar:
   order: 6
 ---
@@ -55,6 +55,8 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 
 </Rows>
 
+If your server lags, lower `view-distance` first. It starts at `32`.
+
 ## Changing game rules
 Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an operator puts a `/` in front, and needs cheats on to change `keepinventory`, `mobgriefing`, `dodaylightcycle`, `doweathercycle` or `doinsomnia`.
 
@@ -75,7 +77,15 @@ gamerule keepinventory true
 | `doweathercycle` | The weather changes. |
 | `dofiretick` | Fire spreads and burns blocks away. |
 | `doimmediaterespawn` | Players respawn without the death screen. |
+| `spawnradius` | How far from the spawn point, in blocks, players can appear. |
 | `doinsomnia` | Phantoms come for players who haven't slept for three days. |
 | `showdeathmessages` | Deaths are announced in chat. |
 
 </Rows>
+
+## Setting the spawn point
+New players, and players who die with no bed to come back to, appear within 10 blocks of the world's spawn point. To change it, run `setworldspawn` on your server's **Console** page with the new spot's position, which `showcoordinates` puts on players' screens.
+
+```
+setworldspawn 200 80 200
+```

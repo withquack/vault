@@ -1,8 +1,8 @@
 ---
 title: Uploading a World
-description: Bring a singleplayer world, a downloaded map or a world from another server to your Minecraft server.
+description: Bring a singleplayer world, a downloaded map or a world from another server to your Minecraft server, or download the one your server plays.
 summary: Bring your singleplayer world or a downloaded map to your server
-words: custom world, custom map, transfer, import, migrate, move a save, zip, bring a world in, nether missing, end missing, another host, inventory
+words: custom world, custom map, transfer, import, migrate, move a save, zip, bring a world in, nether missing, end missing, another host, inventory, download world
 sidebar:
   order: 3
 ---
@@ -48,3 +48,24 @@ A world on Realms goes through your own game. In Minecraft, select **Minecraft R
 A `.zip` file that's too big for your browser can go over SFTP, with the details on the **Settings** page, under **SFTP**. Put it in your server's own folder, and it's listed under **Bring a world in**, with **Bring in** beside it.
 
 A world from a Spigot server on Minecraft 26.1 or newer can't come straight in. [Paper's migration guide](https://docs.papermc.io/paper/migration/) explains what to do first.
+
+## Downloading your server's world
+Your server's world can move to your computer, to keep or to play in singleplayer, with what you carry. Before Minecraft 26.1, a world that was in singleplayer once gives you back what you carried then, so put what you carry now in a chest first.
+
+<Steps>
+
+1. Stop your Minecraft server.
+
+2. On QuackPlane's **Files** page, open the folder of the world, which is `world` unless you've chosen another, and select **Download**. You get it as a `.zip` file.
+
+3. Extract the file, and move the world's folder that's in it to Minecraft's `saves` folder:
+
+   - **Windows**: `%appdata%\.minecraft\saves`
+   - **macOS**: `~/Library/Application Support/minecraft/saves`
+   - **Linux**: `~/.minecraft/saves`
+
+4. In Minecraft, go to **Singleplayer**, and open the world with the Minecraft version your server runs, or a newer one.
+
+</Steps>
+
+On a Paper server before Minecraft 26.1, the Nether and the End are in folders of their own. Download `world_nether` and `world_the_end` too, and move the `DIM-1` folder from the first and the `DIM1` folder from the second into the world's folder.

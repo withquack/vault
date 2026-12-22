@@ -1,0 +1,37 @@
+---
+title: Starting a New World
+description: Start your Valheim server over in a new world, with a seed of your own if you like, and keep the old world to go back to.
+summary: Start over, and keep the old world to go back to
+words: reset the world, regenerate, wipe, delete world, seed, switch worlds
+sidebar:
+  order: 3.5
+---
+import { Steps } from '@astrojs/starlight/components';
+
+Your Valheim server plays one world at a time, and can start over in a new one whenever you like. The old world stays on your server until you delete it, and what a character carries stays with the character.
+
+## Making a new world
+<Steps>
+
+1. On QuackPlane's **Settings** page, under **Software**, set **World Name** to a name none of your server's worlds has.
+
+2. Select **Save**, and restart your server. It makes the world as it starts, which takes a minute or more.
+
+</Steps>
+
+## Choosing the seed
+Your server picks a seed at random. For a world with a seed of your own, make it in Valheim instead:
+
+<Steps>
+
+1. Select **Start Game**, choose a character, then **New**, and enter the world's name and its **Seed**. You don't have to play it.
+
+2. [Upload the world](/valheim/worlds/) to your server.
+
+</Steps>
+
+## Going back to the old world
+Set **World Name** to the old world's name again, which is `Dedicated` for the one your server started with. Select **Save**, and restart your server.
+
+## Deleting a world
+On QuackPlane's **Files** page, open the `worlds_local` folder, and delete the folder with the world's name. Take a backup first, on the **Backups** page, if you may want it back.

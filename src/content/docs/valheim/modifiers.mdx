@@ -1,0 +1,55 @@
+---
+title: Changing World Modifiers
+description: Make your Valheim server's world easier or harder, with a preset such as Casual or Hardcore, or one modifier at a time.
+summary: Make fights easier or harder, stop raids, take ore through portals and more
+words: difficulty, easy mode, hard mode, casual mode, hardcore mode, hammer mode, death penalty, keep items, keep inventory, skill loss, metal, drop rate, server settings
+sidebar:
+  order: 5
+---
+import Rows from '../../../theme/Rows.astro';
+
+World modifiers make your Valheim world easier or harder: how tough fights are, what players lose when they die, how much they gather, how often creatures raid their base, and what goes through portals. An [admin](/valheim/admins/) changes them while playing on your server, which keeps them with the world.
+
+## Choosing a preset
+A preset sets everything at once. With Valheim's [console turned on](/valheim/admins/#using-the-commands), press F5 while playing on your server, and enter `setworldpreset` with one of these:
+
+```
+setworldpreset casual
+```
+
+<Rows>
+
+| Preset | |
+| --- | --- |
+| `default` | Valheim as it's meant to be played. |
+| `casual` | Very easy fights, no raids, and creatures leave you alone until you attack. You gather half as much again, and ore and metal go through portals. When you die, you keep what you're wearing. |
+| `easy` | Easier fights, and fewer raids. |
+| `hard` | Harder fights, and more raids. |
+| `hardcore` | Very hard fights, more raids and no map, and no portal works during a boss fight. When you die, everything you carry and all your skills are gone for good. |
+| `immersive` | No map and no portals, and wood catches fire. |
+| `hammer` | A creative mode: building is free, there are no raids, and creatures leave you alone until you attack. |
+
+</Rows>
+
+It takes effect at once, and replaces whatever was set before.
+
+## Changing one modifier
+To change one thing, or one thing more after a preset, enter `setworldmodifier` with a modifier and a value:
+
+```
+setworldmodifier portals casual
+```
+
+<Rows>
+
+| Modifier | |
+| --- | --- |
+| `combat` | `veryeasy`, `easy`, `hard`, `veryhard` |
+| `deathpenalty` | `casual`: you keep what you're wearing.<br />`veryeasy`, `easy`: you lose fewer skill points.<br />`hard`: what you aren't wearing is gone for good.<br />`hardcore`: everything you carry and all your skills are gone for good. |
+| `resources` | `muchless` (× 0.5), `less` (× 0.75), `more` (× 1.5), `muchmore` (× 2), `most` (× 3) |
+| `raids` | `none`, `muchless`, `less`, `more`, `muchmore` |
+| `portals` | `casual`: ore and metal go through too.<br />`hard`: none work during a boss fight.<br />`veryhard`: none work at all. |
+
+</Rows>
+
+Before you change one you've set already, enter `setworldpreset default`, as some of the old value can stay. Then set everything you want again.

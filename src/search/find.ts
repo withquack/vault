@@ -236,6 +236,7 @@ export function searcher(guides: Guide[]) {
 				const weight = quoted && (typed.length > 3 || lines[guide].flat().some(answers)) ? 100 : together ? 3 : 1;
 				return {
 					guide,
+					weight,
 					score: worth < total * most && !quoted ? 0 : score * (worth / total) ** 2 * weight,
 					named: named.size === terms.length,
 					home: here !== '' && guides[guide].url.startsWith(here),
@@ -247,10 +248,10 @@ export function searcher(guides: Guide[]) {
 		// the higher score, and nothing of which is meant. One that fits less than half as well as another is no equal.
 		for (const hit of ranked) {
 			const alike = ranked.filter(
-				({ guide, quoted }) =>
+				({ guide, weight }) =>
 					guides[guide].title === guides[hit.guide].title &&
 					guideHas[guide].worth === guideHas[hit.guide].worth &&
-					quoted === hit.quoted
+					weight === hit.weight
 			);
 			const best = Math.max(...alike.map(({ score }) => score));
 			if (hit.score > best / 2) hit.score = best;
@@ -289,15 +290,17 @@ export function searcher(guides: Guide[]) {
 				const whole = { url, title, game, tone, text: mark(summary) };
 				if (named) return whole;
 
-				// The passage that has the most of the words with its section's title. Of two with as many, the one that has
-				// more of them itself, then the one whose words are worth more, as "hardcore mode" is about hardcore, then the
-				// row that is named so, then the one in the section that fits better.
+				// The passage that has the most of the words with its section's title, and a section is about what its title
+				// has all of. Of two with as many, the one that has more of them itself, then the one whose words are worth
+				// more, as "hardcore mode" is about hardcore, then the row that is named so, then the one in the section that
+				// fits better.
 				let best = { count: 0, own: 0, worth: 0, name: 0, score: 0, section: 0, passage: '' };
 				sections.forEach(({ passages }, section) =>
 					passages.forEach((passage, at) => {
 						const line = lines[guide][section][at];
 						const { count: own, worth } = has(line.words);
-						const count = has(line.words, line.title).count + Number(quotes(line));
+						const titled = terms.length > 1 && has(line.title).count === terms.length;
+						const count = has(line.words, line.title).count + Number(quotes(line)) + Number(titled);
 						const name = has(line.name).count;
 						const { score } = sectionHas[guide][section];
 						const better =

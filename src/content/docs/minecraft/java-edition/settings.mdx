@@ -2,7 +2,7 @@
 title: Changing Server Settings
 description: Change your Minecraft server's difficulty, game mode, player limit, message of the day, game rules, world border and icon.
 summary: Change the difficulty, player limit, game rules and more
-words: keepinventory, mobgriefing, dodaylightcycle, sleep, disable nether, slots, configure, world border, server icon, server picture, logo
+words: keepinventory, mobgriefing, dodaylightcycle, sleep, disable nether, slots, configure, set spawn, world border, server icon, server picture, logo
 sidebar:
   order: 6
 ---
@@ -82,12 +82,22 @@ execute in minecraft:the_end run gamerule keep_inventory true
 | `allow_entering_nether_using_portals` | Players can go to the Nether. | `allowEnteringNetherUsingPortals` |
 | `locator_bar` | Players see which way the others are, on a bar at the bottom of the screen. | `locatorBar` |
 | `immediate_respawn` | Players respawn without the death screen. | `doImmediateRespawn` |
+| `respawn_radius` | How far from the spawn point, in blocks, players can appear. `0` puts them all on the same block. | `spawnRadius` |
 | `spawn_phantoms` | Phantoms come for players who haven't slept for three days. | `doInsomnia` |
 | `show_death_messages` | Deaths are announced in chat. | `showDeathMessages` |
 
 </Rows>
 
 Before Minecraft 1.21.9, PvP, command blocks and the Nether weren't game rules: they were set with `pvp`, `enable-command-block` and `allow-nether` in `server.properties`.
+
+## Setting the spawn point
+New players, and players who die with no bed to come back to, appear within 10 blocks of the world's spawn point. To change it, run `setworldspawn` on your server's **Console** page with the coordinates of the new spot. Press F3 in-game to see where you're standing, after `XYZ`.
+
+```
+setworldspawn 200 70 -300
+```
+
+In-game, an [operator](/minecraft/java-edition/operators/) can run `/setworldspawn` on the spot itself, without coordinates.
 
 ## Setting a world border
 A world takes up more of your server's disk wherever players go. A border stops that, as nobody gets past it.

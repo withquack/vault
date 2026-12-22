@@ -1,0 +1,55 @@
+---
+title: Starting a New World
+description: Start your Hytale server over in a new world, with a seed of your own if you like, and keep the old world to go back to.
+summary: Start over, and keep the old world to go back to
+words: reset the world, regenerate, wipe, delete world, seed, switch worlds
+sidebar:
+  order: 3.5
+---
+import { FileTree, Steps } from '@astrojs/starlight/components';
+
+Your Hytale server can start over in a new world whenever you like, and the old one stays on your server until you delete it. What players carry starts over with the world. Your whitelist, operators, bans, mods and settings stay as they are.
+
+## Making a new world
+<Steps>
+
+1. Stop your Hytale server.
+
+2. On QuackPlane's **Files** page, open the `Server` folder, and rename its `universe` folder to `universe-old`.
+
+3. Start your Hytale server. It makes the new world as it starts.
+
+</Steps>
+
+## Choosing the seed
+Your server picks a seed at random. To choose it yourself, do this before you start your server again:
+
+<Steps>
+
+1. In the `Server` folder, make a folder named `universe`, in that one named `worlds`, and in that one named `default`.
+
+2. In `default`, make a file named `config.json` with your seed in it, which is a number.
+
+   ```json title="Server/universe/worlds/default/config.json"
+   {
+     "Seed": 1234567890
+   }
+   ```
+
+   <FileTree>
+
+   - Server/
+     - **universe/**
+       - worlds/
+         - default/
+           - **config.json** with your seed
+     - universe-old/ your server's previous world
+
+   </FileTree>
+
+</Steps>
+
+Your server adds the rest of the file's settings itself.
+
+## Going back to the old world
+Stop your server, swap the two folders' names, and start it again. Delete `universe-old` once you're sure you don't need it anymore.
