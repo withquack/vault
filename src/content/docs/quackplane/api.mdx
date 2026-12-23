@@ -8,25 +8,25 @@ sidebar:
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../theme/Rows.astro';
 
-An API key lets your own code, such as a Discord bot or a script, do what you do in QuackPlane: start and stop your server, run commands on its console and take backups. The key acts as your account, so it can do everything you can, on every server you can open in QuackPlane.
+An API key lets your own code, such as a Discord bot or a script, do what you do in QuackPlane: start and stop your server, run commands on its console and take backups. It can do everything you can, on every server in your list. It can't change your email or password, or make more keys.
 
-## Creating an API key
+## Making an API key
 <Steps>
 
-1. In QuackPlane, select your name at the top right, then **Account**, then **API keys** at the top of the page.
+1. In QuackPlane, select your name at the top right, then **API keys**.
 
-2. Under **Description**, say what will use the key, such as `Discord bot`, so you can tell your keys apart later.
+2. Under **What it is for**, say what will use the key, such as `Discord bot`, so you can tell your keys apart later.
 
-3. If your code always runs from the same IP address, enter it under **Allowed IPs** and press Enter. The key then works only from there. Leave it empty to use the key from anywhere.
+3. If your code always runs from the same IP address, enter it under **Only from these IP addresses**. The key then works only from there. Leave it empty to use the key from anywhere.
 
-4. Select **Create**, and copy the key from the message that appears. It starts with `pacc_`, and QuackPlane shows it only this once.
+4. Select **Make key**, then **Copy the key**. It starts with `pacc_`, and QuackPlane shows it only this once.
 
 </Steps>
 
-To stop a key working, delete it from the list of your keys on the same page.
+To stop a key working, select **Delete** next to it on the same page, then **Delete it**.
 
 :::caution
-Whoever has your key can act as you, so keep it out of code you share, such as a public GitHub repository. If it gets out, delete it and create a new one.
+Whoever has your key can do all of that too, so keep it out of code you share, such as a public GitHub repository. If it gets out, delete it and make a new one.
 :::
 
 ## Sending a request
@@ -69,4 +69,4 @@ curl -H "Authorization: Bearer pacc_YourKey" \
   https://plane.quack.host/api/client/servers/1a2b3c4d/power
 ```
 
-QuackPlane lists every request it takes, such as for files and schedules, at `plane.quack.host/docs/api/client`, while you're logged in.
+QuackPlane lists every request a key can make, such as for files and schedules, at `plane.quack.host/docs/api/client`, while you're logged in.
