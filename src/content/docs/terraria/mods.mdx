@@ -13,7 +13,7 @@ Your Terraria server can run tModLoader, which loads mods from the Steam Worksho
 ## Turning tModLoader on
 On QuackPlane's **Settings** page, under **Software**, set **tModLoader** to **On**, select **Save**, and restart your server.
 
-tModLoader runs an older Terraria, 1.4.4.9, so it plays worlds of its own. Your other worlds stay as they are, and you play them again by turning tModLoader off.
+tModLoader runs an older Terraria, 1.4.4.9, and can't open a newer one's worlds, so it plays worlds of its own. Your other worlds stay as they are, and you play them again by turning tModLoader off.
 
 ## Adding mods
 <Steps>
@@ -44,13 +44,11 @@ A friend who joins without one of the mods is offered it by your server. They jo
 If a mod is missing from your server, its console says why as it starts, such as `Missing mod: SerousCommonLib required by MagicStorage`. Upload the one it needs, and restart your server.
 
 ## Bringing a modded world
-A world from your own tModLoader is two files, ending in `.wld` and `.twld`. Upload both to `saves/tModLoader/Worlds`, and follow [Uploading a World](/terraria/worlds/) from setting **World Name** on.
+A world from your own tModLoader is two files, ending in `.wld` and `.twld`. Upload both to `saves/tModLoader/Worlds`: without the second, everything from mods is gone from the world. Then follow [Uploading a World](/terraria/worlds/) from setting **World Name** on.
 
 ## Updating and removing mods
 To update a mod, upload its new `.tmod` file in place of the old one. To remove it, delete the file. Both take effect when your server restarts.
 
-When tModLoader itself updates, [update your server](/terraria/updating/) the same way as for Terraria.
+Removing a mod loses nothing in your world. Its blocks and items wait there as placeholders, such as **Unloaded Item**, and turn back into what they were if you add the mod again.
 
-:::caution
-A world played without a mod loses the blocks and items that came from it. Before you remove one, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
-:::
+When tModLoader itself updates, [update your server](/terraria/updating/) the same way as for Terraria.
