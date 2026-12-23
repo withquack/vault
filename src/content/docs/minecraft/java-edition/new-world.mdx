@@ -45,7 +45,7 @@ Its ores, fortresses, End cities and dragon come back as they first were, and th
 
 <Steps>
 
-1. Have everyone come back to the Overworld. A player who leaves the game in the Nether or the End comes back at the same spot, which may then be in midair or inside rock.
+1. Have everyone come back to the Overworld. Whoever leaves the game in the Nether or the End may come back in midair or inside rock.
 
 2. Stop your Minecraft server.
 
@@ -55,7 +55,9 @@ Its ores, fortresses, End cities and dragon come back as they first were, and th
 
 </Steps>
 
-On a Paper server, the [game rules](/minecraft/java-edition/settings/#changing-game-rules) and [border](/minecraft/java-edition/settings/#setting-a-world-border) you set there start over too, so set them again.
+The [border](/minecraft/java-edition/settings/#setting-a-world-border) you set there starts over too. On a Paper server, so do its [game rules](/minecraft/java-edition/settings/#changing-game-rules).
+
+A dimension that a mod or data pack adds starts over the same way. It's in `dimensions` too, in a folder with the mod's or pack's own name.
 
 Before Minecraft 26.1, the folders have other names.
 
@@ -64,6 +66,18 @@ Before Minecraft 26.1, the folders have other names.
 | | |
 | --- | --- |
 | Paper | `world_nether` and `world_the_end`, beside `world`. |
-| Fabric, NeoForge and Forge | `DIM-1` for the Nether and `DIM1` for the End, in `world`. The dragon stays dead: four end crystals on the exit portal bring it back. |
+| Fabric, NeoForge and Forge | `DIM-1` for the Nether and `DIM1` for the End, in `world`. |
 
 </Rows>
+
+On Fabric, NeoForge and Forge before 26.1, an End whose dragon was killed comes back without a dragon, and without the portal home. So keep its main island:
+
+<Steps>
+
+1. Before you delete `DIM1`, open `region` in it, and download `r.0.0.mca`, `r.0.-1.mca`, `r.-1.0.mca` and `r.-1.-1.mca`.
+
+2. Once it's deleted, make a new folder `DIM1`, with a folder `region` in it, and upload the four files there.
+
+</Steps>
+
+Four end crystals on the exit portal, one on each side, then bring the dragon back.
