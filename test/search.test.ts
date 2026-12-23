@@ -48,7 +48,7 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/data-packs#removing-a-data-pack': ['remove data pack', 'uninstall datapack'],
 	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load': [
-		'Failed to load datapacks', 'Missing metadata in pack file/x.zip',
+		'Failed to load datapacks', 'Missing metadata in pack file/x.zip', '[12:36:33] [main/WARN]: Missing data pack file/graves.zip', 'Missing data pack mod:terralith',
 		'Failed to get element ResourceKey[minecraft:worldgen/biome / a:b]; Failed to get element ResourceKey[minecraft:dimension_type / a:b]',
 		'Recoverable errors when loading section [-127, -4, -201]: (Unknown registry key in ResourceKey[minecraft:root / minecraft:worldgen/biome]: a:b -> using default)',
 	],
@@ -70,7 +70,7 @@ const among: Record<string, string[]> = {
 		"The server can't keep up, so the game goes at 78% of its speed.",
 		"The game is running, but can't keep up with the target tick rate",
 	],
-	'minecraft/java-edition/lag#making-land-beforehand': ['chunky', 'pregenerate world', 'pregen'],
+	'minecraft/java-edition/lag#making-land-beforehand': ['chunky', 'pregenerate world', 'pregen', 'make land', 'stop making land', 'generate chunks beforehand'],
 	'minecraft/java-edition/modpacks': ['mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack'],
 	'minecraft/java-edition/modpacks#updating-and-removing-the-pack': ['remove modpack', 'uninstall modpack'],
 	'minecraft/java-edition/mods': ['mods', 'server wont start after adding mod', 'mod mismatch'],
