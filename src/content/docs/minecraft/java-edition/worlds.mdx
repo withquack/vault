@@ -64,8 +64,11 @@ Your server's world can move to your computer, to keep or to play in singleplaye
    - **macOS**: `~/Library/Application Support/minecraft/saves`
    - **Linux**: `~/.minecraft/saves`
 
-4. In Minecraft, go to **Singleplayer**, and open the world with the Minecraft version your server runs, or a newer one.
+4. If your server runs Paper, put in place what it keeps elsewhere:
+
+   - **Minecraft 26.1 or newer**: in the world's folder, copy the files in `dimensions/minecraft/overworld/data/minecraft` to `data/minecraft`, and replace what's there already. Without them, the world doesn't open.
+   - **Before 26.1**: the Nether and the End have folders of their own. Download `world_nether` and `world_the_end` too, and move the `DIM-1` folder from the first and the `DIM1` folder from the second into the world's folder.
+
+5. In Minecraft, go to **Singleplayer**, and open the world with the Minecraft version your server runs, or a newer one.
 
 </Steps>
-
-On a Paper server before Minecraft 26.1, the Nether and the End are in folders of their own. Download `world_nether` and `world_the_end` too, and move the `DIM-1` folder from the first and the `DIM1` folder from the second into the world's folder.

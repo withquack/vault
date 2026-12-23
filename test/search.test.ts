@@ -135,6 +135,7 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/worlds#downloading-your-servers-world': [
 		'download world', 'download my world', 'download server world', 'move server world to singleplayer', 'saves folder',
+		'server world wont open in singleplayer',
 	],
 	'minecraft/bedrock-edition/addons': [
 		'add on pack', 'mc addon', 'mc pack', 'behaviour pack', 'resource pack', 'texture pack', 'texturepack',
