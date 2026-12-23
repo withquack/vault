@@ -140,8 +140,7 @@ const among: Record<string, string[]> = {
 	'minecraft/bedrock-edition/addons': [
 		'add on pack', 'mc addon', 'mc pack', 'behaviour pack', 'resource pack', 'texture pack', 'texturepack',
 	],
-	'minecraft/bedrock-edition/addons#updating-an-add-on': ['update addon'],
-	'minecraft/bedrock-edition/addons#removing-an-add-on': ['remove addon', 'uninstall addon', 'delete add-on'],
+	'minecraft/bedrock-edition/addons#updating-and-removing-add-ons': ['update addon', 'remove addon', 'uninstall addon', 'delete add-on'],
 	'minecraft/bedrock-edition/addons#when-an-add-on-doesnt-work': [
 		'addon not working', 'addons dont work', 'beta apis', 'content log', 'min_engine_version', 'Pack Stack - None',
 	],

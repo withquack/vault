@@ -87,25 +87,26 @@ Many add-ons need experimental features turned on, which your Minecraft server c
 
 To make every player download your resource packs when they join, set `texturepack-required=true` in `server.properties`.
 
-## Updating an add-on
+## Updating and removing add-ons
+:::caution
+An add-on's items are gone for good once your server has run without it, from chests too, even if you add it again. The same goes for an update that doesn't load, such as one for a newer version of Minecraft. Take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+:::
+
+To update an add-on:
+
 <Steps>
 
 1. Stop your Minecraft server.
 
 2. On the **Files** page, delete the pack's folder, and drag the new version's folder onto the page in its place.
 
-3. In the folder of the world your server plays, open `world_behavior_packs.json`, or `world_resource_packs.json` for a resource pack, and change the pack's `version` to the one in its new `manifest.json`.
+3. In the folder of the world your server plays, open `world_behavior_packs.json`, or `world_resource_packs.json` for a resource pack, and change the pack's `version` to the one in its new `manifest.json`. The pack doesn't load until the two match.
 
 4. Start your Minecraft server.
 
 </Steps>
 
-## Removing an add-on
-:::caution
-The add-on's items are gone for good once your server has run without it, from chests too, even if you add it again. Take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
-:::
-
-Stop your server, delete the add-on's folders in `behavior_packs` and `resource_packs` on the **Files** page, and start it again. Its blocks and creatures are gone from the world too, and come back only if you add it again.
+To remove an add-on, stop your server, delete its folders in `behavior_packs` and `resource_packs` on the **Files** page, and start it again. Its blocks and creatures are gone from the world too, and come back only if you add it again.
 
 ## When an add-on doesn't work
 To see what's wrong, stop your server, set `content-log-console-output-enabled=true` in `server.properties`, and start it again. Its **Console** page then says so as it starts.
