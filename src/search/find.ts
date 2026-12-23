@@ -120,6 +120,10 @@ const always = (message: string) =>
 		.map(spoken)
 		.reduce((longest, part) => (part.length > longest.length ? part : longest));
 
+/** What a game says, quoted in a sentence, as “Could not load plugin” is. Fewer than four words may be a mere name. */
+const quotedIn = (text: string) =>
+	[...text.matchAll(/“([^”]+)”/g)].map(([, said]) => said).filter((said) => (said.match(written) ?? []).length > 3);
+
 const boost = { title: 6, titlePairs: 6, words: 5, wordPairs: 5, game: 3, heading: 3, summary: 2, text: 1, code: 0.5 };
 
 export function searcher(guides: Guide[]) {
@@ -145,7 +149,7 @@ export function searcher(guides: Guide[]) {
 			const title = wordsOf(heading);
 			return passages.map((passage): Line => ({
 				all: spoken(passage),
-				messages: passage.split('\n').slice(0, -1).map(always),
+				messages: [...passage.split('\n').slice(0, -1), ...quotedIn(passage)].map(always),
 				words: wordsOf(passage),
 				title,
 				name: wordsOf(/^\D+(?=\t)/.exec(passage)?.[0] ?? ''),

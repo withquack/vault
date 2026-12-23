@@ -21,9 +21,10 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends': [
 		'bedrock friends', 'bedrockfriends', 'cross play', 'mcpe', 'fwhitelist', 'whitelist bedrock player',
 	],
-	'minecraft/java-edition/bedrock-friends#when-the-console-cant-find-a-friend': [
-		'We were unable to find any existing account with the given username. Try it again later if the account was just created',
+	'minecraft/java-edition/bedrock-friends#when-your-server-doesnt-know-a-friend': [
+		"The server doesn't know Quack Nobody9 yet. Turn the whitelist off until they have joined once, then tick Whitelist in their row.",
 	],
+	'minecraft/java-edition/bedrock-friends#when-a-friend-cant-join': ["Phones and tablets can't join Goose Island right now"],
 	'minecraft/java-edition/crashes': [
 		'crash', 'server crashed', 'server keeps crashing', 'mods crash', 'crash loop', "server won't start", 'server not starting',
 		'keeps restarting', 'crash report', 'exit code 137',
