@@ -2,7 +2,7 @@
 title: Starting a New World
 description: Start your Terraria server over in a new world, with the size, difficulty and seed you choose, and keep the old world to go back to.
 summary: Start over, and keep the old world to go back to
-words: create world, reset the world, regenerate, wipe, delete world, seed, size, difficulty, expert, master, journey, switch worlds
+words: create world, reset the world, regenerate, wipe, delete world, seed, size, difficulty, expert, master, journey, switch worlds, special seed, secret seed, drunk world, not the bees, get fixed boi, zenith, corruption, crimson
 sidebar:
   order: 4
 ---
@@ -28,11 +28,27 @@ Your Terraria server plays one world at a time, and can start over in a new one 
 | --- | --- |
 | **World Size** | `1` is small, `2` medium and `3` large. |
 | **Difficulty** | `0` is Classic, `1` Expert and `2` Master. `3` is Journey, which only characters made for Journey can join. |
-| **World Seed** | A seed of up to 20 characters. Left empty, it's random. |
+| **World Seed** | A seed of up to 20 characters, or a special one, such as `for the worthy`. Left empty, it's random. |
 
 </Rows>
 
 These only count when a world is made. Changing them later does nothing to it.
+
+## Choosing Corruption or Crimson
+Terraria picks one of the two at random, unless the seed says which. For that, enter **World Seed** in four parts with a dot between them, such as `1.1.2.goose`:
+
+<Rows>
+
+| Part | |
+| --- | --- |
+| First | The world's size: `1` is small, `2` medium and `3` large. |
+| Second | Its difficulty: `1` is Classic, `2` Expert, `3` Master and `4` Journey. |
+| Third | Its evil: `1` is Corruption and `2` Crimson. |
+| Fourth | Any seed of up to 14 characters. |
+
+</Rows>
+
+The size and difficulty in it count over **World Size** and **Difficulty**, as they do in a seed you've copied from Terraria. With [tModLoader](/terraria/mods/) on, you can't choose the evil.
 
 ## Going back to the old world
 Set **World Name** to the old world's name again, which is `world` for the one your server started with. Select **Save**, and restart your server.

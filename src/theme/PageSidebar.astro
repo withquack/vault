@@ -5,8 +5,11 @@
  * the wide-screen version is used. (Starlight also has a bar that sticks
  * under the navbar on narrow screens. On a phone that bar costs a line of
  * every screenful to save a short scroll, so it is left out.)
+ * A guide without sections has no list, as it would hold only itself.
  */
 import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+
+const { toc } = Astro.locals.starlightRoute;
 ---
 
-{Astro.locals.starlightRoute.toc && <TableOfContents />}
+{toc && toc.items.length > 1 && <TableOfContents />}
