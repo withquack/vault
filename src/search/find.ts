@@ -43,11 +43,11 @@ const asked = new Set(
 );
 
 /** What readers may call a thing, whatever the guide, and the guides do. What one guide is called is in its `words:`. */
-const theirs = { laggy: 'lag', people: 'friends', reboot: 'restart', uninstall: 'remove' };
+const theirs = { people: 'friends', reboot: 'restart', uninstall: 'remove' };
 
 /**
- * "crashed" and "crash", "mods" and "mod", "settings" and "set" are one word each. A mode is not a mod. No pattern here
- * looks back (?<=), as Safari before 16.4, an iPad on iPadOS 15, runs nothing of a script with one.
+ * "crashed" and "crash", "mods" and "mod", "settings" and "set", "laggy" and "lag" are one word each. A mode is not a
+ * mod. No pattern here looks back (?<=), as Safari before 16.4, an iPad on iPadOS 15, runs nothing of a script with one.
  */
 const stem = (word: string) => {
 	// "adding" without its ending is "ad", so "add" is too, and "app" is as "apps".
@@ -55,6 +55,7 @@ const stem = (word: string) => {
 	if (/^modes?$/.test(word)) return 'mode';
 	const base = word
 		.replace(/ies$/, 'y')
+		.replace(/ggy$/, 'g')
 		.replace(/([^su])s$/, '$1')
 		.replace(/(\w{3})(?:ing|ed|er|or)$/, '$1');
 	return base.replace(/([b-df-hj-np-tv-z])\1$/, '$1').replace(/e$/, '');
@@ -252,7 +253,8 @@ export function searcher(guides: Guide[]) {
 			})
 			.filter(({ score }) => score > 0);
 		// Guides of one name, each for its game, that have the same of what was asked: how long each is says which has
-		// the higher score, and nothing of which is meant. One that fits less than half as well as another is no equal.
+		// the higher score, and nothing of which is meant. One that fits less than half as well as another is no equal, but
+		// where both quote it.
 		for (const hit of ranked) {
 			const alike = ranked.filter(
 				({ guide, weight }) =>
@@ -261,7 +263,7 @@ export function searcher(guides: Guide[]) {
 					weight === hit.weight
 			);
 			const best = Math.max(...alike.map(({ score }) => score));
-			if (hit.score > best / 2) hit.score = best;
+			if (hit.score > best / 2 || hit.weight === 100) hit.score = best;
 		}
 		ranked.sort((a, b) => Number(b.home) - Number(a.home) || b.score - a.score);
 		const close = !ranked.some(({ guide, quoted }) => quoted || guideHas[guide].terms.size === terms.length);

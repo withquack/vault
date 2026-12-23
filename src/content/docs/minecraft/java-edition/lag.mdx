@@ -1,0 +1,109 @@
+---
+title: Fixing a Laggy Server
+description: Find out what slows your Minecraft server down, whether it's a plugin, a mod, a crowded farm or players exploring, and make it keep up.
+summary: Find out what slows your server down, and make it keep up
+words: lag, lagging, lag spikes, slow, tps, mspt, ticks per second, block lag, rubberbanding, freezing, stutter, high ping, fps, overloaded, optimize, performance, spark, Chunky, Lithium, pregenerate, chunk generation, chunks not loading, chunks loading slowly
+sidebar:
+  order: 12
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A Minecraft server moves its world on 20 times a second. When it has too much to do for that, everyone on it feels it at once: broken blocks come back, mobs freeze and chests open late.
+
+## Checking your server
+While it lags, run `tick query` on QuackPlane's **Console** page.
+
+<Rows>
+
+| The console says | |
+| --- | --- |
+| The game is running, but can't keep up with the target tick rate | Your server has too much to do. [Find what takes its time](#finding-what-takes-the-time). |
+| Can't keep up! Is the server overloaded? Running …ms or … ticks behind | Your world stood still for that long. Right after a start, that's normal. While players explore, it's the new land: [make it beforehand](#making-land-beforehand). Otherwise, [find what takes the time](#finding-what-takes-the-time). |
+| The game is running normally | Your server keeps up. If land comes late as players explore, [make it beforehand](#making-land-beforehand). If only one player lags, [it's on their side](#when-only-one-player-lags). |
+
+</Rows>
+
+Before Minecraft 1.20.3 there's no `tick query`. There, [spark's report](#finding-what-takes-the-time) says it, under **TPS**: 20 is full speed.
+
+## Finding what takes the time
+**spark** measures your server as it runs. Paper has had it built in since 1.21. For an older one, download it for **Bukkit** from [spark's site](https://spark.lucko.me/download), and [upload it](/minecraft/java-edition/plugins/#adding-a-plugin-from-elsewhere). On Fabric, NeoForge or Forge, [add it](/minecraft/java-edition/mods/#adding-a-mod) on the **Mods** page. Then wait until your server lags again.
+
+<Steps>
+
+1. On the **Console** page, run `spark profiler stop`. It puts a report on your server's last hour on spark's own website, with your plugins or mods and your settings. Anyone who has its link can see it for 90 days.
+
+2. Open the link the console shows.
+
+3. Under **Profiler**, drag across the part of the graph where your server lagged, which is where **TPS** is under 20.
+
+4. Under the graph, select **Plugins** or **Mods**. Each has the share of your server's time it takes, in percent. If neither is there, yours take none.
+
+5. Under **Metadata**, select **World**. It counts your mobs, and **Busiest Regions** says where the most are: 16 times its x and z are the coordinates in-game.
+
+</Steps>
+
+<Rows>
+
+| The report shows | |
+| --- | --- |
+| A plugin or mod that takes far more than the others | Update it. If that doesn't help, turn it off, or find another that does the same. A world played without a mod loses the blocks and items that came from it. |
+| Hundreds of one mob | Keep fewer of them in one place. In our tests, 150 cows in a pen took next to none of a server's time, and 400 took a quarter of it. |
+| Neither | The game itself takes the time. On Fabric, NeoForge or Forge, [give it less to do](#giving-the-game-less-to-do). |
+
+</Rows>
+
+## Giving the game less to do
+These help on Fabric, NeoForge and Forge. On Paper, neither a shorter `simulation-distance` nor half as many monsters made a difference in our tests.
+
+<Rows>
+
+| | |
+| --- | --- |
+| Add Lithium | On Fabric or NeoForge, [from the **Mods** page](/minecraft/java-edition/mods/#adding-a-mod). It does the same work in less time, and players don't need it. In our tests, 200 villagers took a third of the time they did without it, and 400 cows as much as before. |
+| Lower `simulation-distance` to `5` | In [`server.properties`](/minecraft/java-edition/settings/#changing-serverproperties). Crops, mobs and machines more than 5 chunks from any player then stand still. With five players in different places, that was a third less work in our tests. |
+
+</Rows>
+
+A bigger size gives your server more memory, not more speed. It helps when the console says [`OutOfMemoryError`](/minecraft/java-edition/crashes/#finding-whats-wrong).
+
+## Making land beforehand
+Land is made when a player first comes near it, and that's the hardest work your server does. Someone flying with elytra gets there before it's done. **Chunky** makes it before anyone comes, which is called pre-generating the world.
+
+<Steps>
+
+1. On QuackPlane's **Plugins** or **Mods** page, add **Chunky**, then select **Restart now**.
+
+2. On the **Console** page, say how far the land should go from the middle of the world, in blocks:
+
+   ```
+   chunky radius 1000
+   ```
+
+   If your world has a [border](/minecraft/java-edition/settings/#setting-a-world-border), run `chunky worldborder` instead, and it goes as far as that.
+
+3. Start it. Players can stay on, or everyone can leave: it goes on by itself.
+
+   ```
+   chunky start
+   ```
+
+4. Wait until the console says "Task finished". Until then, it says how long is left, after "ETA".
+
+</Steps>
+
+A radius of 1,000 takes about ten minutes, and 200 MiB of your server's storage. One of 5,000 takes about four hours, and 4.5 GiB. If your server restarts before it's done, run `chunky continue`.
+
+Further out, land is still made as players come. There, a lower `view-distance` in [`server.properties`](/minecraft/java-edition/settings/#changing-serverproperties) helps: at `5`, each player needs half as much of it as at `10`.
+
+## When only one player lags
+In Minecraft, they hold Tab, and look at the bars beside their own name.
+
+<Rows>
+
+| | |
+| --- | --- |
+| Four or five bars | Their connection is fine, and their own computer can't draw the game fast enough. In Minecraft's **Video Settings**, they lower **Render Distance**. |
+| Three or fewer | Their connection is slow or unsteady. A cable instead of Wi-Fi often helps. |
+
+</Rows>

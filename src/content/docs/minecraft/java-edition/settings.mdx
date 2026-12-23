@@ -2,7 +2,7 @@
 title: Changing Server Settings
 description: Change your Minecraft server's difficulty, game mode, player limit, message of the day, game rules, world border and icon.
 summary: Change the difficulty, player limit, game rules and more
-words: keepinventory, mobgriefing, dodaylightcycle, sleep, disable nether, slots, configure, set spawn, world border, server icon, server picture, logo
+words: keepinventory, mobgriefing, dodaylightcycle, sleep, disable nether, render distance, slots, configure, set spawn, world border, server icon, server picture, logo
 sidebar:
   order: 6
 ---
@@ -40,7 +40,7 @@ QuackPlane sets `server-ip`, `server-port` and the query settings each time your
 | `gamemode` | The game mode new players start in: `survival`, `creative`, `adventure` or `spectator`. |
 | `force-gamemode` | With `true`, every player is put in that game mode each time they join. |
 | `hardcore` | With `true`, players who die can only watch from then on. It counts for [new worlds](/minecraft/java-edition/new-world/), not for one your server has already. |
-| `view-distance` | How far players can see, in chunks of 16 blocks. |
+| `view-distance` | The furthest players can see, in chunks of 16 blocks, even if their own render distance is longer. |
 | `simulation-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. |
 | `player-idle-timeout` | Minutes a player can stand still (AFK) before they're kicked. `0` never kicks. |
 | `allow-flight` | With `true`, players who fly in survival aren't kicked. Mods and plugins that let players fly need it. |
@@ -48,7 +48,7 @@ QuackPlane sets `server-ip`, `server-port` and the query settings each time your
 
 </Rows>
 
-If your server lags, lower `view-distance` and `simulation-distance` first.
+If your server lags, see [Fixing a Laggy Server](/minecraft/java-edition/lag/).
 
 ## Changing game rules
 Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an [operator](/minecraft/java-edition/operators/) puts a `/` in front.
