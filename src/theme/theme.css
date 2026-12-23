@@ -309,8 +309,10 @@ body {
 	--sl-anchor-icon-size: 0.66em;
 }
 
+/* It is wide enough to press, which is more than that room: it gives the rest back, or it would go to a line of its own. */
 .sl-markdown-content .sl-anchor-link {
 	min-width: 1.5rem;
+	margin-inline-end: calc(var(--sl-anchor-icon-size) - 1.5rem);
 	color: var(--qv-text-3);
 	text-decoration: none;
 }
