@@ -50,6 +50,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load': [
 		'Failed to load datapacks', 'Missing metadata in pack file/x.zip',
 		'Failed to get element ResourceKey[minecraft:worldgen/biome / a:b]; Failed to get element ResourceKey[minecraft:dimension_type / a:b]',
+		'Recoverable errors when loading section [-127, -4, -201]: (Unknown registry key in ResourceKey[minecraft:root / minecraft:worldgen/biome]: a:b -> using default)',
 	],
 	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load or minecraft/java-edition/crashes#when-quackplane-cant-tell-why': [
 		'java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Overworld settings missing',
