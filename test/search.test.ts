@@ -237,6 +237,7 @@ const anywhere: Record<string, string[]> = {
 	],
 	'minecraft/bedrock-edition/allowlist': ['allowlist', 'allow list'],
 	'minecraft/bedrock-edition/consoles': ['ps5', 'xbox', 'switch', 'BedrockConnect', '26.70'],
+	'minecraft/bedrock-edition/operators#letting-operators-use-cheats': ['achievements', 'achievements disabled'],
 	'minecraft/bedrock-edition/inviting': [
 		'port 19132', 'unable to connect to world', "You're not invited to play on this server", 'Wow this server is popular',
 	],
