@@ -2,7 +2,7 @@
 title: Fixing a Crashed Server
 description: Find out why your Minecraft server crashed or won't start, and put it right, whether it's a mod, the memory or the world.
 summary: Find out why your server crashed or won't start, and put it right
-words: keeps crashing, crash loop, keeps restarting, crash report, exit code, won't start, server won't start, stuck on starting, server down, corrupted world, watchdog, ram, memory, more memory, more ram, change size
+words: keeps crashing, crash loop, keeps restarting, crash report, exit code, won't start, server won't start, stuck on starting, server down, server offline, server stopped, server restarted, corrupted world, watchdog, ram, memory, more memory, more ram, storage, disk space, change size, upgrade plan
 says:
   - Incompatible mods found!
   - Some of your mods are incompatible with the game or each other!
@@ -25,7 +25,7 @@ import Rows from '../../../../theme/Rows.astro';
 
 If your server won't start, or crashed and stays down, the end of its log on QuackPlane's **Console** page says why. The button under the log puts it right, or leads to where you can.
 
-QuackPlane starts a crashed server again by itself, unless it crashes again within five minutes. If yours runs again, [its log from before](#when-quackplane-cant-tell-why) says why it crashed.
+QuackPlane restarts a crashed server by itself, unless it crashes again within five minutes. Once yours runs again, the **Console** page still says why it crashed, until you restart or stop it.
 
 :::caution
 A world played without a mod loses the blocks and items that came from it. Before you turn off one your world was built with, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
@@ -38,7 +38,7 @@ A world played without a mod loses the blocks and items that came from it. Befor
 | --- | --- |
 | The server ran out of memory<br />java.lang.OutOfMemoryError | It's mostly plugins or mods that fill it, so turn off those you can do without. With many players, lower `view-distance` to `5` in [`server.properties`](/minecraft/java-edition/settings/#changing-serverproperties): in our tests, each player then took 25 MiB instead of 60. If it still runs out, get more. |
 | The server ran out of threads<br />unable to create native thread | A plugin or mod keeps starting new ones. Update yours. If it happens again, turn off the one you added last. |
-| The server's storage is full<br />Its storage is full, … so it can't start | Make space: [delete a world](/minecraft/java-edition/new-world/#deleting-a-world) you no longer play, or get more. |
+| The server's storage is full<br />Its storage is full, … so it can't start | The **Files** page says what takes the most space. [Delete a world](/minecraft/java-edition/new-world/#deleting-a-world) you no longer play, or get more. |
 
 </Rows>
 

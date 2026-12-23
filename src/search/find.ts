@@ -37,7 +37,7 @@ export interface Found {
 
 /** Words that say how something is asked, not what: "won't start" and "doesn't start" are one thing. */
 const asked = new Set(
-	'a after an and are as at be but by can cant disable disabled do does doesnt dont enable enabled for from get gets getting how i if in into is isnt it its me mine my no not of on or so that the their them then there these they this to someone somebody want was we what when where which who why will with wont would you your'.split(
+	'a after am an and are as at be been but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled for from get gets getting had has have help how i if im in into is isnt it its me mine more my need no not of on or please randomly so somebody someone suddenly that the their them then there these they this to want was we what whats when where which who why will with wont would you your'.split(
 		' '
 	)
 );

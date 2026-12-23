@@ -27,13 +27,13 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends#when-a-friend-cant-join': ["Phones and tablets can't join Goose Island right now"],
 	'minecraft/java-edition/crashes': [
 		'crash', 'server crashed', 'server keeps crashing', 'mods crash', 'crash loop', "server won't start", "won't start", 'server not starting', 'stuck on starting',
-		'keeps restarting', 'crash report', 'exit code 137', 'corrupted world', 'Incompatible mods found!',
+		'keeps restarting', 'server restarted', 'server randomly restarts', 'server offline', 'crash report', 'exit code 137', 'corrupted world', 'Incompatible mods found!',
 		'The server crashed at 04:03:22, and is started again', 'It crashed again at 04:03:30, so it stays down',
 		"Could not execute entrypoint stage 'main' due to errors, provided by 'geeseclient' at 'geese.Client'!",
 		'Mod geesemissing requires curios 5.3 or above',
 	],
 	'minecraft/java-edition/crashes#when-memory-or-storage-runs-out': [
-		'out of memory', 'disk full', 'storage full', 'memory', 'more memory', 'change size', 'java.lang.OutOfMemoryError: Java heap space',
+		'out of memory', 'disk full', 'disk space', 'out of disk space', 'storage full', 'memory', 'more memory', 'change size', 'java.lang.OutOfMemoryError: Java heap space',
 		'The server ran out of memory, all 4 GiB of it, at 04:03:22, and is started again',
 		"The server's storage is full, 20 of 20 GiB, so it was stopped at 04:17:39",
 	],
@@ -60,6 +60,7 @@ const among: Record<string, string[]> = {
 		"can't connect", 'how do i add friends', 'own domain', 'invite link', 'join link', 'ip address', 'server address',
 		'child account', 'add people', "people can't join",
 	],
+	'minecraft/java-edition/inviting#when-minecraft-wont-let-them-in': ['server full'],
 	'minecraft/java-edition/inviting or minecraft/java-edition/bedrock-friends': ["my friend can't join my server"],
 	'minecraft/java-edition/lag': [
 		'lag', 'laggy', 'server lagging', 'lag spikes', 'my server is slow', 'fix lag', 'block lag', 'rubber banding', 'tps', 'low tps',
@@ -99,7 +100,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voicechat', 'simple voice chat'],
 	'minecraft/java-edition/resource-pack': ['resource pack', 'resourcepack', 'texturepack', 'resource pack not loading', 'update resource pack'],
 	'minecraft/java-edition/settings': [
-		'serversettings', 'difficulty', 'dificulty', 'max players', 'motd', 'render distance',
+		'serversettings', 'difficulty', 'dificulty', 'max players', 'more players', 'motd', 'render distance',
 		'game mode', 'change game mode', 'creative mode', 'survival mode', 'peaceful mode', 'hardcore', 'hardcore mode',
 		'gamerules', 'game rules', 'keep inventory', 'keepInventory', 'how to keep items when you die', 'mob griefing',
 		'creeper', 'stop creepers blowing up', 'sleep one player', 'command blocks', 'allow flight', 'flying kicked',
@@ -155,7 +156,7 @@ const among: Record<string, string[]> = {
 	'minecraft/bedrock-edition/new-world': ['new world', 'new seed', 'realistic seed', 'lost world', 'world gone'],
 	'minecraft/bedrock-edition/operators': ['moderator', 'cheats', 'teleport'],
 	'minecraft/bedrock-edition/settings': [
-		'player limit', 'game mode', 'creative mode', 'daylight cycle', 'coordinates', 'phantoms', 'slots', 'laggy',
+		'player limit', 'more players', 'game mode', 'creative mode', 'daylight cycle', 'coordinates', 'phantoms', 'slots', 'laggy',
 	],
 	'minecraft/bedrock-edition/settings#setting-the-spawn-point': ['set spawn', 'spawn point'],
 	'minecraft/bedrock-edition/updating': ['latest version', 'server version', 'update server', '26.71'],
@@ -210,31 +211,34 @@ const anywhere: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/bedrock-friends or minecraft/bedrock-edition/consoles': ['xbox friends on java server'],
 	'minecraft/java-edition/crashes': [
-		'crash', 'server crashed', 'crash report', 'incompatible mods', 'Incompatible mods found!', "won't start", "server doesn't start", 'memory',
+		'crash', 'server crashed', 'crash report', 'incompatible mods', 'Incompatible mods found!', "won't start", "server doesn't start", "server didn't start", 'memory',
+		'why did my server restart', 'server offline', 'upgrade plan', 'help server crashed',
 	],
+	'minecraft/java-edition/crashes#when-memory-or-storage-runs-out': ['disk space', 'more storage', 'need more memory'],
 	'minecraft/java-edition/data-packs': ['data pack', 'data packs', 'datapack', 'vanilla tweaks'],
 	'minecraft/java-edition/inviting': [
-		'invite friends', 'custom domain', "can't join", "can't connect", 'connection lost', 'disconnected', 'connection refused',
+		'invite friends', 'custom domain', "can't join", 'my friends cannot join', "can't connect", 'i cannot connect', 'connection lost', 'disconnected', 'connection refused',
 		'connection timed out', 'outdated client', 'unknown host', 'invalid session', 'you are not white-listed', 'Connection refused: no further information',
 		'Failed to verify username!', 'The server is full!', 'You are banned from this server',
 	],
 	'minecraft/java-edition/modpacks': ['modpack', 'modpacks', 'mod pack', 'mrpack', 'cobblemon', 'neoforge modpack'],
 	'minecraft/java-edition/mods': [
-		'mods', 'install mods', 'java mods', 'mods 1.20.1', 'modded', 'fabric api',
+		'mods', 'more mods', 'need help with mods', 'install mods', 'java mods', 'mods 1.20.1', 'modded', 'fabric api',
 		'Internal Exception: io.netty.handler.codec.DecoderException',
 	],
 	'minecraft/java-edition/mods or minecraft/java-edition/plugins or minecraft/java-edition/modpacks': ['modrinth'],
 	'minecraft/java-edition/mods or minecraft/java-edition/software': ['forge', 'neoforge'],
 	'minecraft/java-edition/new-world': ['new world', 'create world', 'create a new world', 'change map', 'seed', 'superflat', 'amplified', 'lost world'],
 	'minecraft/java-edition/new-world or terraria/new-world': ['world seed'],
-	'minecraft/java-edition/operators': ['deop'],
+	'minecraft/java-edition/lag': ['im lagging'],
+	'minecraft/java-edition/operators': ['deop', 'am i op'],
 	'minecraft/java-edition/operators or valheim/admins': ['admin', 'how to become admin'],
 	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'votifier', 'worldedit', 'essentials'],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voice chat'],
 	'minecraft/java-edition/resource-pack': ['resourcepack', "Server resource pack couldn't be applied"],
 	'minecraft/java-edition/resource-pack or minecraft/bedrock-edition/addons': ['texture pack', 'texturepacks'],
 	'minecraft/java-edition/settings': [
-		'server settings', 'game mode', 'keep inventory', 'keep_inventory', 'keepinventory', 'server icon', 'server-icon.png',
+		'server settings', 'more players', 'game mode', 'keep inventory', 'keep_inventory', 'keepinventory', 'server icon', 'server-icon.png',
 	],
 	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['spawn protection'],
 	'minecraft/java-edition/software': ['paper to fabric', 'install forge', 'fabric server', 'vanilla server', 'server jar', 'papermc'],
@@ -244,7 +248,7 @@ const anywhere: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/whitelist': ['whitelist', 'white list', 'ban', 'kick', 'pardon', 'online-mode', 'online mode', 'cracked', 'password', 'private server'],
 	'minecraft/java-edition/worlds': ['upload world', 'singleplayer', 'download world'],
-	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['ftp'],
+	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['ftp', 'sftp', 'filezilla', 'winscp', 'world too big'],
 	'minecraft/java-edition/worlds or minecraft/java-edition/new-world or minecraft/java-edition/settings': ['nether'],
 	'minecraft/bedrock-edition/addons': [
 		'addon', 'addons', 'add-ons', 'add ons', 'mcpack', 'behavior pack', 'manifest.json', 'experimental features',
@@ -286,7 +290,7 @@ const anywhere: Record<string, string[]> = {
 };
 
 /** What no guide is about: better nothing than whatever starts alike. */
-const nowhere = ['asdfgh', 'filezilla', 'invoice', 'mysql', 'refund', 'roblox', 'shcematic', 'vpn', 'wordpress'];
+const nowhere = ['asdfgh', 'invoice', 'mysql', 'refund', 'roblox', 'shcematic', 'vpn', 'wordpress'];
 
 /** Each search whose first result is another guide than one of those it should be, and what it is. */
 const astray = (searches: Record<string, string[]>, from: (guide: string) => string) =>
