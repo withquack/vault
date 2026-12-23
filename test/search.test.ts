@@ -145,7 +145,11 @@ const among: Record<string, string[]> = {
 	'minecraft/bedrock-edition/addons#when-an-add-on-doesnt-work': [
 		'addon not working', 'addons dont work', 'beta apis', 'content log', 'min_engine_version', 'Pack Stack - None',
 	],
-	'minecraft/bedrock-edition/allowlist': ['allow list', 'whitelist', 'ban', 'unban', 'password'],
+	'minecraft/bedrock-edition/allowlist': ['allow list', 'whitelist', 'ban', 'unban', 'password', 'offline mode'],
+	'minecraft/bedrock-edition/allowlist#turning-the-allowlist-on-or-off': [
+		"won't start", 'server not starting', 'online-mode',
+		'Using an allowlist without online authentication can be dangerous and is not allowed.',
+	],
 	'minecraft/bedrock-edition/consoles': ['play station', 'x box', 'nintendo switch'],
 	'minecraft/bedrock-edition/inviting': ['phone', 'port', 'cant connect', 'child account', 'java players', 'can java players join'],
 	'minecraft/bedrock-edition/new-world': ['new world', 'new seed', 'realistic seed', 'lost world', 'world gone'],
@@ -238,7 +242,7 @@ const anywhere: Record<string, string[]> = {
 		'26.4', '1.20.1', 'update to 26.4', 'change version to 1.21.4', 'downgrade', 'downgrade to 1.20.4', 'java version',
 		'java 21', 'UnsupportedClassVersionError',
 	],
-	'minecraft/java-edition/whitelist': ['whitelist', 'white list', 'ban', 'kick', 'pardon', 'online-mode', 'cracked', 'password', 'private server'],
+	'minecraft/java-edition/whitelist': ['whitelist', 'white list', 'ban', 'kick', 'pardon', 'online-mode', 'online mode', 'cracked', 'password', 'private server'],
 	'minecraft/java-edition/worlds': ['upload world', 'singleplayer', 'download world'],
 	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['ftp'],
 	'minecraft/java-edition/worlds or minecraft/java-edition/new-world or minecraft/java-edition/settings': ['nether'],

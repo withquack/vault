@@ -239,8 +239,8 @@ export function searcher(guides: Guide[]) {
 		}
 
 		const phrase = spoken(query);
-		const inOne = spoken(two.join(' '));
-		const name = meantBy(query);
+		// What was typed as it may stand among what a guide is called: in its own words, or two as the one they make.
+		const names = [meantBy(query), ...(two.length ? [spoken(two.join(' '))] : [])];
 		const denied = deniedIn(query);
 		// Most of what was asked, by worth; or, where no guide has that, what comes closest.
 		const most = Math.max(...guideHas.map(({ worth }) => worth)) >= total * 0.6 ? 0.6 : 0.4;
@@ -249,8 +249,7 @@ export function searcher(guides: Guide[]) {
 		const ranked = guideHas
 			.map(({ score, worth, named }, guide) => {
 				const quoted = lines[guide].flat().some(quotes);
-				const together =
-					quoted || (typed.length > 1 && [name, inOne].some((said) => called[guide].includes(said)));
+				const together = quoted || (typed.length > 1 && names.some((name) => called[guide].includes(name)));
 				// Four words in a row, or a whole message, are no accident.
 				const weight = quoted && (typed.length > 3 || lines[guide].flat().some(answers)) ? 100 : together ? 3 : 1;
 				return {
@@ -258,7 +257,7 @@ export function searcher(guides: Guide[]) {
 					weight,
 					score: worth < total * most && !quoted ? 0 : score * (worth / total) ** 2 * weight,
 					named: named.size === terms.length,
-					calledSo: called[guide].split('|').includes(name),
+					calledSo: called[guide].split('|').some((said) => names.includes(said)),
 					home: here !== '' && guides[guide].url.startsWith(here),
 					quoted,
 				};
@@ -277,7 +276,7 @@ export function searcher(guides: Guide[]) {
 			const best = Math.max(...alike.map(({ score }) => score));
 			if (hit.score > best / 2 || hit.weight === 100) hit.score = best;
 		}
-		// So is what fits best in each game of what is called just what was typed, as "password" and "lost world" are.
+		// Each game's best guide of those called just what was typed, as "password" or "lost world", is as good as the others'.
 		const firsts = new Map<string, (typeof ranked)[number]>();
 		for (const hit of ranked.filter(({ calledSo }) => calledSo)) {
 			const { game } = guides[hit.guide];
