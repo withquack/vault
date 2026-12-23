@@ -253,6 +253,7 @@ const anywhere: Record<string, string[]> = {
 	'hytale/worlds': ['hytale world upload'],
 	'valheim/admins': ['valheim admin'],
 	'valheim/inviting': ['valheim password', 'join code', 'joincode'],
+	'valheim/inviting#changing-the-password-and-who-can-join': ['Error bad password:Invalid password'],
 	'valheim/modifiers': ['world modifiers', 'valheim difficulty', 'valheim hardcore', 'setworldpreset', 'raids'],
 	'valheim/mods': ['bepinex', 'thunderstore', 'thunder store', 'valheim plus'],
 	'valheim/new-world': ['valheim seed', 'valheim new world'],
