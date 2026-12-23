@@ -54,6 +54,7 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load or minecraft/java-edition/crashes#when-quackplane-cant-tell-why': [
 		'java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Overworld settings missing',
+		'WorldGenSettings: Failed to get element ResourceKey[minecraft:worldgen/noise_settings / a:b]; No key preset in MapLike[{biomes:[{biome:"a:b"',
 	],
 	'minecraft/java-edition/inviting': [
 		"can't connect", 'how do i add friends', 'own domain', 'invite link', 'join link', 'ip address', 'server address',
@@ -73,6 +74,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/modpacks': ['mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack'],
 	'minecraft/java-edition/modpacks#updating-and-removing-the-pack': ['remove modpack', 'uninstall modpack'],
 	'minecraft/java-edition/mods': ['mods', 'server wont start after adding mod', 'mod mismatch'],
+	'minecraft/java-edition/mods#updating-and-removing-mods': ['removed a mod now server wont start', 'server wont start without mod', 'uninstall mod'],
 	'minecraft/java-edition/mods or minecraft/java-edition/modpacks': ['curseforge', 'curse forge'],
 	'minecraft/java-edition/mods or minecraft/java-edition/software': ['fabric', 'neo forge', 'mod loader'],
 	'minecraft/java-edition/new-world': [
