@@ -200,8 +200,8 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/crashes': ['crash', 'server crashed', 'crash report', 'incompatible mods', 'Incompatible mods found!'],
 	'minecraft/java-edition/data-packs': ['data pack', 'data packs', 'datapack', 'vanilla tweaks'],
 	'minecraft/java-edition/inviting': [
-		'invite friends', 'custom domain', "can't connect", 'connection refused', 'connection timed out', 'outdated client',
-		'unknown host', 'invalid session', 'you are not white-listed', 'Connection refused: no further information',
+		'invite friends', 'custom domain', "can't join", "can't connect", 'connection lost', 'disconnected', 'connection refused',
+		'connection timed out', 'outdated client', 'unknown host', 'invalid session', 'you are not white-listed', 'Connection refused: no further information',
 		'Failed to verify username!', 'The server is full!', 'You are banned from this server',
 	],
 	'minecraft/java-edition/modpacks': ['modpack', 'modpacks', 'mod pack', 'mrpack', 'cobblemon', 'neoforge modpack'],
@@ -211,11 +211,11 @@ const anywhere: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/mods or minecraft/java-edition/plugins or minecraft/java-edition/modpacks': ['modrinth'],
 	'minecraft/java-edition/mods or minecraft/java-edition/software': ['forge', 'neoforge'],
-	'minecraft/java-edition/new-world': ['new world', 'seed', 'superflat', 'amplified'],
+	'minecraft/java-edition/new-world': ['new world', 'create world', 'create a new world', 'change map', 'seed', 'superflat', 'amplified'],
 	'minecraft/java-edition/new-world or terraria/new-world': ['world seed'],
 	'minecraft/java-edition/operators': ['deop'],
 	'minecraft/java-edition/operators or valheim/admins': ['admin', 'how to become admin'],
-	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'votifier'],
+	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'votifier', 'worldedit', 'essentials'],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voice chat'],
 	'minecraft/java-edition/resource-pack': ['resourcepack', "Server resource pack couldn't be applied"],
 	'minecraft/java-edition/resource-pack or minecraft/bedrock-edition/addons': ['texture pack', 'texturepacks'],
@@ -230,6 +230,7 @@ const anywhere: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/whitelist': ['whitelist', 'white list', 'ban', 'pardon', 'online-mode', 'cracked'],
 	'minecraft/java-edition/worlds': ['upload world', 'singleplayer', 'download world'],
+	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['ftp'],
 	'minecraft/java-edition/worlds or minecraft/java-edition/new-world or minecraft/java-edition/settings': ['nether'],
 	'minecraft/bedrock-edition/addons': [
 		'addon', 'addons', 'add-ons', 'add ons', 'mcpack', 'behavior pack', 'manifest.json', 'experimental features',
@@ -243,6 +244,7 @@ const anywhere: Record<string, string[]> = {
 	'terraria/inviting': ['terraria password', 'terraria mobile'],
 	'terraria/inviting or terraria/new-world': ['journey', 'journey mode'],
 	'terraria/mods': ['tmodloader', 'tmod loader', 'calamity'],
+	'terraria/worlds#when-your-world-doesnt-load': ['Choose World:', 'Load failed!  No backup found.'],
 	'hytale/inviting': ['authenticate hytale', '5520', 'hytale login'],
 	'hytale/mods': ['hytale mods'],
 	'hytale/new-world': ['hytale seed', 'hytale new world'],
@@ -254,11 +256,14 @@ const anywhere: Record<string, string[]> = {
 	'valheim/admins': ['valheim admin'],
 	'valheim/inviting': ['valheim password', 'join code', 'joincode'],
 	'valheim/inviting#changing-the-password-and-who-can-join': ['Error bad password:Invalid password'],
+	'valheim/worlds#when-your-world-doesnt-load': [
+		'Failed to load world with name "Quackcraft", data error MissingDB.', 'World load failed mid-file. Exiting without save. Check backups!',
+	],
 	'valheim/modifiers': ['world modifiers', 'valheim difficulty', 'valheim hardcore', 'setworldpreset', 'raids'],
 	'valheim/mods': ['bepinex', 'thunderstore', 'thunder store', 'valheim plus'],
 	'valheim/new-world': ['valheim seed', 'valheim new world'],
 	'quackplane/api': [
-		'api', 'api key', 'api token', 'bearer', 'curl', 'discord bot', 'python script', 'restart command api',
+		'api', 'api key', 'api token', 'bearer', 'curl', 'discord bot', 'python script', 'restart command api', 'rcon',
 	],
 };
 

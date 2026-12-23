@@ -43,7 +43,7 @@ const asked = new Set(
 );
 
 /** What readers may call a thing, whatever the guide, and the guides do. What one guide is called is in its `words:`. */
-const theirs = { disk: 'storage', people: 'friends', reboot: 'restart', uninstall: 'remove' };
+const theirs = { disk: 'storage', ftp: 'sftp', people: 'friends', reboot: 'restart', uninstall: 'remove' };
 
 /**
  * "crashed" and "crash", "mods" and "mod", "settings" and "set", "laggy" and "lag" are one word each. A mode is not a

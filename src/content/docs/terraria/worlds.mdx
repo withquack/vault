@@ -7,6 +7,7 @@ sidebar:
   order: 3
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
 
 Your Terraria server can carry on from a world in your own game, with everything built in it. What a character carries stays with the character, on its player's own device.
 
@@ -42,7 +43,7 @@ Your Terraria server can carry on from a world in your own game, with everything
 
    </FileTree>
 
-3. On the **Settings** page, under **Software**, set **World Name** to the file's name without `.wld`, such as `Duck_Pond`, and select **Save**. It takes up to 20 characters, so give a file with a longer name a shorter one first.
+3. On the **Settings** page, under **Software**, set **World Name** to the file's name without `.wld`, with its capitals, such as `Duck_Pond`, and select **Save**. It takes up to 20 characters, so give a file with a longer name a shorter one first.
 
 4. Start your Terraria server.
 
@@ -62,3 +63,15 @@ Your server's world can move to your computer, to keep or to play on your own.
 3. Put the file in the folder Terraria [keeps your worlds in](#finding-your-world). The world is then in your list, under **Single Player**.
 
 </Steps>
+
+## When your world doesn't load
+If you find a new world instead of yours, check the spelling and capitals of **World Name**. If your server stays on **Starting**, or stops, its **Console** page says why.
+
+<Rows>
+
+| The console says | |
+| --- | --- |
+| Choose World: | Your server can't read your world. The line with the world's name, above this one, says why. With `(LaterVersion)`, the world is from a newer Terraria than your server's: [update your server](/terraria/updating/). With `(UnknownError)`, the file didn't arrive whole: upload it again. |
+| Load failed! No backup found. | The file didn't arrive whole. Upload it again. |
+
+</Rows>
