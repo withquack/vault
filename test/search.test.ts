@@ -47,7 +47,13 @@ const among: Record<string, string[]> = {
 		'data pack', 'datapacks', 'datapack not working', 'terralith', 'custom crafting recipes', 'graves',
 	],
 	'minecraft/java-edition/data-packs#removing-a-data-pack': ['remove data pack', 'uninstall datapack'],
-	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load': ['Failed to load datapacks', 'Missing metadata in pack file/x.zip'],
+	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load': [
+		'Failed to load datapacks', 'Missing metadata in pack file/x.zip',
+		'Failed to get element ResourceKey[minecraft:worldgen/biome / a:b]; Failed to get element ResourceKey[minecraft:dimension_type / a:b]',
+	],
+	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load or minecraft/java-edition/crashes#when-quackplane-cant-tell-why': [
+		'java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Overworld settings missing',
+	],
 	'minecraft/java-edition/inviting': [
 		"can't connect", 'how do i add friends', 'own domain', 'invite link', 'join link', 'ip address', 'server address',
 		'child account', 'add people', "people can't join",

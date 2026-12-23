@@ -12,7 +12,7 @@ import Rows from '../../../../theme/Rows.astro';
 A data pack changes how a world plays, such as its recipes, its mobs or the land itself. Every Java Edition server on Minecraft 1.13 or newer takes them, with or without plugins or mods, and players don't have to install anything.
 
 :::caution
-Choose a pack's file for exactly the Minecraft version your server runs. One for another version can keep your server from starting.
+Choose a pack's file for exactly the Minecraft version your server runs. One for another version can keep your server from starting. Before Minecraft 26.1, a pack that makes land, such as Terralith, [can't be taken off its world again](#removing-a-data-pack).
 :::
 
 ## Installing a data pack
@@ -44,16 +44,19 @@ A pack that changes the land only does so where nobody has been yet. To have it 
 </Steps>
 
 ## Removing a data pack
-If the pack made land, take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**. The land stays when the pack goes, but its biomes turn into plains.
+:::caution
+If the pack makes land, leave it in any world played with it before Minecraft 26.1: your server doesn't start without it, even after an update. In a newer world, the land stays, but its biomes turn into plains, and new land doesn't fit onto it. Take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+:::
 
-Then delete the pack's `.zip` file from `datapacks`, and restart your server.
+Delete the pack's `.zip` file from `datapacks`, and restart your server.
 
 ## When a pack doesn't load
 <Rows>
 
 | The console says | |
 | --- | --- |
-| Failed to load datapacks, can't proceed with server load | The red lines above it say why. If they name a pack's file, the pack doesn't work with your server's Minecraft version: delete it from `datapacks`, then start your server. If they don't, [something else is wrong](/minecraft/java-edition/crashes/). |
+| Overworld settings missing<br />No key preset in MapLike…<br />Failed to get element ResourceKey[minecraft:dimension_type / … | The pack that made your world's land is gone. Upload its file for your server's Minecraft version to `datapacks` again, then start your server. |
+| Failed to load datapacks, can't proceed with server load | The red lines above it say why. If they name a pack's file, it isn't for your server's Minecraft version: put the one that is in its place, or delete it from `datapacks`, then start your server. If they don't, [something else is wrong](/minecraft/java-edition/crashes/). |
 | Missing metadata in pack file/… | The file isn't a pack itself, but holds one in a folder, or several. Unzip it, and upload what's in it. |
 
 </Rows>
