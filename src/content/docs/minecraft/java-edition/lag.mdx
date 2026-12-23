@@ -2,7 +2,7 @@
 title: Fixing a Laggy Server
 description: Find out what slows your Minecraft server down, whether it's a plugin, a mod, a crowded farm or players exploring, and make it keep up.
 summary: Find out what slows your server down, and make it keep up
-words: lag, lagging, lag spikes, slow, tps, mspt, ticks per second, block lag, rubberbanding, freezing, stutter, high ping, fps, overloaded, optimize, performance, spark, Chunky, Lithium, pregenerate, chunk generation, chunks not loading, chunks loading slowly
+words: lag, lagging, lag spikes, slow, tps, mspt, ticks per second, tick query, block lag, rubberbanding, freezing, stutter, high ping, fps, overloaded, optimize, performance, spark, Chunky, Lithium, pregenerate, chunk generation, chunks not loading, chunks loading slowly
 sidebar:
   order: 12
 ---
@@ -12,22 +12,37 @@ import Rows from '../../../../theme/Rows.astro';
 A Minecraft server moves its world on 20 times a second. When it has too much to do for that, everyone on it feels it at once: broken blocks come back, mobs freeze and chests open late.
 
 ## Checking your server
-While it lags, run `tick query` on QuackPlane's **Console** page.
+**Tick time**, on QuackPlane's **Console** page, is how long your server takes to do that once. It has 50 ms. Over that, the number is red, and the whole game goes slower.
 
 <Rows>
 
 | The console says | |
 | --- | --- |
-| The game is running, but can't keep up with the target tick rate | Your server has too much to do. [Find what takes its time](#finding-what-takes-the-time). |
-| Can't keep up! Is the server overloaded? Running …ms or … ticks behind | Your world stood still for that long. Right after a start, that's normal. While players explore, it's the new land: [make it beforehand](#making-land-beforehand). Otherwise, [find what takes the time](#finding-what-takes-the-time). |
-| The game is running normally | Your server keeps up. If land comes late as players explore, [make it beforehand](#making-land-beforehand). If only one player lags, [it's on their side](#when-only-one-player-lags). |
+| The server can't keep up, so the game goes at … | It has been slow for two minutes. The line under it says [what takes the time](#finding-what-takes-the-time). |
+| Can't keep up! Is the server overloaded? Running …ms or … ticks behind | Your world stood still for that long. Right after a start, that's normal. While players explore, it's the new land: [make it beforehand](#making-land-beforehand). |
 
 </Rows>
 
-Before Minecraft 1.20.3 there's no `tick query`. There, [spark's report](#finding-what-takes-the-time) says it, under **TPS**: 20 is full speed.
+If **Tick time** isn't red, your server keeps up. When land comes late as players explore, [make it beforehand](#making-land-beforehand). When only one player lags, [it's on their side](#when-only-one-player-lags).
+
+Before Minecraft 1.20.3 there's no **Tick time**. There, [spark's report](#looking-closer-with-spark) says it, under **TPS**: 20 is full speed.
 
 ## Finding what takes the time
-**spark** measures your server as it runs. Paper has had it built in since 1.21. For an older one, download it for **Bukkit** from [spark's site](https://spark.lucko.me/download), and [upload it](/minecraft/java-edition/plugins/#adding-a-plugin-from-elsewhere). On Fabric, NeoForge or Forge, [add it](/minecraft/java-edition/mods/#adding-a-mod) on the **Mods** page. Then wait until your server lags again.
+The console names what takes the most of your server's time. Where QuackPlane can put that right, there's a button beside it.
+
+<Rows>
+
+| What takes the time | |
+| --- | --- |
+| A plugin or mod | Update it. If that doesn't help, turn it off, or find another that does the same. A world played without a mod loses the blocks and items that came from it. |
+| Mobs | Keep fewer of them where the console says they are. In our tests, 150 cows in a pen took next to none of a server's time, and 400 took a quarter of it. |
+| New land | [Make it beforehand](#making-land-beforehand). |
+| No plugin, mod or place | Several plugins or mods may take a little each: [spark's report](#looking-closer-with-spark) has them all. On Fabric, NeoForge or Forge, you can also [give the game less to do](#giving-the-game-less-to-do). |
+
+</Rows>
+
+## Looking closer with spark
+**spark** says how much of your server's time each plugin or mod takes. Paper has had it built in since 1.21. For an older one, download it for **Bukkit** from [spark's site](https://spark.lucko.me/download), and [upload it](/minecraft/java-edition/plugins/#adding-a-plugin-from-elsewhere). On Fabric, NeoForge or Forge, [add it](/minecraft/java-edition/mods/#adding-a-mod) on the **Mods** page. Then wait until your server lags again.
 
 <Steps>
 
@@ -42,16 +57,6 @@ Before Minecraft 1.20.3 there's no `tick query`. There, [spark's report](#findin
 5. Under **Metadata**, select **World**. It counts your mobs, and **Busiest Regions** says where the most are: 16 times its x and z are the coordinates in-game.
 
 </Steps>
-
-<Rows>
-
-| The report shows | |
-| --- | --- |
-| A plugin or mod that takes far more than the others | Update it. If that doesn't help, turn it off, or find another that does the same. A world played without a mod loses the blocks and items that came from it. |
-| Hundreds of one mob | Keep fewer of them in one place. In our tests, 150 cows in a pen took next to none of a server's time, and 400 took a quarter of it. |
-| Neither | The game itself takes the time. On Fabric, NeoForge or Forge, [give it less to do](#giving-the-game-less-to-do). |
-
-</Rows>
 
 ## Giving the game less to do
 These help on Fabric, NeoForge and Forge. On Paper, neither a shorter `simulation-distance` nor half as many monsters made a difference in our tests.

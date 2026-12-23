@@ -55,10 +55,11 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/inviting or minecraft/java-edition/bedrock-friends': ["my friend can't join my server"],
 	'minecraft/java-edition/lag': [
 		'lag', 'laggy', 'server lagging', 'lag spikes', 'my server is slow', 'fix lag', 'block lag', 'rubber banding', 'tps', 'low tps',
-		'mspt', 'spark', 'high ping', 'optimize server', 'mods for performance', 'chunks loading slowly',
+		'mspt', 'tick query', 'spark', 'high ping', 'optimize server', 'mods for performance', 'chunks loading slowly',
 	],
 	'minecraft/java-edition/lag#checking-your-server': [
-		'tick query', "Can't keep up! Is the server overloaded? Running 6903ms or 138 ticks behind",
+		'tick time', "Can't keep up! Is the server overloaded? Running 6903ms or 138 ticks behind",
+		"The server can't keep up, so the game goes at 78% of its speed.",
 		"The game is running, but can't keep up with the target tick rate",
 	],
 	'minecraft/java-edition/lag#making-land-beforehand': ['chunky', 'pregenerate world', 'pregen'],
@@ -84,9 +85,10 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/plugins#updating-and-removing-plugins': ['remove plugin', 'uninstall plugin', 'delete plugin'],
 	'minecraft/java-edition/plugins#when-a-plugin-doesnt-work': [
 		'plugin not working', 'plugins not loading', "Could not load plugin 'Essentials.jar' in folder 'plugins'",
+		"Could not load 'plugins/Essentials.jar' in 'plugins'",
 	],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voicechat', 'simple voice chat'],
-	'minecraft/java-edition/resource-pack': ['resource pack', 'resourcepack', 'texturepack', 'resource pack not loading'],
+	'minecraft/java-edition/resource-pack': ['resource pack', 'resourcepack', 'texturepack', 'resource pack not loading', 'update resource pack'],
 	'minecraft/java-edition/settings': [
 		'serversettings', 'difficulty', 'dificulty', 'max players', 'motd', 'render distance',
 		'game mode', 'change game mode', 'creative mode', 'survival mode', 'peaceful mode', 'hardcore', 'hardcore mode',
