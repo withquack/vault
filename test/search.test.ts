@@ -27,14 +27,20 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends#when-a-friend-cant-join': ["Phones and tablets can't join Goose Island right now"],
 	'minecraft/java-edition/crashes': [
 		'crash', 'server crashed', 'server keeps crashing', 'mods crash', 'crash loop', "server won't start", 'server not starting',
-		'keeps restarting', 'crash report', 'exit code 137',
-		'Aborting automatic restart, last crash occurred less than 300 seconds ago.',
-	],
-	'minecraft/java-edition/crashes#finding-whats-wrong': [
-		'out of memory', 'corrupted world', 'neruina', 'disk full', 'Encountered an unexpected exception',
-		'java.lang.OutOfMemoryError: Java heap space',
+		'keeps restarting', 'crash report', 'exit code 137', 'corrupted world', 'Incompatible mods found!',
+		'The server crashed at 04:03:22, and is started again', 'It crashed again at 04:03:30, so it stays down',
 		"Could not execute entrypoint stage 'main' due to errors, provided by 'geeseclient' at 'geese.Client'!",
-		'The server has stopped responding! This is (probably) not a Paper bug.', 'Mod geesemissing requires curios 5.3 or above',
+		'Mod geesemissing requires curios 5.3 or above',
+	],
+	'minecraft/java-edition/crashes#when-memory-or-storage-runs-out': [
+		'out of memory', 'disk full', 'storage full', 'java.lang.OutOfMemoryError: Java heap space',
+		'The server ran out of memory, all 4 GiB of it, at 04:03:22, and is started again',
+		"The server's storage is full, 20 of 20 GiB, so it was stopped at 04:17:39",
+	],
+	'minecraft/java-edition/crashes#when-quackplane-cant-tell-why': [
+		'neruina', "The server crashed, and QuackPlane can't tell why", 'Encountered an unexpected exception',
+		'net.minecraft.ReportedException: Ticking entity', 'A single server tick took 60.00 seconds (should be max 0.05)',
+		'The server has stopped responding! This is (probably) not a Paper bug.',
 	],
 	'minecraft/java-edition/crashes#going-back-to-a-backup': ['restore backup'],
 	'minecraft/java-edition/data-packs': [
@@ -284,7 +290,7 @@ test('a message pasted from a game leads to a row that quotes it, and shows its 
 		sections.flatMap(({ id, passages }) =>
 			passages.filter((passage) => passage.includes('\n')).map((passage) => {
 				const messages = passage.split('\n');
-				return { at: `${url}#${id}`, answer: messages.pop()!, messages };
+				return { at: id ? `${url}#${id}` : url, answer: messages.pop()!, messages };
 			})
 		)
 	);

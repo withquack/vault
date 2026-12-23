@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
 			.sort((a, b) => order(a) - order(b))
 			.map(async (doc) => {
 				const { headings } = await render(doc);
-				const { title, summary, words } = doc.data;
+				const { title, summary, words, says } = doc.data;
 				const ids = headings.filter(({ depth }) => depth > 1).map(({ slug }) => slug);
 				return {
 					url: `/${doc.id}/`,
@@ -30,7 +30,7 @@ export const GET: APIRoute = async () => {
 					tone: hostOf(`/${doc.id}/`)?.tone,
 					summary: summary && set(summary),
 					words,
-					sections: sectionsOf(doc.body ?? '', ids),
+					sections: sectionsOf(doc.body ?? '', ids, says),
 				};
 			})
 	);

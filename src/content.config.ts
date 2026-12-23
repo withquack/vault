@@ -14,6 +14,8 @@ export const collections = {
 				summary: z.string().optional(),
 				/** What else readers call what the guide is about, such as PS5 for PlayStation 5, so search finds it by those words too. */
 				words: z.string().optional(),
+				/** What a game says that the guide's first lines answer. Search finds the guide by it, and the page leaves it out. */
+				says: z.array(z.string()).optional(),
 			}),
 		}),
 	}),

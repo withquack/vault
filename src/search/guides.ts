@@ -51,6 +51,9 @@ const plain = (text: string) =>
 		.replace(/\s+/g, ' ')
 		.trim();
 
+/** A name as it stands before what is said of it: with a colon, unless it ends a sentence. */
+const named = (name: string) => (/[.!?:]$/.test(name) ? name : `${name}:`);
+
 /**
  * A row of a table: what its first cell names, which is several where they are answered alike, and what is said of it,
  * as a passage, and what is in any further column, such as a setting's older name.
@@ -59,15 +62,15 @@ const rowOf = (line: string, messages: boolean) => {
 	const [first, ...cells] = line.replace(/^\s*\||\|\s*$/g, '').split('|');
 	const [said, ...more] = cells.map(plain);
 	const names = first.split('<br />').map(plain);
-	const named = said ? names.map((name) => (/[.!?:]$/.test(name) ? name : `${name}:`)) : names;
-	return { passage: [...named, said].filter(Boolean).join(messages ? '\n' : '\t'), more: more.join(' ') };
+	return { passage: [...(said ? names.map(named) : names), said].filter(Boolean).join(messages ? '\n' : '\t'), more: more.join(' ') };
 };
 
 /**
  * Cuts a guide's Markdown into sections. The ids are the page's own, in
  * order, from Astro, so a result always leads to a title that is there.
+ * What a game says that the guide's first lines answer (says) stands over them, as in a list of messages.
  */
-export function sectionsOf(body: string, ids: string[]): Section[] {
+export function sectionsOf(body: string, ids: string[], says: string[] = []): Section[] {
 	const sections: Section[] = [{ passages: [] }];
 	const titles = [...ids];
 	let code: string[] = [];
@@ -114,6 +117,9 @@ export function sectionsOf(body: string, ids: string[]): Section[] {
 		if (more) code.push(more);
 	});
 	close();
+
+	const [opening] = sections;
+	if (says.length) opening.passages[0] = [...says.map((message) => named(plain(message))), opening.passages[0]].join('\n');
 
 	return sections.filter((section) => section.heading || section.passages.length || section.code);
 }
