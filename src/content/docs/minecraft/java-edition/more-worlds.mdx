@@ -1,0 +1,134 @@
+---
+title: Adding More Worlds
+description: Give your Minecraft server several worlds at once with Multiverse, such as one for creative, one for mining, a lobby or a map you downloaded.
+summary: Have several worlds at once, and let players go between them
+words: Multiverse, multiple worlds, several worlds, second world, another world
+sidebar:
+  order: 4.5
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+With Multiverse, a plugin for Paper, your server has several worlds at once, and players go from one to the other: from your main world to one for building in creative, say, or to one for mining.
+
+## Adding a world
+<Steps>
+
+1. On QuackPlane's **Plugins** page, search for Multiverse-Core, and select **Add** in its row. Then select **Restart now**, above the list of your plugins.
+
+2. On your server's **Console** page, make the world, with a name for it in place of `<name>`. It can have letters, numbers and hyphens, but no spaces. {/* words: second world, two worlds, multiple worlds */}
+
+   ```
+   mv create <name> normal
+   ```
+
+3. In-game, go there with `/mv tp <name>` as an [operator](/minecraft/java-edition/operators/), and [set a warp](/minecraft/java-edition/homes/#setting-warps-and-a-spawn), so that every player can come.
+
+</Steps>
+
+For another kind of world, run one of these in step 2 instead.
+
+<Rows>
+
+| World | |
+| --- | --- |
+| Flat | `mv create <name> normal --world-type flat` |
+| From a seed | `mv create <name> normal --seed <seed>` |
+| Another Nether | `mv create <name> nether` |
+| Another End | `mv create <name> the_end` |
+
+</Rows>
+
+Nether portals in a world you add lead to your main world's Nether, and from there to your main world.
+
+Since Minecraft 26.1, the worlds you add are part of the one your server plays. When you [start a new world](/minecraft/java-edition/new-world/), they stay behind with the old one, and they're back when you go back to it.
+
+## Making a creative world
+Players take what they carry from world to world, so things from a creative world would soon be all over your survival world. The Multiverse-Inventories plugin keeps them apart. {/* words: separate inventories, survival and creative */}
+
+<Steps>
+
+1. On the **Plugins** page, add Multiverse-Inventories, and select **Restart now**.
+
+2. [Add a world](#adding-a-world) named `creative`, and set its game mode on the **Console** page:
+
+   ```
+   mv modify creative set gamemode creative
+   ```
+
+</Steps>
+
+Whoever goes there is in Creative, with an inventory, an ender chest and experience for that world alone. When they come back, they have what they left with.
+
+Every other world you add is then apart too. For one that should share with your main world, such as one for mining, run this with its name in place of `mining`:
+
+```
+mvinv add-worlds default mining
+```
+
+## Resetting a mining world
+In a world just for mining, players dig wherever they like, and the land around your builds stays whole. Once it's dug up, make it anew. What players built there goes for good. {/* words: resource world */}
+
+<Steps>
+
+1. On the **Console** page, run this, with the world's name in place of `mining`. Anyone who's there goes to your main world first.
+
+   ```
+   mv regen mining --seed --remove-players
+   ```
+
+2. Run the command it answers with, such as `mv confirm 375`, within 30 seconds.
+
+3. Set the warp again, as the land is new. Without `--seed`, the same land comes back as it first was, and the warp still fits.
+
+</Steps>
+
+## Bringing in a map
+<Steps>
+
+1. [Bring the map in](/minecraft/java-edition/worlds/#uploading-your-world) on QuackPlane's **Worlds** page, but don't restart your server yet. The page says which folder it's in, such as `goose-map`.
+
+2. In the list on the same page, select the world you've been playing, then **Play this one**.
+
+3. On the **Console** page, run this, with the map's folder in place of `goose-map`: {/* words: mv import */}
+
+   ```
+   mv import goose-map normal
+   ```
+
+</Steps>
+
+Only the map's Overworld comes in, without its Nether, its End and its data packs, and the folder is gone afterwards. So keep the `.zip` file. A map with data packs of its own, as many adventure maps have, only works as the world your server plays.
+
+## Starting everyone in a lobby
+On the **Console** page, run these one after the other, with your lobby's name in place of `lobby`. {/* words: hub, join in lobby, spawn in lobby */}
+
+<Rows>
+
+| For | |
+| --- | --- |
+| Players who've been here before | `mv config join-destination lobby`<br />`mv config enable-join-destination true` |
+| New players | `mv config first-spawn-location lobby`<br />`mv config first-spawn-override true` |
+
+</Rows>
+
+They then start there each time they join. To end it, run the second command of each with `false`.
+
+## Changing one world's rules
+<Rows>
+
+| | |
+| --- | --- |
+| Game mode | `mv modify <name> set gamemode adventure` |
+| Difficulty | `mv modify <name> set difficulty hard` |
+| No fights between players | `mv modify <name> set pvp false` {/* words: disable pvp in one world */} |
+| A [game rule](/minecraft/java-edition/settings/#changing-game-rules) | `mv gamerule set keep_inventory true <name>` |
+
+</Rows>
+
+## Deleting a world
+It goes for good, so back your server up first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**. Then run this on the **Console** page, and the command it answers with.
+
+```
+mv delete <name> --remove-players
+```
