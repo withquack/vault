@@ -2,7 +2,7 @@
 title: Making a Player an Operator
 description: Let yourself or another player use server commands in-game on your Minecraft server.
 summary: Let a player use commands in-game
-words: admin, OP, deop, moderator, permissions, cheats, ranks, groups, LuckPerms, teleport, give items
+words: admin, OP, deop, moderator, permissions, cheats, ranks, groups, LuckPerms, command list, give items, change the time, broadcast, announcement
 sidebar:
   order: 7
 ---
@@ -16,6 +16,25 @@ On QuackPlane's **Players** page, enter their Minecraft name under **Find a play
 To take it away again, uncheck it. In-game, an operator does the same with `/op` and `/deop`.
 
 Once your server has an operator, players who aren't one can't build within 16 blocks of the world's spawn point. [`spawn-protection`](/minecraft/java-edition/settings/) sets that distance, and `0` turns it off.
+
+## Using commands
+In-game, a command needs a `/` in front. On the **Console** page, leave it out.
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `time set day` | Makes it day. `time set night` makes it night. |
+| `weather clear` | Stops the rain. |
+| `gamemode creative <player>` | Lets a player build in Creative. `gamemode survival <player>` ends it. |
+| `tp <player> <other player>` | Teleports a player to another player. |
+| `give <player> diamond 10` | Gives a player an item, here ten diamonds. |
+| `say <message>` | Sends a message to everyone on your server. |
+| `list` | Lists who's on your server. |
+
+</Rows>
+
+The Minecraft Wiki [lists every command](https://minecraft.wiki/w/Commands).
 
 ## Choosing what operators can do
 Operators get level 4 by default, which runs every command. To give new operators less, stop your server, set `op-permission-level` in `server.properties` to a lower level, and start it again.

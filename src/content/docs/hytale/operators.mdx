@@ -2,11 +2,12 @@
 title: Making a Player an Operator
 description: Let yourself or another player use server commands in-game on your Hytale server.
 summary: Let a player use commands in-game
-words: admin, OP, moderator, permissions, cheats
+words: admin, OP, moderator, permissions, cheats, command list, change the time, broadcast, announcement
 sidebar:
   order: 6
 ---
 import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
 
 An operator can run server commands in-game on your Hytale server, such as `/gamemode`, `/kick` and `/ban`. Your server's **Console** page runs every command without being an operator.
 
@@ -28,3 +29,18 @@ To take it away again, run `op remove` with their name while they're online. Wit
 :::caution
 Leave **Allow Self-OP** off on QuackPlane's **Settings** page, under **Software**. With it on, every player can make themselves an operator.
 :::
+
+## Using commands
+In-game, a command needs a `/` in front. On the **Console** page, leave it out.
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `time day` | Makes it day. `time night` makes it night. |
+| `gamemode creative <player>` | Lets a player build in Creative. `gamemode adventure <player>` ends it. |
+| `tp <player> <other player>` | Teleports a player to another player. |
+| `say <message>` | Sends a message to everyone on your server. |
+| `who` | Lists who's on your server. |
+
+</Rows>

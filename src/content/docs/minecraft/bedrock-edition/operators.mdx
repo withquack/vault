@@ -2,7 +2,7 @@
 title: Making a Player an Operator
 description: Let yourself or another player use server commands in-game on your Bedrock Edition server.
 summary: Let a player use commands in-game
-words: admin, OP, moderator, permissions, teleport, give items
+words: admin, OP, moderator, permissions, command list, change the time, broadcast, announcement
 sidebar:
   order: 7
 ---
@@ -34,6 +34,25 @@ Once cheats have been on, nobody can earn achievements in that world again, even
 :::
 
 To turn cheats on, set **Allow cheats** to `true` on QuackPlane's **Settings** page, under **Software**, select **Save**, and restart your server.
+
+## Using commands
+In-game, a command needs a `/` in front. On the **Console** page, leave it out. A gamertag with a space in it goes in quotes here too.
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `time set day` | Makes it day. `time set night` makes it night. |
+| `weather clear` | Stops the rain. |
+| `gamemode creative <player>` | Lets a player build in Creative. `gamemode survival <player>` ends it. |
+| `tp <player> <other player>` | Teleports a player to another player. |
+| `give <player> diamond 10` | Gives a player an item, here ten diamonds. |
+| `say <message>` | Sends a message to everyone on your server. |
+| `list` | Lists who's on your server. |
+
+</Rows>
+
+The Minecraft Wiki [lists every command](https://minecraft.wiki/w/Commands).
 
 ## Choosing what new players can do
 `default-player-permission-level` in `server.properties` sets what players get the first time they join. Stop your server, change it, and start it again.

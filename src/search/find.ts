@@ -9,13 +9,15 @@
  *   every word, the results are said to be only close.
  * - The game whose guides the reader is in comes first: "whitelist" typed in
  *   a Java Edition guide means Java Edition's. Typed anywhere else, what each
- *   game has under that name is as good, and in the site's order of games.
+ *   game has under that name is as good, and in the site's order of games, and
+ *   no game's best is left out for another's.
  * - A word nobody wrote finds nothing, rather than whatever starts alike. A
  *   misspelled one finds what it is a letter or two from.
  * - A name counts written in one word or in two: "datapack" finds Data Packs, and "mod pack" a modpack.
  * - Words that stand together in a guide, as "join code" does, count for more than the same words apart. So a
  *   message pasted from a game finds where a guide quotes it, or the part of it that the guide quotes.
- * - A result shows the passage that has the words, or the message and its answer, and leads to its section.
+ * - A result shows the passage that has the words, or the message and its answer, or the section's title, where only
+ *   that has them all, and leads to the section.
  */
 import MiniSearch, { type SearchResult } from 'minisearch';
 import type { Guide } from './guides';
@@ -37,19 +39,59 @@ export interface Found {
 
 /** Words that say how something is asked, not what: "won't start" and "doesn't start" are one thing. */
 const asked = new Set(
-	'a after am an and are as at be been but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled for from get gets getting had has have help how i if im in into is isnt it its me mine more my need no not of on or please randomly so somebody someone suddenly that the their them then there these they this to want was we what whats when where which who why will with wont would you your'.split(
+	'a able after also am an and anybody anyone anything are as at be been best but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need no not of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial us use used uses using very want was way ways we what whats when where which who why will with wont would you your'.split(
 		' '
 	)
 );
 
 /** What readers may call a thing, whatever the guide, and the guides do. What one guide is called is in its `words:`. */
-const theirs = { disk: 'storage', ftp: 'sftp', people: 'friends', reboot: 'restart', uninstall: 'remove' };
+const theirs = {
+	base: 'builds',
+	death: 'die',
+	disk: 'storage',
+	fresh: 'new',
+	ftp: 'sftp',
+	gone: 'lost',
+	house: 'builds',
+	pc: 'computer',
+	people: 'friends',
+	reboot: 'restart',
+	stuff: 'items',
+	uninstall: 'remove',
+};
+
+/** Forms of a word that no ending tells, and the form each is taken for. */
+const forms = new Map(
+	Object.entries({
+		broke: 'broken',
+		brought: 'bring',
+		built: 'build',
+		chose: 'choose',
+		chosen: 'choose',
+		died: 'die',
+		dies: 'die',
+		dying: 'die',
+		froze: 'freeze',
+		frozen: 'freeze',
+		gave: 'give',
+		given: 'give',
+		going: 'go',
+		kept: 'keep',
+		lose: 'lost',
+		loses: 'lost',
+		losing: 'lost',
+		sent: 'send',
+		taken: 'take',
+		took: 'take',
+	})
+);
 
 /**
  * "crashed" and "crash", "mods" and "mod", "settings" and "set", "laggy" and "lag" are one word each. A mode is not a
  * mod. No pattern here looks back (?<=), as Safari before 16.4, an iPad on iPadOS 15, runs nothing of a script with one.
  */
-const stem = (word: string) => {
+const stem = (form: string) => {
+	const word = forms.get(form) ?? form;
 	// "adding" without its ending is "ad", so "add" is too, and "app" is as "apps".
 	if (word.length < 4 || /\d/.test(word)) return word.replace(/([dgp])\1$/, '$1');
 	if (/^modes?$/.test(word)) return 'mode';
@@ -58,7 +100,7 @@ const stem = (word: string) => {
 		.replace(/ggy$/, 'g')
 		.replace(/([^su])s$/, '$1')
 		.replace(/(\w{3})(?:ing|ed|er|or)$/, '$1');
-	return base.replace(/([b-df-hj-np-tv-z])\1$/, '$1').replace(/e$/, '');
+	return base.replace(/([b-df-hj-np-tv-z])\1$/, '$1').replace(/(\w{3})e$/, '$1');
 };
 
 const bare = (text: string) =>
@@ -153,6 +195,7 @@ export function searcher(guides: Guide[]) {
 
 	// What each guide is called, and each passage as it is said.
 	const called = guides.map(({ title, words = '' }) => [title, ...words.split(',')].map(meantBy).join('|'));
+	const calledBy = guides.map(({ title, words = '' }) => wordsOf(`${title} ${words}`));
 	const lines = guides.map(({ sections }) =>
 		sections.map(({ heading = '', passages }) => {
 			const title = wordsOf(heading);
@@ -297,6 +340,14 @@ export function searcher(guides: Guide[]) {
 			const there = searched.filter(({ words }) => words.some((word) => texts.some((text) => text.has(word))));
 			return { count: there.length, worth: there.reduce((sum, { worth }) => sum + worth, 0) };
 		};
+		// Where no game is meant yet, each game's best stays beside another's that is more about it, if it has every word, and
+		// one passage of it, or what it is called, more than half of what was asked. QuackPlane is no game.
+		const stays = ({ guide }: (typeof ranked)[number]) =>
+			guides[guide].game !== 'QuackPlane' &&
+			guideHas[guide].terms.size === terms.length &&
+			ranked.find((hit) => guides[hit.guide].game === guides[guide].game)!.guide === guide &&
+			(has(calledBy[guide]).worth > total / 2 ||
+				lines[guide].flat().some(({ words, title }) => has(words, title).worth > total / 2));
 		const mark = (text: string) => {
 			const pieces: Hit['text'] = [];
 			let end = 0;
@@ -311,10 +362,10 @@ export function searcher(guides: Guide[]) {
 		};
 
 		const hits = ranked
-			.filter(({ score, home, quoted }) => quoted || score >= floor.get(home)!)
+			.filter((hit) => hit.quoted || hit.score >= floor.get(hit.home)! || (!here && stays(hit)))
 			.slice(0, close ? 3 : 8)
 			.map(({ guide, named }): Hit => {
-				const { url, title, game, tone, summary = '', words = '', sections } = guides[guide];
+				const { url, title, game, tone, summary = '', sections } = guides[guide];
 				const whole = { url, title, game, tone, text: mark(summary) };
 				if (named) return whole;
 
@@ -343,7 +394,12 @@ export function searcher(guides: Guide[]) {
 					})
 				);
 				// One word of several, met in passing, says less than the guide's own line.
-				if (!best.count || (best.count === 1 && terms.length > 1 && has(wordsOf(`${title} ${words}`)).count)) return whole;
+				if (!best.count || (best.count === 1 && terms.length > 1 && has(calledBy[guide]).count)) return whole;
+
+				const { id, heading = '' } = sections[best.section];
+				const there = { ...whole, url: id ? `${url}#${id}` : url };
+				// A section whose title has all of it, as none of its passages does, is told by its title.
+				if (best.own < terms.length && has(wordsOf(heading)).count === terms.length) return { ...there, text: mark(heading) };
 
 				// The message that has the words, and its answer. A long passage starts at the sentence that has them.
 				const messages = best.passage.replaceAll('\t', ' ').split('\n');
@@ -351,8 +407,7 @@ export function searcher(guides: Guide[]) {
 				const counts = [...messages, ...sentences].map((part) => has(wordsOf(part)).count);
 				const from = counts.indexOf(Math.max(...counts));
 				const shown = from < messages.length ? [messages[from], ...sentences] : sentences.slice(from - messages.length);
-				const { id } = sections[best.section];
-				return { ...whole, url: id ? `${url}#${id}` : url, text: mark(shown.join(' ')) };
+				return { ...there, text: mark(shown.join(' ')) };
 			});
 
 		return { hits, close };
