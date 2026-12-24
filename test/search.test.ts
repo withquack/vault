@@ -234,6 +234,13 @@ const among: Record<string, string[]> = {
 		'how to turn on command blocks', 'i cant break blocks near spawn',
 		'options',
 	],
+	'minecraft/java-edition/paper': ['vanilla settings', 'vanilla mechanics', 'dupe glitch', 'paper to vanilla'],
+	'minecraft/java-edition/paper#allowing-duping-and-bedrock-breaking': [
+		'tnt duping', 'allow tnt duping', 'carpet duper', 'tripwire dupe', 'sand duper', 'bedrock breaking',
+		'cant break bedrock', 'attribute swapping', 'unsupported-settings', 'paper settings',
+	],
+	'minecraft/java-edition/paper#firing-large-tnt-cannons': ['tnt cannon', 'orbital strike cannon', 'max-tnt-per-tick'],
+	'minecraft/java-edition/paper#when-a-mob-farm-is-slow': ['mob farm not working', 'gold farm', 'mob cap', 'farms'],
 	'minecraft/java-edition/software': [
 		'change software', 'server type', 'server jar', 'modloader', 'change from paper to fabric', 'change to paper',
 		'fabric or forge', 'forge or neoforge', 'plugins and mods', 'mohist', 'which software should i choose',

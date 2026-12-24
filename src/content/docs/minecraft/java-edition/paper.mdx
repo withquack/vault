@@ -1,0 +1,54 @@
+---
+title: Making Paper Play Like Vanilla
+description: Bring back TNT duping, bedrock breaking and other tricks that a Paper server for Minecraft switches off, and keep your plugins.
+summary: Bring back TNT duping, bedrock breaking and more
+words: vanilla settings, vanilla mechanics, Paper settings, Paper config, paper-global.yml, technical Minecraft, dupe, dupe glitch, exploits
+sidebar:
+  order: 9.5
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A server with a **Plugins** page in QuackPlane runs Paper. Paper mends bugs of Minecraft that some players build with, such as those behind TNT dupers and bedrock breakers. You can have them back, one by one.
+
+If you can do without plugins, [choose Fabric as your server's software](/minecraft/java-edition/software/#changing-the-software) instead: it plays just like vanilla.
+
+## Allowing duping and bedrock breaking
+<Steps>
+
+1. Stop your Minecraft server.
+
+2. On QuackPlane's **Files** page, open `config`, then `paper-global.yml`. Under `unsupported-settings`, almost at the end, set what you'd like back, and save the file.
+
+   ```yaml title="config/paper-global.yml"
+   unsupported-settings:
+     allow-headless-pistons: true
+     allow-permanent-block-break-exploits: true
+     allow-piston-duplication: true
+   ```
+
+3. Start your Minecraft server.
+
+</Steps>
+
+<Rows>
+
+| Setting | |
+| --- | --- |
+| `allow-piston-duplication` | With `true`, TNT, carpet and rail dupers work. {/* words: TNT duping, carpet duping, enable duping */} |
+| `allow-permanent-block-break-exploits`<br />`allow-headless-pistons` | With both `true`, bedrock breakers work, on End portal frames too. {/* words: break bedrock */} |
+| `allow-unsafe-end-portal-teleportation` | With `true`, sand and gravel dupers at an End portal work. {/* words: sand duping, gravity block duper, concrete */} |
+| `skip-tripwire-hook-placement-validation` | With `true`, most tripwire hook dupers work. {/* words: tripwire duping, tripwire dupe */} |
+| `update-equipment-on-player-actions` | With `false`, attribute swapping works. {/* words: attribute swap */} |
+
+</Rows>
+
+Older versions don't have all of these settings. Paper's makers don't support them either, so a later version may leave one out.
+
+## Firing large TNT cannons
+On Paper, only 100 lit TNT move and burn down at a time, and the others stand still until those are gone, so large cannons fail. To end that, set `max-tnt-per-tick` to `0` while your server is stopped. It's in `config/paper-world-defaults.yml`, under `fixes`, or in `spigot.yml` before Minecraft 26.4. {/* words: orbital strike cannon, nuke */}
+
+## When a mob farm is slow
+It's seldom Paper's fault: in our tests, the same farm gave 388 mobs in ten minutes on Paper, and 436 on plain Minecraft. {/* words: farms, gold farm, iron farm, wither skeleton farm, mob cap, mob farm not working */}
+
+Only about 70 monsters can be around each player at once, and those in caves count too. So light up the caves within 128 blocks of where you stand while the farm runs, or build it that high above the ground.

@@ -2,7 +2,7 @@
 title: Changing Server Settings
 description: Change your Minecraft server's difficulty, game mode, player limit, message of the day, game rules, world border and icon.
 summary: Change the difficulty, player limit, game rules and more
-words: configure, options
+words: configure, options, view distance
 sidebar:
   order: 6
 ---
@@ -34,7 +34,7 @@ QuackPlane sets `server-ip`, `server-port` and the query settings each time your
 
 | Setting | |
 | --- | --- |
-| `motd` | The line under your server's name in players' server lists. A `§` with a [code](https://minecraft.wiki/w/Formatting_codes) colors what follows, such as `§6` for gold, and `\n` starts a second line. {/* words: message of the day, color codes, colored text */} |
+| `motd` | The line under your server's name in players' server lists. A `§` with a [code](https://minecraft.wiki/w/Formatting_codes) colors what follows, such as `§6` for gold, and `\n` starts a second line. {/* words: message of the day, rename, color codes, colored text */} |
 | `max-players` | How many players can be online at once. {/* words: slots, max players, more players, how many players can join */} |
 | `difficulty` | `peaceful`, `easy`, `normal` or `hard`. |
 | `gamemode` | The game mode new players start in: `survival`, `creative`, `adventure` or `spectator`. {/* words: survival */} |
@@ -43,6 +43,7 @@ QuackPlane sets `server-ip`, `server-port` and the query settings each time your
 | `view-distance` | The furthest players can see, in chunks of 16 blocks, even if their own render distance is longer. {/* words: render distance */} |
 | `simulation-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. |
 | `player-idle-timeout` | Minutes a player can stand still (AFK) before they're kicked. `0` never kicks. |
+| `pause-when-empty-seconds` | How long after the last player leaves the world stands still. It's `60` at first, or on Paper `-1`, which is never. {/* words: hibernate, empty server, server empty, pausing */} |
 | `allow-flight` | With `true`, players who fly in survival aren't kicked. Mods and plugins that let players fly need it. {/* words: kicked for flying */} |
 | `spawn-protection` | How far from the world's spawn point players can't build, in blocks. [Operators](/minecraft/java-edition/operators/) can. {/* words: spawn protection, can't build, friends can't build, can't build at spawn, can't break blocks, can't place blocks */} |
 
@@ -73,7 +74,7 @@ execute in minecraft:the_end run gamerule keep_inventory true
 | --- | --- | --- |
 | `keep_inventory` | Players keep their items and experience when they die. | `keepInventory` {/* words: keep inventory on, lost items, keep items when you die */} |
 | `mob_griefing` | Mobs change blocks: creepers destroy them when they blow up, endermen pick them up. | `mobGriefing` {/* words: mobgriefing, creepers */} |
-| `tnt_explodes` | TNT explodes. | `tntExplodes` {/* words: TNT, explosions */} |
+| `tnt_explodes` | TNT explodes. | `tntExplodes` {/* words: TNT, disable TNT, explosions */} |
 | `fire_spread_radius_around_player` | How far from players, in blocks, fire spreads and burns blocks away. `0` stops it. | `doFireTick`, `false` to stop it |
 | `pvp` | Players can hurt each other. | {/* words: disable pvp, turn off pvp */} |
 | `command_blocks_work` | Command blocks run. Only an operator in creative mode can place one. | `commandBlocksEnabled` {/* words: command blocks, enable command blocks, turn on command blocks */} |

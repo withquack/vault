@@ -27,6 +27,7 @@ In-game, a command needs a `/` in front. On the **Console** page, leave it out.
 | Command | |
 | --- | --- |
 | `time set day` | Makes it day. `time set night` makes it night. {/* words: change the time */} |
+| `time rate 0.5` | Makes days and nights last twice as long, on Minecraft 26.1 and newer. `time rate 1` ends it. {/* words: day length, longer days */} |
 | `weather clear` | Stops the rain. |
 | `gamemode creative <player>` | Lets a player build in Creative. With `spectator` instead, they fly through walls, seen by nobody, and `survival` ends either. {/* words: creative mode, survival mode, change to creative, spectator mode, fly */} |
 | `tp <player> <other player>` | Teleports a player to another player. {/* words: /tp */} |
@@ -35,7 +36,8 @@ In-game, a command needs a `/` in front. On the **Console** page, leave it out.
 | `msg <player> <message>` | Sends a message to one player alone. Every player can do that in-game. {/* words: private message, whisper */} |
 | `list` | Lists who's on your server. |
 | `locate structure #minecraft:village` | Finds the nearest village, from you or, on the **Console** page, from the spawn point. `locate biome minecraft:cherry_grove` does the same for a biome. {/* words: find a village, find a biome, stronghold */} |
-| `forceload add 0 0 100 100` | Keeps the land between two corners going while nobody is near, here from 0, 0 to 100, 100. `forceload remove all` ends that. {/* words: chunk loader, force load chunks */} |
+| `forceload add 0 0 100 100` | Keeps the land between two corners going while nobody is near, here from 0, 0 to 100, 100. `forceload remove all` ends that. On Fabric, NeoForge and Forge, it stops with nobody online, unless [`pause-when-empty-seconds`](/minecraft/java-edition/settings/#changing-serverproperties) is `0`. {/* words: chunk loader, force load chunks */} |
+| `kill @e[type=zombie]` | Kills every zombie near players. Always name a `type`: without one, it kills players, pets and villagers too. {/* words: kill all mobs, kill all entities, remove mobs */} |
 | `clear <player>` | Empties a player's inventory. `advancement revoke <player> everything` takes their advancements back. {/* words: clear inventory, reset a player, delete player data */} |
 | `save-all` | Saves your world at once. Your server does so by itself every five minutes, and when it stops. {/* words: save the world, autosave */} |
 
