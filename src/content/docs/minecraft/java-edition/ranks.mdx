@@ -1,0 +1,78 @@
+---
+title: Giving Players Ranks
+description: Make ranks on your Minecraft server with LuckPerms, such as moderators who can kick and ban, and show each player's rank in chat.
+summary: Let moderators kick and ban, and show ranks in chat
+words: LuckPerms, permissions, permission node, groups, roles, staff, admin, helper, VIP, prefix, tag, colored name, name color, tab list, lp
+says:
+  - I'm sorry, but you do not have permission to perform this command.
+sidebar:
+  order: 7.5
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+An [operator](/minecraft/java-edition/operators/) can do everything on your Java Edition server. With the LuckPerms plugin, you make ranks that can do only what you choose, such as moderators who kick and ban.
+
+## Making a rank
+<Steps>
+
+1. On QuackPlane's **Plugins** page, search for LuckPerms, and select **Add** in its row. Then select **Restart now**, above the list of your plugins.
+
+2. On your server's **Console** page, make the rank:
+
+   ```
+   lp creategroup moderator
+   ```
+
+3. Let it use a command, and do the same for each other one it should have:
+
+   ```
+   lp group moderator permission set minecraft.command.kick true
+   ```
+
+4. Give a player the rank, with their name in place of `<player>`. They need to have joined once since you added LuckPerms.
+
+   ```
+   lp user <player> parent add moderator
+   ```
+
+</Steps>
+
+It takes effect at once.
+
+`minecraft.command.kick` is a permission. Each of Minecraft's own commands has one, named the same way, such as `minecraft.command.ban` or `minecraft.command.gamemode`. For `/tp`, it's `minecraft.command.teleport`. A plugin's page lists the permissions it has, such as `coreprotect.inspect` for `/co inspect`.
+
+Every player is in the rank `default`, so what you set there, everyone can do.
+
+## Changing a rank
+<Rows>
+
+| To | |
+| --- | --- |
+| Take the rank from a player | `lp user <player> parent remove moderator` |
+| Take a command from the rank | `lp group moderator permission unset minecraft.command.kick` |
+| See what the rank can do | `lp group moderator permission info` |
+| See who has it | `lp group moderator listmembers` |
+| Delete the rank | `lp deletegroup moderator` |
+
+</Rows>
+
+With more than a few ranks, run `lp editor`, and open the link it gives you: LuckPerms shows them all on a page in your browser. Once you've changed them, select **Save** there, and run the command it gives you on your server's **Console** page.
+
+## Showing ranks in chat
+<Steps>
+
+1. On the **Plugins** page, search for LPC, add **LPC Minimessage**, and select **Restart now**.
+
+2. On the **Console** page, give the rank a prefix, which stands in front of its players' names. `&c` makes it red, and the Minecraft Wiki [lists the other colors' codes](https://minecraft.wiki/w/Formatting_codes).
+
+   ```
+   lp group moderator meta setprefix "&c[Mod] "
+   ```
+
+</Steps>
+
+To show it in the player list and over their heads too, add the TAB plugin.
+
+## Making ranks on a modded server
+On a Fabric server, add LuckPerms and Vanilla Permissions on the **Mods** page. Without the second, a rank can't have Minecraft's own commands. On NeoForge and Forge, it can't have them at all, only the commands of mods that have permissions of their own.

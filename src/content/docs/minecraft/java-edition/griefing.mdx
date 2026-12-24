@@ -1,0 +1,92 @@
+---
+title: Protecting Builds from Griefers
+description: Let players on your Minecraft server claim their land, so nobody else can break or steal there, and undo what a griefer did.
+summary: Keep builds and chests safe, and undo what a griefer did
+words: grief, griefing, anti-grief, grief protection, land claim, region, protect house, protect base, protect chest, lock chest, stealing, thief, destroyed, GriefPrevention, CoreProtect, WorldGuard, Flan, Ledger, block logger, rollback, roll back, undo, golden shovel
+sidebar:
+  order: 5.5
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A [whitelist](/minecraft/java-edition/whitelist/) keeps strangers off your server. For the players who can join, there are two plugins: with GriefPrevention, they claim the land they build on, and with CoreProtect, you see who broke what, and undo it.
+
+## Letting players claim their land
+<Steps>
+
+1. On QuackPlane's **Plugins** page, search for GriefPrevention, and select **Add** in its row.
+
+2. Select **Restart now**, above the list of your plugins.
+
+</Steps>
+
+Claimed land is protected: nobody but its owner, and the friends they choose, can build, break blocks or open chests there. Outside claims too, creepers and TNT no longer break the surface, and fire doesn't spread.
+
+<Rows>
+
+| To | |
+| --- | --- |
+| Make a first claim | Put down a chest. A player's first one claims the 9 by 9 blocks around it. |
+| Make it bigger | With a golden shovel in hand, right-click a corner of the claim, then the spot it should move to. |
+| Claim another place | With the shovel, right-click two opposite corners, at least 10 by 10 blocks. |
+| See whose land it is | Right-click the ground with a stick. |
+| Let a friend build | Stand in the claim, and run `/trust <player>`. `/untrust <player>` ends it. |
+| Give a claim up | Stand in it, and run `/abandonclaim`. |
+
+</Rows>
+
+A player can claim 100 blocks at first, and 100 more for each hour they've played. To give someone more, run this on your server's **Console** page:
+
+```
+adjustbonusclaimblocks <player> 1000
+```
+
+The claims of a player who stays away are deleted after 60 days, and sooner where little is built. To change that, see `Expiration` in `plugins/GriefPreventionData/config.yml`.
+
+## Protecting the spawn
+An [operator](/minecraft/java-edition/operators/) can claim land for the server itself, as much as they like, where nobody else can build.
+
+<Steps>
+
+1. In-game, run `/adminclaims`.
+
+2. With a golden shovel, right-click two opposite corners of the land.
+
+3. Run `/basicclaims`, so that your next claim is your own again.
+
+</Steps>
+
+For everyone to use the buttons and levers there, stand in the claim, and run `/accesstrust public`. For chests, it's `/containertrust public`.
+
+## Undoing what a griefer did
+CoreProtect remembers who broke, placed or took what, from the moment you add it. It catches up with each new Minecraft version some time after that comes out, and does nothing until then.
+
+<Steps>
+
+1. On the **Plugins** page, search for CoreProtect, select **Add** in its row, then **Restart now**.
+
+2. To see who did something, run `/co inspect` in-game as an [operator](/minecraft/java-edition/operators/), and hit the spot where a block is or was, or right-click a chest. Run it again when you're done looking.
+
+3. To undo it, run this on your server's **Console** page. `t:1h` is the last hour, and `t:2d` the last two days.
+
+   ```
+   co rollback u:<player> t:1h
+   ```
+
+</Steps>
+
+The rollback brings back everything the player broke or took in that time, and removes what they placed, all over your world. If you went too far, run `co undo`.
+
+For what happened before you had CoreProtect, [go back to a backup](/minecraft/java-edition/crashes/#going-back-to-a-backup).
+
+## Protecting builds on a Fabric server
+Two mods on the **Mods** page do the same, and your friends don't need them.
+
+<Rows>
+
+| Mod | |
+| --- | --- |
+| Flan | Players claim land with a golden hoe: they right-click two opposite corners. A stick shows whose land it is, and `/flan group players add Co-Owner <player>` lets a friend build there. It's for NeoForge too. |
+| Ledger | An operator runs `/ledger inspect`, and hits a block to see who did what there. `/ledger rollback source:<player> after:1h range:100` undoes what a player did in the last hour, within 100 blocks. |
+
+</Rows>

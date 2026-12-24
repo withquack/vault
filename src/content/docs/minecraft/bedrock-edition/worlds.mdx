@@ -2,7 +2,7 @@
 title: Uploading a World
 description: Export a world from your own Bedrock Edition game and bring it to your Minecraft server, or download the one your server plays.
 summary: Bring a world from your own game to your server
-words: custom world, custom map, transfer, import, migrate, move a save, mcworld, zip, bring a world in, another host, inventory, download world, broken world, corrupted world
+words: custom world, custom map, transfer, import, migrate, move a save, mcworld, zip, bring a world in, another host, inventory, download world, broken world, corrupted world, Java to Bedrock, convert, Chunker
 sidebar:
   order: 3
 ---
@@ -40,6 +40,21 @@ Your server's previous world stays on the **Worlds** page. To go back to it, sel
 On the other server, zip the world's folder, which is in its `worlds` folder. Then upload the `.zip` file the same way.
 
 A world on Realms goes through your own game. In Minecraft on Windows, select **Play**, then **Realms**, and open your Realm's hub. Under **World**, then **Slots**, select the three dots beside **Edit world**, then **Download World**. It's then in your list of worlds, to [export](#exporting-your-world) and upload.
+
+## Converting a Java Edition world
+Java Edition and Bedrock Edition can't open each other's worlds, but [Chunker](https://www.chunker.app), a free program for Windows, macOS and Linux, converts them. Land, buildings and chests come along. Animals, villagers and what you carry don't, so put that in a chest first.
+
+<Steps>
+
+1. [Zip the world](/minecraft/java-edition/worlds/#zipping-a-singleplayer-world).
+
+2. In Chunker, select **Select archive**, choose the file, then select **Start**.
+
+3. Choose your server's version of Bedrock Edition, or the newest one before it, then select **Convert**, then **Save**. Chunker writes Bedrock Edition's versions with a `1.` in front.
+
+4. [Upload](#uploading-your-world) the `.mcworld` file you get.
+
+</Steps>
 
 ## Downloading your server's world
 Your server's world can move to your own game, on Windows, a phone or a tablet. What you carry doesn't come along, so put it in a chest first.

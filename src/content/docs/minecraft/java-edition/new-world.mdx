@@ -2,7 +2,7 @@
 title: Starting a New World
 description: Start your Minecraft server over in a new world, with the seed and type you choose, and keep the old world to go back to.
 summary: Start over, and keep the old world to go back to
-words: create world, new map, change map, reset the world, regenerate, wipe, delete world, seed, superflat, amplified, large biomes, switch worlds, multiple worlds, lost world, world gone, world disappeared, change world, lost inventory, builds gone
+words: create world, new map, change map, reset the world, regenerate, wipe, delete world, seed, superflat, amplified, large biomes, switch worlds, multiple worlds, lost world, world gone, world disappeared, change world, lost inventory, builds gone, prune, trim, unused chunks, reset chunks, MCA Selector
 sidebar:
   order: 4
 ---
@@ -83,3 +83,26 @@ On Fabric, NeoForge and Forge before 26.1, an End whose dragon was killed comes 
 </Steps>
 
 Four end crystals on the exit portal, one on each side, then bring the dragon back.
+
+## Resetting unused land
+A world keeps all the land players have ever come near, so it gets bigger and bigger. To make it smaller, take away the land where nobody has stayed, and your server gets its storage back. When someone goes there again, that land is made anew, with everything your server's Minecraft version has.
+
+What players have built stays, wherever they've spent five minutes or more. Land you've [made beforehand](/minecraft/java-edition/lag/#making-land-beforehand) goes.
+
+<Steps>
+
+1. On QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+
+2. If your server doesn't have Chunky yet, add it on the **Plugins** or **Mods** page, then select **Restart now**.
+
+3. On the **Console** page, run this. It trims your world: the chunks where players have spent less than five minutes are deleted. `6000` is that, in ticks of which a second has 20.
+
+   ```
+   chunky trim minecraft:overworld square 0 0 0 0 outside 6000
+   ```
+
+4. Run `chunky confirm`, then restart your server.
+
+</Steps>
+
+For the Nether or the End, `minecraft:the_nether` or `minecraft:the_end` goes in place of `minecraft:overworld`.

@@ -2,7 +2,7 @@
 title: Uploading a World
 description: Bring a singleplayer world, a downloaded map or a world from another server to your Minecraft server, or download the one your server plays.
 summary: Bring your singleplayer world or a downloaded map to your server
-words: custom world, custom map, transfer, import, migrate, move a save, zip, bring a world in, nether missing, end missing, another host, inventory, download world, world too big
+words: custom world, custom map, transfer, import, migrate, move a save, zip, bring a world in, nether missing, end missing, another host, inventory, download world, Bedrock to Java, convert, Chunker, skyblock, oneblock, parkour map, adventure map
 sidebar:
   order: 3
 ---
@@ -48,6 +48,21 @@ A world on Realms goes through your own game. In Minecraft, select **Minecraft R
 A world can be as big as your server has room for. To send its `.zip` file with an SFTP program instead, such as FileZilla or WinSCP, use the details on the **Settings** page, under **SFTP**. Put it in your server's own folder, and it's listed under **Bring a world in**, with **Bring in** beside it.
 
 A world from a Spigot server on Minecraft 26.1 or newer can't come straight in. [Paper's migration guide](https://docs.papermc.io/paper/migration/) explains what to do first.
+
+## Converting a Bedrock Edition world
+Java Edition and Bedrock Edition can't open each other's worlds, but [Chunker](https://www.chunker.app), a free program for Windows, macOS and Linux, converts them. Land, buildings and chests come along. Animals, villagers and what you carry don't, so put that in a chest first.
+
+<Steps>
+
+1. Get the world as a file. [Export it](/minecraft/bedrock-edition/worlds/#exporting-your-world) from your own game, or [download it](/minecraft/bedrock-edition/worlds/#downloading-your-servers-world) from your server.
+
+2. In Chunker, select **Select archive**, choose the file, then select **Start**.
+
+3. Choose your server's version of Java Edition, or the newest one before it, then select **Convert**, then **Save**.
+
+4. [Upload](#uploading-your-world) the `.zip` file you get.
+
+</Steps>
 
 ## Downloading your server's world
 Your server's world can move to your computer, to keep or to play in singleplayer, with what you carry. Before Minecraft 26.1, a world that was in singleplayer once gives you back what you carried then, so put what you carry now in a chest first.

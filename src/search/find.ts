@@ -39,7 +39,7 @@ export interface Found {
 
 /** Words that say how something is asked, not what: "won't start" and "doesn't start" are one thing. */
 const asked = new Set(
-	'a able after also am an and anybody anyone anything are as at be been best but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need no not of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial us use used uses using very want was way ways we what whats when where which who why will with wont would you your'.split(
+	'a able after also am an and anybody anyone anything are as at be been best between but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need no not of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial us use used uses using very want was way ways we what whats when where which who why will with wont would you your'.split(
 		' '
 	)
 );
@@ -81,6 +81,8 @@ const forms = new Map(
 		loses: 'lost',
 		losing: 'lost',
 		sent: 'send',
+		stole: 'steal',
+		stolen: 'steal',
 		taken: 'take',
 		took: 'take',
 	})
@@ -372,9 +374,10 @@ export function searcher(guides: Guide[]) {
 				// The passage that has the most of the words with its section's title, and a section is about what its title
 				// has all of. Of two with as many, the one that has more of them itself, then the one whose words are worth
 				// more, as "hardcore mode" is about hardcore, then the one that says it isn't so, where that was typed, then the
-				// row that is named so, then the one in the section that fits better.
-				let best = { count: 0, own: 0, worth: 0, denies: 0, name: 0, score: 0, section: 0, passage: '' };
-				sections.forEach(({ passages }, section) =>
+				// row that is named so, then the one in a section that is named so, unless it is for when something fails, then
+				// the guide's opening, which says what the guide is about, then the one in the section that fits better.
+				let best = { count: 0, own: 0, worth: 0, denies: 0, name: 0, about: 0, score: 0, section: 0, passage: '' };
+				sections.forEach(({ id, heading = '', passages }, section) =>
 					passages.forEach((passage, at) => {
 						const line = lines[guide][section][at];
 						const { count: own, worth } = has(line.words);
@@ -382,6 +385,7 @@ export function searcher(guides: Guide[]) {
 						const count = has(line.words, line.title).count + Number(quotes(line)) + Number(titled);
 						const denies = Number(denied !== '' && line.denied.includes(denied));
 						const name = has(line.name).count;
+						const about = id ? 2 * (/^When /.test(heading) ? 0 : has(line.title).count) : 1;
 						const { score } = sectionHas[guide][section];
 						const better =
 							count - best.count ||
@@ -389,8 +393,9 @@ export function searcher(guides: Guide[]) {
 							worth - best.worth ||
 							denies - best.denies ||
 							name - best.name ||
+							about - best.about ||
 							score - best.score;
-						if (count && better > 0) best = { count, own, worth, denies, name, score, section, passage };
+						if (count && better > 0) best = { count, own, worth, denies, name, about, score, section, passage };
 					})
 				);
 				// One word of several, met in passing, says less than the guide's own line.

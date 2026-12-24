@@ -1,0 +1,79 @@
+---
+title: Letting Players Teleport
+description: Let players on your Minecraft server teleport to homes they save, to each other and to the places you choose, with HuskHomes.
+summary: Give players homes and warps, and a way to each other
+words: sethome, /home, tpa, teleport request, /spawn, /back, set spawn, setwarp, random teleport, rtp, wild, hub, lobby, waypoint, fast travel, HuskHomes, EssentialsX, Essentials
+sidebar:
+  order: 6.5
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+In Minecraft itself, only [operators](/minecraft/java-edition/operators/) can teleport. With HuskHomes, a plugin for Paper and a mod for Fabric, every player can: to homes they save, to friends who agree and to the warps you set.
+
+## Adding HuskHomes
+<Steps>
+
+1. On QuackPlane's **Plugins** page, or its **Mods** page if your server runs Fabric, search for HuskHomes, and select **Add** in its row.
+
+2. Select **Restart now**, above the list on that page.
+
+</Steps>
+
+Every player can use these commands from then on.
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `/sethome` | Saves where they stand as their home. With names, such as `/sethome farm`, they can have ten. |
+| `/home` | Takes them home, and `/home farm` to the one of that name. `/homelist` lists them, and `/delhome farm` deletes one. |
+| `/tpa <player>` | Asks a player whether they may come. The other runs `/tpaccept` or `/tpdecline` within a minute. |
+| `/tpahere <player>` | Asks a player to come to them. |
+| `/back` | Takes them to where they last teleported from, or died. |
+| `/rtp` | Takes them somewhere random, up to 5,000 blocks out. |
+
+</Rows>
+
+They stand still for five seconds first. Whoever moves or gets hurt in that time stays where they are.
+
+## Setting warps and a spawn
+A warp is a place anyone can teleport to, such as a shop or an arena. To make one, an [operator](/minecraft/java-edition/operators/) stands there, and runs `/setwarp` with a name for it.
+
+```
+/setwarp shop
+```
+
+Players go there with `/warp shop`, and `/warplist` shows them every warp. `/delwarp shop` deletes it.
+
+`/setspawn` makes the spot you stand on the one that `/spawn` takes players to. New players start there too, and so does anyone who dies with no bed to come back to.
+
+## Changing what players can do
+<Steps>
+
+1. On QuackPlane's **Files** page, open `plugins`, then `HuskHomes`, then `config.yml`. On Fabric, the folder is `config/huskhomes`.
+
+2. Change the settings you want.
+
+3. Restart your Minecraft server.
+
+</Steps>
+
+<Rows>
+
+| Setting | |
+| --- | --- |
+| `max_homes` | How many homes each player can have. |
+| `teleport_warmup_time` | For how many seconds they stand still before they go. With `0`, they go at once. |
+| `disabled_commands` | Commands nobody should have. `['/rtp']` keeps players from making new land far out, which takes up your server's storage. |
+
+</Rows>
+
+## When EssentialsX refuses a command
+EssentialsX has homes and warps too, but as it comes, only operators can use them: everyone else reads "You do not have access to that command." In `plugins/Essentials/config.yml`, set `use-bukkit-permissions` to `false`, and restart your server. Players then have the commands under `player-commands` there, such as `/home` and `/warp`.
+
+If your server has [LuckPerms](/minecraft/java-edition/ranks/), that list doesn't count. Allow each command for everyone instead:
+
+```
+lp group default permission set essentials.home true
+```

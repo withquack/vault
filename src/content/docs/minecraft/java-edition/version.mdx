@@ -2,7 +2,7 @@
 title: Changing the Minecraft Version
 description: Update your Minecraft server to a new version of Minecraft, or go back to an older one, with a backup taken before each change.
 summary: Update to a new Minecraft version, or go back to an older one
-words: update server, upgrade, downgrade, unsupported Java
+words: update server, upgrade, downgrade, unsupported Java, new biomes, new structures, ViaVersion, ViaBackwards, ViaRewind, protocol
 sidebar:
   order: 10
 ---
@@ -24,6 +24,8 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
 
 </Steps>
 
+Land where players have been stays as it was. What the new version brings to it, such as biomes, is in land nobody has been to yet, so go further out, or [reset the land nobody uses](/minecraft/java-edition/new-world/#resetting-unused-land).
+
 ## If you have plugins, mods or data packs
 <Rows>
 
@@ -39,6 +41,18 @@ A world opened on a newer version of Minecraft can't be opened on an older one a
 To undo an update, restore the backup QuackPlane took before it, on the **Backups** page. Its name is "Before", then both versions, and it's kept for 14 days. Your server runs the old one again, with everything as it was then.
 
 If you choose an older version under **Software** instead, your server starts a new world, as it can't open the one you have. That one stays on the **Worlds** page.
+
+## Letting other versions join
+With two plugins, friends can join your Paper server from a different version of Minecraft. Add them on the **Plugins** page, then select **Restart now**.
+
+<Rows>
+
+| Plugin | |
+| --- | --- |
+| ViaVersion | For friends whose Minecraft is newer than your server's. After Minecraft updates, update ViaVersion too, so it knows the new version. |
+| ViaBackwards | For friends whose Minecraft is older. ViaVersion comes with it. A block their version doesn't have yet looks like another one to them. |
+
+</Rows>
 
 ## When a plugin or mod needs a newer Java
 QuackPlane says so when you add it, such as "needs Java 25", or the console says `UnsupportedClassVersionError` as your server starts. If your server stays down, its **Console** page has a button that changes it. Otherwise, on the **Settings** page, under **Software**, choose a later **Java**, then select **Apply the change**, then **Back up and change**.

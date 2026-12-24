@@ -2,7 +2,9 @@
 title: Making a Player an Operator
 description: Let yourself or another player use server commands in-game on your Minecraft server.
 summary: Let a player use commands in-game
-words: admin, OP, deop, moderator, permissions, cheats, ranks, groups, LuckPerms, command list, give items, change the time, broadcast, announcement
+words: admin, OP, deop, permissions, cheats, command list, /tp, give items, change the time, broadcast, announcement
+says:
+  - Unknown or incomplete command. See below for error
 sidebar:
   order: 7
 ---
@@ -52,4 +54,4 @@ Operators get level 4 by default, which runs every command. To give new operator
 
 Each operator's level is kept in `ops.json`, in your Minecraft server's root file directory, so operators you made before keep theirs. To change one player's level, stop your server, change their `level` there, and start it again.
 
-For ranks, or players who may use only the commands you pick, add the LuckPerms [plugin](/minecraft/java-edition/plugins/) or [mod](/minecraft/java-edition/mods/). [Its wiki](https://luckperms.net/wiki/Usage) has the steps.
+For ranks that can use only the commands you pick, see [Giving Players Ranks](/minecraft/java-edition/ranks/).

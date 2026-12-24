@@ -56,6 +56,18 @@ const among: Record<string, string[]> = {
 		'java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Overworld settings missing',
 		'WorldGenSettings: Failed to get element ResourceKey[minecraft:worldgen/noise_settings / a:b]; No key preset in MapLike[{biomes:[{biome:"a:b"',
 	],
+	'minecraft/java-edition/griefing': [
+		'grief', 'griefer', 'griefing', 'anti grief', 'protect my house', 'lock chest', 'worldguard', 'someone destroyed my house',
+		'who stole from my chest', 'fabric grief protection', 'griefprevention', 'coreprotect',
+	],
+	'minecraft/java-edition/griefing#letting-players-claim-their-land': ['claim land', 'protect chest'],
+	'minecraft/java-edition/griefing#protecting-the-spawn': ['protect spawn'],
+	'minecraft/java-edition/griefing#undoing-what-a-griefer-did': ['rollback', 'undo griefing', 'someone griefed my server'],
+	'minecraft/java-edition/griefing#protecting-builds-on-a-fabric-server': ['flan', 'ledger'],
+	'minecraft/java-edition/homes': ['teleport', 'teleport player', 'let players teleport', 'tpa plugin', 'lobby'],
+	'minecraft/java-edition/homes#adding-huskhomes': ['home', '/home', 'sethome', 'set home', 'tpa', 'rtp', 'huskhomes'],
+	'minecraft/java-edition/homes#setting-warps-and-a-spawn': ['warp', 'how to make a warp', '/spawn'],
+	'minecraft/java-edition/homes#when-essentialsx-refuses-a-command': ['essentialsx', 'You do not have access to that command.'],
 	'minecraft/java-edition/inviting': [
 		"can't connect", 'how do i add friends', 'own domain', 'invite link', 'join link', 'ip address', 'server address',
 		'child account', 'add people', "people can't join", 'best way to invite friends', 'trying to join',
@@ -95,10 +107,10 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/new-world or minecraft/java-edition/worlds': ['old world', 'switch back to old world'],
 	'minecraft/java-edition/operators': [
-		'op', 'give op', 'operater', 'admin', 'make my friend admin', 'permissions', 'ranks', 'luckperms', 'luck perms', 'teleport', 'give items',
-		'who gave him op', 'took op away',
+		'op', 'give op', 'operater', 'admin', 'make my friend admin', 'give items', 'who gave him op', 'took op away',
+		'unknown command', 'tp Goose<--[HERE] Unknown or incomplete command, see below for error',
 	],
-	'minecraft/java-edition/operators#using-commands': ['commands', 'use commands', 'make it day', 'teleport player', 'command list'],
+	'minecraft/java-edition/operators#using-commands': ['commands', 'use commands', 'make it day', 'tp', 'command list'],
 	'minecraft/java-edition/plugins': [
 		'plugin', 'plugns', 'how to install plugins', 'bukkit', 'open port', 'open a port', 'port forwarding', 'bluemap',
 		'blue map', 'dynmap', 'multiverse', 'best way to add plugins', 'guide to plugins', 'use plugins', 'broken plugin',
@@ -109,6 +121,13 @@ const among: Record<string, string[]> = {
 		"Could not load 'plugins/Essentials.jar' in 'plugins'",
 	],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voicechat', 'simple voice chat'],
+	'minecraft/java-edition/ranks': [
+		'ranks', 'rank plugin', 'luckperms', 'luck perms', 'moderator', 'staff', 'permissions', 'permission plugin', 'you do not have permission',
+		"I'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is a mistake.",
+	],
+	'minecraft/java-edition/ranks#making-a-rank': ['how to make ranks'],
+	'minecraft/java-edition/ranks#showing-ranks-in-chat': ['prefix', 'chat prefix', 'tab list'],
+	'minecraft/java-edition/ranks#making-ranks-on-a-modded-server': ['luckperms fabric'],
 	'minecraft/java-edition/resource-pack': [
 		'resource pack', 'resourcepack', 'texturepack', 'resource pack not loading', 'update resource pack',
 		'force everyone to use my resource pack',
@@ -130,13 +149,17 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/software#going-back': ['back to paper'],
 	'minecraft/java-edition/settings#setting-the-spawn-point': ['set spawn', 'change spawn point', 'setworldspawn'],
 	'minecraft/java-edition/settings#changing-game-rules': [
-		'i died and lost my items', 'dont lose items when you die', 'keep my stuff when i die',
+		'i died and lost my items', 'dont lose items when you die', 'keep my stuff when i die', 'disable tnt', 'stop creepers from destroying blocks',
 	],
-	'minecraft/java-edition/settings#changing-serverproperties': ['protect my house'],
+	'minecraft/java-edition/settings#changing-serverproperties': ['color in motd', 'cant build', 'cant build at spawn'],
+	'minecraft/java-edition/settings#having-players-agree-to-your-rules': ['code of conduct', 'server rules', 'rules before joining'],
 	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['gamemode', 'stop rain'],
 	'minecraft/java-edition/version': ['minecraftversion', '1.21.11', '26.3', 'update to 1.20.1', 'unsupported java version'],
 	'minecraft/java-edition/version#updating-your-server': ['update', 'update server', 'update minecraft'],
 	'minecraft/java-edition/version#going-back-to-an-older-version': ['undo update', 'older version'],
+	'minecraft/java-edition/version#letting-other-versions-join': [
+		'viaversion', 'let older versions join', 'friends have a newer version', "different version can't join",
+	],
 	'minecraft/java-edition/version#when-a-plugin-or-mod-needs-a-newer-java': ['needs java 25', 'UnsupportedClassVersionError'],
 	'minecraft/java-edition/version#when-the-console-says-your-server-is-behind': [
 		'builds behind', '*** Currently you are 12 builds behind ***',
@@ -145,7 +168,7 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/whitelist': [
 		'whitelist', 'whitlist', 'white list', 'white-list', 'whitelist off', 'private server', 'online mode', 'offline mode',
-		'cracked players', 'kick someone', 'ban someone', 'ban player', 'unban', 'griefer', 'password', 'server password',
+		'cracked players', 'kick someone', 'ban someone', 'ban player', 'unban', 'password', 'server password',
 		'only friends', 'kick a player',
 	],
 	'minecraft/java-edition/whitelist#keeping-one-player-out': ['ban'],
@@ -154,10 +177,21 @@ const among: Record<string, string[]> = {
 		'upload world', 'upload my world', 'world folder', 'copy my singleplayer world', 'nether missing',
 		'inventory lost after moving world', 'i brought my world',
 	],
+	'minecraft/java-edition/worlds#converting-a-bedrock-edition-world': [
+		'convert bedrock world', 'bedrock to java',
+		"Mudflats is a Bedrock world, and this server runs Java Edition: the two can't open each other's worlds.",
+	],
 	'minecraft/java-edition/worlds#downloading-your-servers-world': [
 		'download world', 'download my world', 'download server world', 'move server world to singleplayer', 'saves folder',
 		'server world wont open in singleplayer',
 	],
+	'minecraft/java-edition/new-world#resetting-unused-land': [
+		'world too big', 'make world smaller', 'how to make the world smaller', 'delete unused chunks', 'trim world',
+	],
+	'minecraft/java-edition/xray': ['xray', 'x-ray', 'x ray', 'stop xray', 'hacker', 'anti cheat'],
+	'minecraft/java-edition/xray#hiding-ores-on-a-paper-server': ['anti xray', 'hide ores'],
+	'minecraft/java-edition/xray#hiding-ores-on-a-fabric-or-neoforge-server': ['antixray fabric'],
+	'minecraft/java-edition/xray#finding-out-who-cheats': ['who mined diamonds', 'someone is cheating'],
 	'minecraft/bedrock-edition/addons': [
 		'add on pack', 'mc addon', 'mc pack', 'behaviour pack', 'resource pack', 'texture pack', 'texturepack', 'my add on broke',
 	],
@@ -181,7 +215,11 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/bedrock-edition/new-world': ['new world', 'new seed', 'realistic seed', 'lost world', 'world gone', 'my builds are gone'],
 	'minecraft/bedrock-edition/new-world#making-a-new-world': ['find seed'],
-	'minecraft/bedrock-edition/operators': ['moderator', 'cheats', 'teleport'],
+	'minecraft/bedrock-edition/operators': [
+		'moderator', 'cheats', 'teleport', 'unknown command',
+		'Unknown command: gamemode. Please check that the command exists and that you have permission to use it.',
+	],
+	'minecraft/bedrock-edition/operators#letting-operators-use-cheats': ["Cheats aren't enabled in this world."],
 	'minecraft/bedrock-edition/operators#using-commands': ['commands', 'make it day', 'stop rain', 'give items', 'send message'],
 	'minecraft/bedrock-edition/settings': [
 		'player limit', 'more players', 'game mode', 'creative mode', 'daylight cycle', 'coordinates', 'phantoms', 'slots', 'laggy',
@@ -191,6 +229,10 @@ const among: Record<string, string[]> = {
 	'minecraft/bedrock-edition/updating': ['latest version', 'server version', 'update server', '26.71'],
 	'minecraft/bedrock-edition/updating or minecraft/bedrock-edition/inviting': ['outdated server'],
 	'minecraft/bedrock-edition/worlds': ['transfer world', 'realm', 'broken world'],
+	'minecraft/bedrock-edition/worlds#converting-a-java-edition-world': [
+		'convert java world', 'java to bedrock',
+		"Mudflats is a Java world, and this server runs Bedrock Edition: the two can't open each other's worlds.",
+	],
 	'minecraft/bedrock-edition/worlds#downloading-your-servers-world': ['download world', 'download my world'],
 	'minecraft/bedrock-edition/worlds#when-your-world-is-corrupted': ['corrupted world', 'damaged world'],
 	'terraria/commands': [
@@ -249,7 +291,7 @@ const among: Record<string, string[]> = {
 /** What is typed anywhere else. Where the games' guides have one name, Java Edition's is first, as the site has them. */
 const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends': [
-		'geyser', 'floodgate', 'flood gate', 'viaversion', 'crossplay java bedrock', 'can bedrock join java',
+		'geyser', 'floodgate', 'flood gate', 'crossplay java bedrock', 'can bedrock join java',
 		'bedrock players on java server', 'can bedrock players join', "bedrock player can't join", 'play java on phone',
 	],
 	'minecraft/java-edition/bedrock-friends or minecraft/bedrock-edition/consoles': ['xbox friends on java server'],
@@ -276,7 +318,11 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/lag': ['im lagging'],
 	'minecraft/java-edition/operators': ['deop', 'am i op'],
 	'minecraft/java-edition/operators or valheim/admins': ['admin', 'how to become admin'],
-	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'votifier', 'worldedit', 'essentials'],
+	'minecraft/java-edition/griefing': ['griefing', 'land claim', 'coreprotect'],
+	'minecraft/java-edition/homes': ['sethome', 'let players teleport', 'essentials'],
+	'minecraft/java-edition/ranks': ['ranks', 'luckperms', 'vip'],
+	'minecraft/java-edition/xray': ['xray', 'anti-xray', 'antixray'],
+	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'votifier', 'worldedit'],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voice chat'],
 	'minecraft/java-edition/resource-pack': ['resourcepack', "Server resource pack couldn't be applied"],
 	'minecraft/java-edition/resource-pack or minecraft/bedrock-edition/addons': ['texture pack', 'texturepacks'],
@@ -287,11 +333,12 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/software': ['paper to fabric', 'install forge', 'fabric server', 'vanilla server', 'server jar', 'papermc'],
 	'minecraft/java-edition/version': [
 		'26.4', '1.20.1', 'update to 26.4', 'change version to 1.21.4', 'downgrade', 'downgrade to 1.20.4', 'java version',
-		'java 21', 'UnsupportedClassVersionError',
+		'java 21', 'UnsupportedClassVersionError', 'viaversion',
 	],
 	'minecraft/java-edition/whitelist': ['whitelist', 'white list', 'ban', 'kick', 'pardon', 'online-mode', 'online mode', 'cracked', 'password', 'private server'],
 	'minecraft/java-edition/worlds': ['upload world', 'singleplayer', 'download world'],
-	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['ftp', 'sftp', 'filezilla', 'winscp', 'world too big'],
+	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['ftp', 'sftp', 'filezilla', 'winscp'],
+	'minecraft/java-edition/new-world#resetting-unused-land': ['world too big'],
 	'minecraft/java-edition/worlds or minecraft/java-edition/new-world or minecraft/java-edition/settings': ['nether'],
 	'minecraft/bedrock-edition/addons': [
 		'addon', 'addons', 'add-ons', 'add ons', 'mcpack', 'behavior pack', 'manifest.json', 'experimental features',
