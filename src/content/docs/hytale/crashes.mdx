@@ -1,0 +1,68 @@
+---
+title: Fixing a Crashed Server
+description: Find out why your Hytale server crashed or won't start, and put it right, whether it's a mod, a setting or its memory.
+summary: Find out why your server crashed or won't start, and put it right
+words: failed to boot, not booting, boot error, won't start, server won't start, not starting, failed to start, stuck on starting, crash loop, restart loop, server down, server stopped by itself, not working after update, server errors
+says:
+  - Failed to boot HytaleServer!
+  - Server failed to boot.
+  - The server stopped unexpectedly. Please try again in a moment.
+  - The world you were on has crashed (possibly caused by …)
+  - The world "…" crashed and the server is shutting down
+  - No world available to join
+sidebar:
+  order: 9
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
+
+If your Hytale server won't start, or crashes while it runs, the lines with `SEVERE` in them on QuackPlane's **Console** page say why. Most often it's a mod: an update of Hytale can break the mods made for the one before, and one broken mod stops the whole server.
+
+:::caution
+A world played without a mod can lose the blocks and items that came from it. Before you delete a mod's file, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+:::
+
+## When it's a mod
+The console names a mod with its maker first, such as `Goose:GeeseMzing`. Find what it says below, do what stands under it, and start your server again. The mods are on QuackPlane's **Files** page, in the `Server` folder, under `mods`.
+
+<Rows>
+
+| The console says | |
+| --- | --- |
+| Failed to setup plugin …<br />Failed to start …<br />Failed to load plugin …<br />Mod … failed to load. Check for mod updates or contact the mod author. | The mod doesn't work with your server's version of Hytale. [Update it](/hytale/mods/#installing-and-updating-mods). If there's no newer version yet, delete its file. {/* words: NoSuchMethodError, NoClassDefFoundError, broken mod */} |
+| Exception in thread … potentially caused by … | The mod at the end of the line crashed your world. Update it, or delete its file. {/* words: world crashed */} |
+| Tried to load duplicate plugin: …<br />Duplicate asset pack … | The mod is there twice, such as its old file beside the new one. Delete the older file. |
+| Failed to load '…' because the dependency '…' could not be found!<br />Missing required dependencies: | The first mod named there needs the second. Install that one too. {/* words: missing dependency */} |
+| Failed to load '…' because version of dependency '…' does not satisfy '…'! | The first mod named there needs another version of the second. Update both. |
+| Failed to load manifest for plugin at …<br />Failed to load pending plugin from '…'. Failed to load manifest file! | Your server starts without this mod, as it can't read its file. Download the mod again, for the version of Hytale your server runs. {/* words: mod not loading, mods not working */} |
+| Skipping pack at …: missing or invalid manifest.json | If it's a folder, nothing is wrong: a mod keeps its settings there. If it's a `.zip` file, the mod is in a folder or file inside it. Unzip it, and upload what's in it. |
+| One or more plugins are targeting a different server version.<br />It is recommended to update these asset packs to ensure compatibility: … | Your server runs all the same. The mods are made for another version of Hytale, so look for newer ones. |
+
+</Rows>
+
+## When it isn't a mod
+A mistake in a settings file, or too little memory, stops a server as well.
+
+<Rows>
+
+| The console says | |
+| --- | --- |
+| Failed to load from primary file …, trying backup file<br />Failed to read server config!<br />Unexpected character: … | A settings file has a mistake in it, such as a missing comma. It's the one named there, or one of the mod named beside it, in a folder such as `mods/Goose_GeeseMzing`. Correct it, or delete it to have it made again as it first was. {/* words: config error */} |
+| java.lang.OutOfMemoryError | Your server ran out of memory. [Give it less to do](/hytale/lag/#giving-your-server-less-to-do), and remove mods you can do without. If it still runs out, get more: on QuackPlane's **Settings** page, under **Size**, select **Change size**. {/* words: out of memory, memory leak */} |
+
+</Rows>
+
+## When the console doesn't say
+Undo what you changed last, such as a mod you've added. If that doesn't help, find out whether it's a mod at all:
+
+<Steps>
+
+1. On QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+
+2. On the **Files** page, open the `Server` folder, rename `mods` to `mods-off`, and start your server.
+
+3. If it starts now, it's one of the mods. Stop it, delete the new `mods` folder, and rename `mods-off` back to `mods`. Then turn off one mod at a time, the newest first, until your server starts: open the mod's file, select **Rename**, and put `.off` at the end of its name. {/* words: disable a mod, turn off a mod */}
+
+4. If it doesn't start without mods either, go back to the newest backup from before it first failed. On the **Backups** page, select that one, then **Restore**, then **Restore this backup**. Whatever players have built since is lost. {/* words: restore, corrupted world, broken world */}
+
+</Steps>

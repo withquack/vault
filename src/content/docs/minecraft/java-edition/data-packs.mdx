@@ -12,13 +12,13 @@ import Rows from '../../../../theme/Rows.astro';
 A data pack changes how a world plays, such as its recipes, its mobs or the land itself. Every Java Edition server on Minecraft 1.13 or newer takes them, with or without plugins or mods, and players don't have to install anything.
 
 :::caution
-Before Minecraft 26.1, a pack that makes land, such as Terralith, [can't be taken off its world again](#removing-a-data-pack).
+Before Minecraft 26.1, a pack with biomes of its own, such as Terralith or Incendium, [can't be taken off its world again](#removing-a-data-pack).
 :::
 
 ## Installing a data pack
 <Steps>
 
-1. Download a pack for exactly the Minecraft version your server runs, from [Modrinth](https://modrinth.com/datapacks) or [Vanilla Tweaks](https://vanillatweaks.net/picker/datapacks/). On Modrinth, its files are under **Versions**: take one with **Data Pack** as its platform.
+1. Download a pack for exactly the Minecraft version your server runs, from [Modrinth](https://modrinth.com/datapacks) or [Vanilla Tweaks](https://vanillatweaks.net/picker/datapacks/). One for another version can keep your server from starting. On Modrinth, a pack's files are under **Versions**: take one with **Data Pack** as its platform.
 
 2. Leave the `.zip` file as it is, unless its name ends in `UNZIP_ME`, as Vanilla Tweaks has it. Unzip that one: it holds a `.zip` file for each pack you picked.
 
@@ -28,7 +28,17 @@ Before Minecraft 26.1, a pack that makes land, such as Terralith, [can't be take
 
 </Steps>
 
-To see which packs your server loaded, run `datapack list` on its **Console** page.
+To see which packs your server loaded, run `datapack list` on its **Console** page. If one's there but does nothing, it's made for another Minecraft version. {/* words: datapack not working */}
+
+Where two packs change the same thing, such as the land, the one later in that list counts. To put a pack last, run these with its name:
+
+```
+datapack disable "file/goose.zip"
+```
+
+```
+datapack enable "file/goose.zip" last
+```
 
 ## Starting a new world with a pack
 A pack that changes the land only does so where nobody has been yet. To have it everywhere, put it in before Minecraft makes the world. {/* words: Terralith, Incendium, biomes, structures, world generation, worldgen */}
@@ -45,7 +55,7 @@ A pack that changes the land only does so where nobody has been yet. To have it 
 
 ## Removing a data pack
 :::caution
-If the pack makes land, leave it in any world played with it before Minecraft 26.1: your server doesn't start without it, even after an update. In a newer world, the land stays, but its biomes turn into plains, and new land doesn't fit onto it. Take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+If the pack has biomes of its own, as Terralith, Incendium, Nullscape and Stellarity do, leave it in any world played with it before Minecraft 26.1: your server doesn't start without it, even after an update. In a newer world, those biomes turn into plains. Whichever pack changed the land, what's there stays, and new land doesn't fit onto it. Take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
 :::
 
 Delete the pack's `.zip` file from `datapacks`, and restart your server.
@@ -55,7 +65,8 @@ Delete the pack's `.zip` file from `datapacks`, and restart your server.
 
 | The console says | |
 | --- | --- |
-| Failed to load datapacks, can't proceed with server load<br />Overworld settings missing<br />No key preset in MapLike[…<br />Failed to get element ResourceKey[minecraft:… | A pack doesn't work on your server, or the pack or mod that made your world's land is gone. The last line of the log says which, and the button under it leads to where you put it right. If there's no button, [look for another cause](/minecraft/java-edition/crashes/#when-quackplane-cant-tell-why). |
+| Failed to load datapacks, can't proceed with server load<br />Registry loading errors:<br />Failed to parse … from pack file/…<br />Overworld settings missing<br />No key preset in MapLike[…<br />Failed to get element ResourceKey[minecraft:… | A pack doesn't work on your server, or the pack or mod that made your world's land is gone. The last line of the log says which, and the button under it leads to where you put it right. If there's no button, [look for another cause](/minecraft/java-edition/crashes/#when-quackplane-cant-tell-why). |
+| Couldn't parse data file …<br />Failed to load function … | Your server leaves out this part of the pack, such as a recipe, as it's made for another Minecraft version. Get the pack for yours. |
 | Missing data pack … | This pack or mod was in your world, and is gone. If your server starts without it, it says so only once. |
 | Recoverable errors when loading section … | The pack or mod that this land was made with is gone. Each piece of land says so once, as its biomes turn into plains. The blocks and items of a mod are lost there. |
 | Missing metadata in pack file/… | The file isn't a pack itself, but holds one in a folder, or several. Unzip it, and upload what's in it. |
