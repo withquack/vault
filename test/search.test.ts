@@ -495,6 +495,7 @@ const among: Record<string, string[]> = {
 	'valheim/mods': ['r2 modman', 'bep inex', 'download mods', 'how do i use mods', 'modpack'],
 	'valheim/mods#adding-a-mod': ['friends need the mods too'],
 	'valheim/mods#updating-and-removing-mods': ['uninstall mod'],
+	'valheim/mods#when-a-mod-doesnt-work': ['broken mod', 'MissingMethodException', 'mods not working after update'],
 	'valheim/mods#when-your-server-doesnt-start': ["won't start", 'server not starting', 'stuck on starting', 'keeps crashing', 'crashes on startup'],
 	'valheim/new-world': ['new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over', 'deep north', 'new biomes'],
 	'valheim/whitelist': ['ban'],
