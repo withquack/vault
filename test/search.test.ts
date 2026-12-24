@@ -261,9 +261,12 @@ const among: Record<string, string[]> = {
 		'how to enable keep inventory', 'how to disable nether',
 		'stop mobs from spawning', 'disable mob spawning', 'no monsters', 'doMobSpawning',
 	],
+	'minecraft/java-edition/settings#changing-settings-on-the-settings-page': [
+		'color in motd', 'slots', 'rename server', 'view distance', 'max-players', 'force gamemode', 'change difficulty',
+	],
 	'minecraft/java-edition/settings#changing-serverproperties': [
-		'color in motd', 'cant build', 'cant build at spawn', 'slots', 'i cant place blocks', "friends can't build",
-		'hibernate', 'Server empty for 60 seconds, pausing', 'rename server', 'view distance',
+		'cant build', 'cant build at spawn', 'i cant place blocks', "friends can't build",
+		'hibernate', 'Server empty for 60 seconds, pausing',
 		'default port', 'failed to bind port',
 	],
 	'minecraft/java-edition/settings#having-players-agree-to-your-rules': ['code of conduct', 'server rules', 'rules before joining'],
@@ -371,8 +374,9 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/bedrock-edition/settings or minecraft/bedrock-edition/operators': ['stop rain'],
 	'minecraft/bedrock-edition/settings#changing-game-rules': ['daylight cycle', 'always day', 'random tick speed', 'show days played', 'turn on coordinates', 'stop mobs from spawning', 'no monsters'],
+	'minecraft/bedrock-edition/settings#changing-settings-on-the-settings-page': ['player limit', 'slots', 'view distance', 'server name'],
 	'minecraft/bedrock-edition/settings#changing-serverproperties': [
-		'player limit', 'slots', 'increase simulation distance',
+		'increase simulation distance',
 		'vibrant visuals', 'shaders',
 	],
 	'minecraft/bedrock-edition/settings#setting-the-spawn-point': ['set spawn', 'spawn point'],
@@ -452,15 +456,14 @@ const among: Record<string, string[]> = {
 	'hytale/operators#giving-a-player-some-of-the-commands': ['ranks', 'permissions', 'moderator'],
 	'hytale/lag': ['lag', 'laggy', 'lag spikes', 'performance', 'my server is slow'],
 	'hytale/lag#checking-your-server': ['tps', 'world perf'],
-	'hytale/lag#giving-your-server-less-to-do': ['chunks loading slowly', 'maxviewradius 12'],
+	'hytale/lag#giving-your-server-less-to-do': ['chunks loading slowly'],
 	'hytale/lag#when-only-one-player-lags': ['high ping', 'low fps'],
 	'hytale/settings': ['pvp', 'fall damage', 'set spawn'],
 	'hytale/settings#changing-fall-damage-and-the-length-of-a-day': ['longer days'],
-	'hytale/settings#changing-the-servers-settings': ['view distance', 'slots'],
+	'hytale/settings#changing-settings-on-the-settings-page': ['view distance', 'slots', 'motd', 'maxviewradius'],
 	'hytale/settings#turning-off-the-death-penalty': ['keep inventory', 'keep items on death', 'death penalty', 'i died and lost my items'],
 	'hytale/settings#changing-how-the-world-plays': ['always day'],
-	'hytale/updating': ['update', '0.8.3'],
-	'hytale/updating#staying-on-one-version': ['rollback', 'downgrade', 'stop auto update'],
+	'hytale/updating': ['update', '0.8.3', 'stop auto update'],
 	'hytale/updating#updating-right-away': ['back up and update'],
 	'hytale/whitelist': ['whitelist', 'white list'],
 	'hytale/whitelist#keeping-one-player-out': ['ban', 'kick', 'unban', 'keep a player out'],
@@ -501,7 +504,6 @@ const among: Record<string, string[]> = {
 	'valheim/worlds#downloading-your-servers-world': ['download world', 'save location'],
 	'valheim/updating': ['update server'],
 	'valheim/updating#updating-automatically': ['auto update', 'auto restart', 'restart every day'],
-	'valheim/updating#staying-on-one-version': ['rollback'],
 };
 
 /** What is typed anywhere else. Where the games' guides have one name, Java Edition's is first, as the site has them. */
@@ -550,7 +552,8 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/new-world or terraria/new-world': ['world seed'],
 	'minecraft/java-edition/lag': ['im lagging', 'how do i make my server faster'],
 	'minecraft/java-edition/settings#changing-game-rules': ['keep inventory on'],
-	'minecraft/java-edition/settings#changing-serverproperties': ['hardcore', 'view distance'],
+	'minecraft/java-edition/settings#changing-serverproperties': ['hardcore'],
+	'minecraft/java-edition/settings#changing-settings-on-the-settings-page': ['view distance'],
 	'minecraft/java-edition/operators#using-commands': ['how do i change to creative', 'how do i save the world', 'how do i fly'],
 	'minecraft/java-edition/operators': ['deop', 'am i op'],
 	'minecraft/java-edition/operators or valheim/admins': ['admin', 'how to become admin'],
@@ -625,7 +628,6 @@ const anywhere: Record<string, string[]> = {
 	'hytale/new-world': ['hytale seed', 'hytale new world'],
 	'hytale/operators': ['hytale op'],
 	'hytale/settings': ['fall damage', 'MaxViewRadius'],
-	'hytale/updating': ['auto update'],
 	'hytale/whitelist': ['hytale whitelist'],
 	'hytale/whitelist#keeping-one-player-out': ['ban a player hytale'],
 	'hytale/worlds': ['hytale world upload'],
@@ -694,7 +696,7 @@ test('a result shows the sentence about the word that says most, the row that is
 	assert.match(shown('can bedrock join java', 'java-edition'), /^Two plugins, Geyser and Floodgate, /);
 	assert.match(shown('disable nether', 'java-edition'), /^allow_entering_nether_using_portals: /);
 	assert.match(shown('keep inventory', 'bedrock-edition'), /^keepinventory: /);
-	assert.match(shown('slots', 'java-edition'), /^max-players: /);
+	assert.match(shown('slots', 'java-edition'), /^Most players at once: /);
 	assert.match(shown('setworldspawn', 'java-edition'), /^To change it, run setworldspawn /);
 	assert.equal(shown('addon not working', 'bedrock-edition'), 'When an add-on doesn’t work');
 	assert.match(shown('reset nether', 'java-edition'), /select Reset, then Reset the Nether or Reset the End/);

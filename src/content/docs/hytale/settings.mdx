@@ -9,45 +9,21 @@ sidebar:
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../theme/Rows.astro';
 
-Your Hytale server's settings are in three places: a file for the server itself, commands for how its world plays, and the world's own file, for what the commands can't change.
+Your Hytale server's settings are in three places: QuackPlane's **Settings** page, its **Console** page, for how the world plays, and the world's own file, for the rest.
 
-## Changing the server's settings
-<Steps>
-
-1. Stop your Hytale server. It writes to the file while it runs, and can undo your changes.
-
-2. On QuackPlane's **Files** page, open the `Server` folder, then `config.json`, and change the values you want. Keep every quote, comma and bracket: with a mistake in the file, your server starts with the settings it had before, or [doesn't start](/hytale/crashes/#when-it-isnt-a-mod).
-
-   ```json title="Server/config.json"
-   {
-     "ServerName": "Quackcraft",
-     "MOTD": "",
-     "Password": "geese-only",
-     "MaxPlayers": 10,
-     "MaxViewRadius": 12,
-     "Defaults": {
-       "World": "default",
-       "GameMode": "Adventure"
-     }
-   }
-   ```
-
-3. Start your Hytale server.
-
-</Steps>
-
-The file has more in it than this. Leave the rest as it is.
+## Changing settings on the Settings page
+On QuackPlane's **Settings** page, under **Game settings**, change what you want, select **Save**, then **Restart now**. {/* words: server config */}
 
 <Rows>
 
 | Setting | |
 | --- | --- |
-| `ServerName` | Your server's name. |
-| `MOTD` | Your server's message of the day. |
-| `Password` | What players have to enter to join. With nothing between the quotes, there's no password. |
-| `MaxPlayers` | How many players can be online at once. {/* words: slots, more players, how many players */} |
-| `MaxViewRadius` | The view distance, in chunks of 32 blocks. It takes more memory than anything else: if [your server lags](/hytale/lag/) or runs short, lower it first. {/* words: view distance, render distance, memory */} |
-| `GameMode` | The game mode players start in: `Adventure` or `Creative`. |
+| **Name players see** | Your server's name in players' server lists. {/* words: server name, ServerName, rename */} |
+| **Message of the day** | The line under its name there. {/* words: MOTD */} |
+| **Password** | What players enter to join. Left empty, anyone with your server's address can. |
+| **Most players at once** | How many players can be online. {/* words: slots, max players, MaxPlayers, more players, how many players */} |
+| **View distance** | How far players can see, in chunks of 32 blocks. It takes more memory than anything else: if [your server lags](/hytale/lag/) or runs short, lower it first. {/* words: render distance, MaxViewRadius */} |
+| **Game mode** | The game mode new players start in: **Adventure** or **Creative**. {/* words: gamemode */} |
 
 </Rows>
 

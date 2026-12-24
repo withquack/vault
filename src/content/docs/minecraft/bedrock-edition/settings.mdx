@@ -9,19 +9,21 @@ sidebar:
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../../theme/Rows.astro';
 
-Your Bedrock Edition server's settings are in three places: QuackPlane's **Settings** page, `server.properties`, and game rules, for how its world plays.
+Your Bedrock Edition server's settings are in three places: QuackPlane's **Settings** page, `server.properties`, for what isn't there, and game rules, for how its world plays.
 
 ## Changing settings on the Settings page
-QuackPlane writes these into `server.properties` each time your server starts, so change them on its **Settings** page, under **Game settings**, not in the file. Select **Save**, and a change applies when you restart your server.
+On QuackPlane's **Settings** page, under **Game settings**, change what you want, select **Save**, then **Restart now**.
 
 <Rows>
 
 | Setting | |
 | --- | --- |
-| **Server Name** | The name players see in their server list. |
-| **Gamemode** | The game mode players start in: `survival`, `creative` or `adventure`. A world keeps the one it was made with, unless you also set `force-gamemode` to `true` in `server.properties`. Once a world has been in `creative`, nobody can earn achievements in it again. |
-| **Difficulty** | `peaceful`, `easy`, `normal` or `hard`. |
-| **Allow cheats** | With `true`, [operators](/minecraft/bedrock-edition/operators/) can use commands such as `/gamemode` and `/tp`, but [achievements end](/minecraft/bedrock-edition/operators/#letting-operators-use-cheats) for good. |
+| **Name players see** | Your server's name in players' server lists. {/* words: server name, server-name, rename */} |
+| **Most players at once** | How many players can be online. {/* words: player limit, slots, max players, max-players, more players */} |
+| **View distance** | The furthest players can see, in chunks of 16 blocks. It starts at **32 chunks**: if [your server lags](/minecraft/bedrock-edition/lag/), lower it first. {/* words: render distance, view-distance */} |
+| **Difficulty** | **Peaceful**, **Easy**, **Normal** or **Hard**. {/* words: change difficulty, server difficulty */} |
+| **Game mode** | The game mode new worlds start in. A world keeps the one it was made with, unless you also check **Put everyone in it as they join**. Once everyone has been put in **Creative**, nobody can earn achievements in that world again. {/* words: gamemode, server gamemode, server gamemodes, survival, creative, force-gamemode */} |
+| **Allow cheats** | [Operators](/minecraft/bedrock-edition/operators/) can use commands such as `/gamemode` and `/tp`, but [achievements end](/minecraft/bedrock-edition/operators/#letting-operators-use-cheats) for good. |
 
 </Rows>
 
@@ -33,8 +35,8 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 2. On QuackPlane's **Files** page, open `server.properties`, and change the settings you want. Each one is a line of `name=value`.
 
    ```properties title="server.properties"
-   max-players=20
-   view-distance=16
+   tick-distance=6
+   player-idle-timeout=15
    ```
 
 3. Start your Minecraft server.
@@ -45,8 +47,6 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 
 | Setting | |
 | --- | --- |
-| `max-players` | How many players can be online at once. {/* words: player limit, slots, more players */} |
-| `view-distance` | The furthest players can see, in chunks of 16 blocks. It starts at `32`: if [your server lags](/minecraft/bedrock-edition/lag/), lower it first. {/* words: render distance */} |
 | `tick-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. It starts at `4`. At `12`, the furthest, it was more than twice the work for the server in our tests. {/* words: simulation distance */} |
 | `player-idle-timeout` | Minutes a player can stand still before they're kicked. `0` never kicks. |
 | `default-player-permission-level` | What players can do the first time they join. See [Making a Player an Operator](/minecraft/bedrock-edition/operators/#choosing-what-new-players-can-do). |

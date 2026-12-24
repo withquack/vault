@@ -18,7 +18,7 @@ When your server lags tells you why. If only one player lags, [it's on their sid
 
 | Everyone lags | |
 | --- | --- |
-| While someone explores | Your server makes new land for them, which is its hardest work. In [`server.properties`](/minecraft/bedrock-edition/settings/#changing-serverproperties), lower `view-distance` from `32` to `16`, or to `10` if that isn't enough. When three players came to new land at once in our tests, the server stood still for up to half a second at `32`, up to a third at `16`, and not at all at `10`. {/* words: chunks loading slowly, chunks not loading, chunk generation, elytra, pregenerate, render distance */} |
+| While someone explores | Your server makes new land for them, which is its hardest work. Lower the [**View distance**](/minecraft/bedrock-edition/settings/#changing-settings-on-the-settings-page) from **32 chunks** to **16 chunks**, or to **10 chunks** if that isn't enough. When three players came to new land at once in our tests, the server stood still for up to half a second at 32, up to a third at 16, and not at all at 10. {/* words: chunks loading slowly, chunks not loading, chunk generation, elytra, pregenerate, render distance */} |
 | While someone is at a certain place | Too many mobs are there, such as in a farm. Keep fewer of them: in our tests, 200 cows in a pen took a quarter of a server's time, 200 villagers nearly half, and with 800 cows the whole game went at half its speed. Items on the ground add up too: 1,000 took an eighth, and 3,000 all of it. `kill @e[type=item]`, on the **Console** page, removes them. {/* words: mob farm, too many mobs, entities, villagers, clear lag, clearlagg, dropped items */} |
 | All the time, or every few moments | An add-on takes too long. [Your server's console names it](#finding-a-slow-add-on). |
 
@@ -55,7 +55,7 @@ The **Console** page then names the add-on, and says how much it takes of the 50
 Look for a newer version of that add-on, or [remove it](/minecraft/bedrock-edition/addons/#updating-and-removing-add-ons). Then put a `#` in front of the last two lines again, as the console says it many times a second.
 
 ## When memory runs out
-If your server's **Console** page says "The server ran out of memory", lower `view-distance` in `server.properties`: in our tests, each player took about 330 MiB of it at `32`, and 160 at `16`. {/* words: ram, upgrade plan, crash */}
+If your server's **Console** page says "The server ran out of memory", lower the [**View distance**](/minecraft/bedrock-edition/settings/#changing-settings-on-the-settings-page): in our tests, each player took about 330 MiB of it at **32 chunks**, and 160 at **16 chunks**. {/* words: ram, upgrade plan, crash */}
 
 If it runs out again, get more: select **Change size** on the **Settings** page, under **Size**. A bigger size gives your server more memory, not more speed.
 

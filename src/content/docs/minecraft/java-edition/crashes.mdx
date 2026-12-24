@@ -38,7 +38,7 @@ A world played without a mod loses the blocks and items that came from it. Befor
 
 | The console says | |
 | --- | --- |
-| The server ran out of memory<br />java.lang.OutOfMemoryError | It's mostly plugins or mods that fill it, so turn off those you can do without. With many players, lower `view-distance` to `5` in [`server.properties`](/minecraft/java-edition/settings/#changing-serverproperties): in our tests, each player then took 25 MiB instead of 60. If it still runs out, get more. |
+| The server ran out of memory<br />java.lang.OutOfMemoryError | It's mostly plugins or mods that fill it, so turn off those you can do without. With many players, lower the [**View distance**](/minecraft/java-edition/settings/#changing-settings-on-the-settings-page) to **5 chunks**: in our tests, each player then took 25 MiB instead of 60. If it still runs out, get more. |
 | The server ran out of threads<br />unable to create native thread | A plugin or mod keeps starting new ones. Update yours. If it happens again, turn off the one you added last. |
 | The server's storage is full<br />Its storage is full, … so it can't start | The **Files** page says what takes the most space. [Delete a world](/minecraft/java-edition/new-world/#deleting-a-world) you no longer play, [reset land nobody uses](/minecraft/java-edition/new-world/#resetting-unused-land), or get more. |
 

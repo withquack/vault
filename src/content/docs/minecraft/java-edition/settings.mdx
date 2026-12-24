@@ -9,7 +9,22 @@ sidebar:
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../../theme/Rows.astro';
 
-Your Java Edition server's settings are in two places: `server.properties`, for the server itself, and game rules, for how its world plays.
+Your Java Edition server's settings are in three places: QuackPlane's **Settings** page, `server.properties`, for what isn't there, and game rules, for how its world plays.
+
+## Changing settings on the Settings page
+On QuackPlane's **Settings** page, under **Game settings**, change what you want, select **Save**, then **Restart now**.
+
+<Rows>
+
+| Setting | |
+| --- | --- |
+| **Message of the day** | The line under your server's name in players' server lists. A `§` with a [code](https://minecraft.wiki/w/Formatting_codes) colors what follows, such as `§6` for gold, and `\n` starts a second line. {/* words: motd, server name, rename, color codes, colored text */} |
+| **Most players at once** | How many players can be online. {/* words: slots, max players, max-players, more players, player limit, how many players can join */} |
+| **View distance** | The furthest players can see, in chunks of 16 blocks, even if their own render distance is longer. {/* words: render distance, view-distance */} |
+| **Difficulty** | **Peaceful**, **Easy**, **Normal** or **Hard**. {/* words: change difficulty, server difficulty */} |
+| **Game mode** | The game mode new players start in. To put everyone in it each time they join, check **Put everyone in it as they join**. {/* words: gamemode, server gamemode, server gamemodes, survival, creative, force-gamemode, force gamemode */} |
+
+</Rows>
 
 ## Changing server.properties
 <Steps>
@@ -19,9 +34,9 @@ Your Java Edition server's settings are in two places: `server.properties`, for 
 2. On QuackPlane's **Files** page, open `server.properties`, and change the settings you want. Each one is a line of `name=value`.
 
    ```properties title="server.properties"
-   difficulty=hard
-   max-players=10
-   motd=Quackcraft: geese welcome
+   simulation-distance=6
+   allow-flight=true
+   spawn-protection=0
    ```
 
 3. Start your Minecraft server.
@@ -34,13 +49,7 @@ QuackPlane sets `server-ip`, `server-port` and the query settings each time your
 
 | Setting | |
 | --- | --- |
-| `motd` | The line under your server's name in players' server lists. A `§` with a [code](https://minecraft.wiki/w/Formatting_codes) colors what follows, such as `§6` for gold, and `\n` starts a second line. {/* words: message of the day, rename, color codes, colored text */} |
-| `max-players` | How many players can be online at once. {/* words: slots, max players, more players, player limit, how many players can join */} |
-| `difficulty` | `peaceful`, `easy`, `normal` or `hard`. |
-| `gamemode` | The game mode new players start in: `survival`, `creative`, `adventure` or `spectator`. {/* words: survival */} |
-| `force-gamemode` | With `true`, every player is put in that game mode each time they join. |
 | `hardcore` | With `true`, players who die can only watch from then on. It counts for [new worlds](/minecraft/java-edition/new-world/), not for one your server has already. {/* words: hardcore */} |
-| `view-distance` | The furthest players can see, in chunks of 16 blocks, even if their own render distance is longer. {/* words: render distance */} |
 | `simulation-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. |
 | `player-idle-timeout` | Minutes a player can stand still (AFK) before they're kicked. `0` never kicks. |
 | `pause-when-empty-seconds` | How long after the last player leaves the world stands still. It's `60` at first, or on Paper `-1`, which is never. {/* words: hibernate, empty server, server empty, pausing */} |
