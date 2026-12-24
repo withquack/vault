@@ -19,18 +19,20 @@ import Rows from '../../../theme/Rows.astro';
 If your Hytale server won't start, or crashes while it runs, the lines with `SEVERE` in them on QuackPlane's **Console** page say why. Most often it's a mod: an update of Hytale can break the mods made for the one before, and one broken mod stops the whole server.
 
 :::caution
-A world played without a mod can lose the blocks and items that came from it. Before you delete a mod's file, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+A world played without a mod can lose the blocks and items that came from it. Before you start your server without one, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
 :::
 
 ## When it's a mod
-The console names a mod with its maker first, such as `Goose:GeeseMzing`. Find what it says below, do what stands under it, and start your server again. The mods are on QuackPlane's **Files** page, in the `Server` folder, under `mods`.
+To play on without the mods that fail, set **Ignore Broken Mods** to **On** on QuackPlane's **Settings** page, under **Software**, select **Save**, and start your server. Turn it off again once the mods work, or you won't notice when one is missing.
+
+To put a mod right, find what the console says below. It names a mod with its maker first, such as `Goose:GeeseMzing`. The mods are on QuackPlane's **Files** page, in the `Server` folder, under `mods`.
 
 <Rows>
 
 | The console says | |
 | --- | --- |
 | Failed to setup plugin …<br />Failed to start …<br />Failed to load plugin …<br />Mod … failed to load. Check for mod updates or contact the mod author. | The mod doesn't work with your server's version of Hytale. [Update it](/hytale/mods/#installing-and-updating-mods). If there's no newer version yet, delete its file. {/* words: NoSuchMethodError, NoClassDefFoundError, broken mod */} |
-| Exception in thread … potentially caused by … | The mod at the end of the line crashed your world. Update it, or delete its file. {/* words: world crashed */} |
+| Exception in thread … potentially caused by …<br />at ThirdParty(…)//… | The mod named there crashed your world, or your whole server. Update it, or delete its file. {/* words: world crashed */} |
 | Tried to load duplicate plugin: …<br />Duplicate asset pack … | The mod is there twice, such as its old file beside the new one. Delete the older file. |
 | Failed to load '…' because the dependency '…' could not be found!<br />Missing required dependencies: | The first mod named there needs the second. Install that one too. {/* words: missing dependency */} |
 | Failed to load '…' because version of dependency '…' does not satisfy '…'! | The first mod named there needs another version of the second. Update both. |
