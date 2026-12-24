@@ -159,11 +159,13 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/lag#making-land-beforehand': [
 		'chunky', 'pregenerate world', 'pregen', 'make land', 'stop making land', 'generate chunks beforehand',
 		'chunks loading slowly',
+		'recommended view distance',
 	],
 	'minecraft/java-edition/lag#giving-the-game-less-to-do': ['optimization mods'],
 	'minecraft/java-edition/modpacks': [
 		'mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack', 'all the mods', 'rlcraft',
 		'building a mod pack',
+		'atm10', 'all the mods 10',
 	],
 	'minecraft/java-edition/modpacks#installing-a-modpack': ['how much ram do i need for mods'],
 	'minecraft/java-edition/modpacks#updating-and-removing-the-pack': ['remove modpack', 'uninstall modpack'],
@@ -172,7 +174,7 @@ const among: Record<string, string[]> = {
 		'mods', 'server wont start after adding mod', 'how should i add mods', 'using mods',
 	],
 	'minecraft/java-edition/mods#adding-a-mod': ['mod is not working'],
-	'minecraft/java-edition/mods#when-a-friend-cant-join': ['mod mismatch'],
+	'minecraft/java-edition/mods#when-a-friend-cant-join': ['mod mismatch', 'took too long to log in', 'badly compressed packet', 'packet too big', 'packet fixer'],
 	'minecraft/java-edition/mods#updating-and-removing-mods': ['removed a mod now server wont start', 'server wont start without mod', 'uninstall mod'],
 	'minecraft/java-edition/mods or minecraft/java-edition/modpacks': ['curseforge', 'curse forge'],
 	'minecraft/java-edition/mods or minecraft/java-edition/software': ['fabric', 'neo forge', 'mod loader'],
@@ -200,6 +202,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/operators#using-commands': [
 		'commands', 'use commands', 'make it day', 'tp', 'command list', 'creative mode', 'survival mode', 'change to creative',
 		'find a village', 'force load chunks', 'private messages', 'restart my server every day', 'auto message', 'autosave', 'spectator mode', 'reset a player',
+		'day length', 'longer days', 'kill all mobs',
 	],
 	'minecraft/java-edition/plugins': [
 		'plugin', 'plugns', 'how to install plugins', 'bukkit', 'open port', 'open a port',
@@ -258,6 +261,7 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/settings#changing-serverproperties': [
 		'color in motd', 'cant build', 'cant build at spawn', 'slots', 'i cant place blocks', "friends can't build",
+		'hibernate', 'Server empty for 60 seconds, pausing', 'rename server', 'view distance',
 	],
 	'minecraft/java-edition/settings#having-players-agree-to-your-rules': ['code of conduct', 'server rules', 'rules before joining'],
 	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['gamemode', 'stop rain'],
@@ -410,7 +414,7 @@ const among: Record<string, string[]> = {
 	],
 	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9', 'download mods', 'plugins'],
 	'terraria/mods#updating-and-removing-mods': ['uninstall mod', 'update tmodloader', 'tmodloader version'],
-	'terraria/mods#changing-a-mods-settings': ['mod config', 'mod settings', "Can't save because changes would require a reload"],
+	'terraria/mods#changing-a-mods-settings': ['mod config', 'mod settings', "Can't save because changes would require a reload", 'server rejected changes'],
 	'terraria/updating': ['update server', 'auto update'],
 	'terraria/updating#staying-on-one-version': ['downgrade', 'turn off auto update', 'rollback'],
 	'terraria/new-world': ['expert mode', 'master mode', 'world size', 'special seeds', 'make a big world'],
@@ -460,6 +464,7 @@ const among: Record<string, string[]> = {
 	'hytale/worlds#downloading-your-servers-world': ['download world'],
 	'valheim/admins or valheim/whitelist': ['steam id'],
 	'valheim/admins#using-cheats': ['devcommands', 'cheats', 'spawn items', 'god mode', 'fly', 'achievements'],
+	'valheim/admins#using-the-commands': ['force save'],
 	'valheim/inviting': [
 		'password', 'crossplay', 'cross play', 'cross-play', 'ps5', 'public server', 'server list', "can't connect",
 	],
@@ -482,7 +487,7 @@ const among: Record<string, string[]> = {
 	'valheim/mods': ['r2 modman', 'bep inex', 'download mods', 'how do i use mods', 'modpack'],
 	'valheim/mods#adding-a-mod': ['friends need the mods too'],
 	'valheim/mods#updating-and-removing-mods': ['uninstall mod'],
-	'valheim/mods#when-your-server-doesnt-start': ["won't start", 'server not starting', 'stuck on starting'],
+	'valheim/mods#when-your-server-doesnt-start': ["won't start", 'server not starting', 'stuck on starting', 'keeps crashing', 'crashes on startup'],
 	'valheim/new-world': ['new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over', 'deep north', 'new biomes'],
 	'valheim/whitelist': ['ban'],
 	'valheim/worlds': ['world upload', 'move my world to the server', 'existing world'],
@@ -539,7 +544,7 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/new-world or terraria/new-world': ['world seed'],
 	'minecraft/java-edition/lag': ['im lagging', 'how do i make my server faster'],
 	'minecraft/java-edition/settings#changing-game-rules': ['keep inventory on'],
-	'minecraft/java-edition/settings#changing-serverproperties': ['hardcore'],
+	'minecraft/java-edition/settings#changing-serverproperties': ['hardcore', 'view distance'],
 	'minecraft/java-edition/operators#using-commands': ['how do i change to creative', 'how do i save the world', 'how do i fly'],
 	'minecraft/java-edition/operators': ['deop', 'am i op'],
 	'minecraft/java-edition/operators or valheim/admins': ['admin', 'how to become admin'],
