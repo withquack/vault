@@ -432,7 +432,7 @@ const among: Record<string, string[]> = {
 	'terraria/mods#updating-tmodloader': ['update tmodloader', 'tmodloader version'],
 	'terraria/mods#when-a-mod-doesnt-load': [
 		'mod not working', 'broken mod', 'Missing mod: SerousCommonLib required by MagicStorage',
-		'An error occurred while loading CalamityMod v2.0', 'Error in reading custom world data for CalamityMod',
+		'An error occurred while loading CalamityMod v2.0', 'Error in reading custom world data for CalamityMod', "CalamityMod failed as the world loaded, so the server can't start with it",
 	],
 	'terraria/mods#changing-a-mods-settings': ['mod config', 'mod settings', "Can't save because changes would require a reload", 'server rejected changes'],
 	'terraria/updating': ['update server', 'auto update'],

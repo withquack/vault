@@ -48,7 +48,7 @@ Whoever has the map's address can open it, and sees where everyone is. To hide p
 Players in Spectator mode, or with a potion of invisibility, aren't on it either way.
 
 ## Saving storage
-The map takes about twice as much of your server's storage as the world itself, whose size is on the **Worlds** page. For a smaller one, change the files in the folder `maps`, beside `core.conf`.
+The map takes about twice as much of your server's storage as the world itself, whose size is on the **Worlds** page. For a smaller one, change the files in the folder `maps`, beside `core.conf`. Their names begin with your world's, which is `world` unless you've chosen another.
 
 <Rows>
 
@@ -56,12 +56,12 @@ The map takes about twice as much of your server's storage as the world itself, 
 | --- | --- |
 | Leave out the Nether or the End | Delete `world_the_nether.conf` or `world_the_end.conf`. |
 | Draw only the land around spawn | In `world.conf`, under `render-mask`, take away the `#` before `min-x`, `max-x`, `min-z` and `max-z`. It then goes from -4000 to 4000, or to where you say. |
-| Draw it flat, as seen from above | In `world.conf`, set `enable-perspective-view` and `enable-free-flight-view` to `false`. It takes a quarter of the storage. |
+| Draw it flat, as seen from above | In `world.conf`, set `enable-perspective-view` and `enable-free-flight-view` to `false`. It takes less than a third of the storage. |
 | Draw each block in one color | In `world.conf`, set `enable-hires` to `false`. Up close, you see less of what's built, but the map takes a hundredth of the storage. |
 
 </Rows>
 
-Then run `bluemap reload`. If the map was drawn already, run `bluemap purge world` too, with the file's name for `world`, and it's drawn anew. A map you no longer want stays in your server's storage until you delete it: open `bluemap`, then `web`, then `maps`, where each one has a folder.
+Then run `bluemap reload`. If the map was drawn already, wait for "BlueMap reloaded!", then run `bluemap purge world`, with the file's name for `world`, and it's drawn anew. A map you no longer want stays in your server's storage until you delete it: open `bluemap`, then `web`, then `maps`, where each one has a folder.
 
 ## When you change worlds
 After you [start a new world](/minecraft/java-edition/new-world/) or [bring one in](/minecraft/java-edition/worlds/), the map stays with the old one. On the **Files** page, delete the folder `maps`, beside `core.conf`, then run `bluemap reload` on the **Console** page. The folder comes back as it first was, for the world your server plays now.
