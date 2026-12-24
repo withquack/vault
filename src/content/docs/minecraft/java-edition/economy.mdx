@@ -1,0 +1,97 @@
+---
+title: Adding Money and Shops
+description: Let players on your Minecraft server earn money by selling what they gather, spend it in a shop, open chest shops of their own and hold auctions.
+summary: Let players sell what they gather, and open shops of their own
+words: economy, eco, currency, coins, EzEconomy, EconomyShopGUI, QuickShop, Vault, VaultUnlocked, EssentialsX
+sidebar:
+  order: 6.7
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+With two plugins for Paper, players on your server earn money by selling what they gather, and spend it in a shop whose prices you set. With a few more, they open shops of their own, or hold auctions.
+
+## Adding money and a shop
+<Steps>
+
+1. On QuackPlane's **Plugins** page, search for EzEconomy, and select **Add** in its row. Then do the same for EconomyShopGUI. {/* words: economy */}
+
+2. Select **Restart now**, above the list of your plugins.
+
+</Steps>
+
+Every player can use these commands from then on. They start with nothing, so their first money comes from selling something.
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `/shop` | Opens the shop, where nearly everything in the game has a price. {/* words: server shop, admin shop */} |
+| `/sellall hand` | Sells what they're holding. `/sellall inventory` sells everything they carry that the shop takes. {/* words: sell items */} |
+| `/balance` | Shows how much money they have. {/* words: balance, bal */} |
+| `/pay <player> 50` | Gives another player 50. {/* words: pay, send money */} |
+| `/baltop` | Shows who has the most. |
+
+</Rows>
+
+To give a player money, run this on your server's **Console** page. With `take` instead of `give`, you take it from them. {/* words: give money, eco give */}
+
+```
+eco give <player> 500
+```
+
+If your players have money from EssentialsX already, keep it: add VaultUnlocked instead of EzEconomy, and [let everyone use EssentialsX's commands](/minecraft/java-edition/homes/#when-essentialsx-refuses-a-command).
+
+## Changing the shop's prices
+<Steps>
+
+1. On QuackPlane's **Files** page, open `plugins`, then `EconomyShopGUI`, then `shops`. Each folder there is a part of the shop, such as `Farming`, and each file in it a page, such as `crops.yml`.
+
+2. Under an item's name, change `buy`, which is what players pay, and `sell`, which is what they get. If it has a `stack-size`, that's for so many at once. With `-1`, the shop doesn't sell the item, or doesn't take it. {/* words: change price */}
+
+3. On your server's **Console** page, run `sreload`.
+
+</Steps>
+
+To take a whole page out of the shop, such as the spawners, set `enable` to `false` in the file of the same name in the `sections` folder, then run `sreload`.
+
+## Letting players open their own shops
+<Steps>
+
+1. On the **Plugins** page, add QuickShop-Hikari and [LuckPerms](/minecraft/java-edition/ranks/), and select **Restart now**.
+
+2. On the **Console** page, let every player open shops:
+
+   ```
+   lp group default permission set quickshop.player true
+   ```
+
+</Steps>
+
+A shop is a chest that sells one kind of item, and only its owner can open it. On [claimed land](/minecraft/java-edition/griefing/#letting-players-claim-their-land), others can still buy there. {/* words: player shop, chest shop, sign shop, trade, trading */}
+
+<Rows>
+
+| To | |
+| --- | --- |
+| Open a shop | Put down a chest. Hit it with the item in hand, and type the price of one in chat. Then put what you're selling into the chest. |
+| Buy something | Hit the chest, and type how many in chat. |
+| Buy from others instead | Right-click the sign on your shop, and select **Change** next to **Shop mode**. Others can then sell to you for as long as you can pay. |
+| Close a shop | Right-click its sign, and select **Remove Shop**. |
+
+</Rows>
+
+Whoever comes to a shop pays a tax of 5% on the trade. To end that, set `rate` under `shop-tax` to `0` in `plugins/QuickShop-Hikari/config.yml`, and restart your server.
+
+## Adding an auction house
+On the **Plugins** page, add Auction House Plugin, and select **Restart now**. Every player can then sell to all the others, wherever they are. {/* words: auction, ah */}
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `/ah` | Opens the auction house. What a player has sold waits under **My Auctions**, where they collect the money. |
+| `/ah sell 100` | Offers what they're holding for 100, for two days. |
+| `/ah bid 100` | Starts an auction at 100, which the highest bid wins after two hours. |
+
+</Rows>

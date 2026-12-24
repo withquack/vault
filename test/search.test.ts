@@ -79,6 +79,15 @@ const among: Record<string, string[]> = {
 		'who stole from my chest',
 	],
 	'minecraft/java-edition/griefing#protecting-builds-on-a-fabric-server': ['flan', 'ledger'],
+	'minecraft/java-edition/economy': ['money', 'shop', 'sell', 'coins'],
+	'minecraft/java-edition/economy#adding-money-and-a-shop': [
+		'economy', 'economy plugin', 'how to add an economy to my server', 'balance', 'pay', 'baltop', 'sellall', 'vault', 'give player money',
+	],
+	'minecraft/java-edition/economy#changing-the-shops-prices': ['change shop prices'],
+	'minecraft/java-edition/economy#letting-players-open-their-own-shops': [
+		'player shops', 'chest shop', 'quickshop', 'trading', 'let players open shops',
+	],
+	'minecraft/java-edition/economy#adding-an-auction-house': ['auction house', '/ah'],
 	'minecraft/java-edition/homes': ['teleport', 'teleport player', 'let players teleport', 'tpa plugin'],
 	'minecraft/java-edition/homes#adding-huskhomes': ['home', '/home', 'sethome', 'set home', 'tpa', 'rtp', 'huskhomes'],
 	'minecraft/java-edition/homes#setting-warps-and-a-spawn': ['warp', 'how to make a warp', '/spawn', 'lobby'],
@@ -407,6 +416,7 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/operators': ['deop', 'am i op'],
 	'minecraft/java-edition/operators or valheim/admins': ['admin', 'how to become admin'],
 	'minecraft/java-edition/griefing': ['griefing', 'land claim', 'coreprotect'],
+	'minecraft/java-edition/economy': ['shop', 'economy', 'player shops', 'auction house'],
 	'minecraft/java-edition/homes': ['sethome', 'let players teleport', 'essentials'],
 	'minecraft/java-edition/ranks': ['ranks', 'luckperms', 'vip'],
 	'minecraft/java-edition/xray': ['xray', 'anti-xray', 'antixray'],
