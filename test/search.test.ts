@@ -178,14 +178,15 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/whitelist or minecraft/java-edition/operators': ['kick player'],
 	'minecraft/java-edition/worlds': [
 		'upload world', 'upload my world', 'world folder', 'copy my singleplayer world', 'nether missing',
-		'inventory lost after moving world', 'i brought my world',
+		'inventory lost after moving world', 'i brought my world', 'move server world to singleplayer',
 	],
+	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['transfer my world to the server', 'migrate server'],
 	'minecraft/java-edition/worlds#converting-a-bedrock-edition-world': [
 		'convert bedrock world', 'bedrock to java',
 		"Mudflats is a Bedrock world, and this server runs Java Edition: the two can't open each other's worlds.",
 	],
 	'minecraft/java-edition/worlds#downloading-your-servers-world': [
-		'download world', 'download my world', 'download server world', 'move server world to singleplayer', 'saves folder',
+		'download world', 'download my world', 'download server world', 'download world to singleplayer', 'saves folder',
 		'server world wont open in singleplayer',
 	],
 	'minecraft/java-edition/new-world#resetting-unused-land': [
@@ -256,7 +257,9 @@ const among: Record<string, string[]> = {
 	'terraria/worlds': ['lost world', 'stuck on starting', 'download world to my pc', 'broken world', 'world got corrupted'],
 	'terraria/worlds#downloading-your-servers-world': ['download world'],
 	'terraria/worlds#when-your-world-doesnt-load': ["won't start", "server doesn't start", 'not starting'],
-	'hytale/inviting': ["can't join", "can't connect", 'server asks for authentication'],
+	'hytale/inviting': ["can't join", "can't connect", 'server asks for authentication', 'join by ip'],
+	'hytale/inviting#sending-friends-the-address': ['add server', 'how do friends join'],
+	'hytale/inviting#when-hytale-wont-let-them-in': ['server full', 'version mismatch', 'world not loading', 'wrong password'],
 	'hytale/inviting#connecting-your-hytale-account': ['log in', 'needs a Hytale login', 'log in with another account', 'hytale account'],
 	'hytale/mods': ['mod', 'plugins', "won't start", 'server not starting'],
 	'hytale/mods#removing-a-mod': ['uninstall mod'],
@@ -270,6 +273,7 @@ const among: Record<string, string[]> = {
 	'hytale/settings#turning-off-the-death-penalty': ['keep inventory', 'keep items on death', 'death penalty', 'i died and lost my items'],
 	'hytale/updating': ['update', '0.8.3'],
 	'hytale/whitelist': ['whitelist', 'white list'],
+	'hytale/whitelist#keeping-one-player-out': ['ban', 'kick', 'unban', 'keep a player out'],
 	'hytale/worlds': ['import save'],
 	'hytale/worlds#downloading-your-servers-world': ['download world'],
 	'valheim/admins or valheim/whitelist': ['steam id'],
@@ -357,20 +361,27 @@ const anywhere: Record<string, string[]> = {
 		'LevelDB worlds/Quackcraft/db status NOT OK(Corruption: CURRENT points to a non-existent file: NotFound: file not found). Trying repair.',
 	],
 	'terraria/inviting': ['terraria password', 'terraria mobile'],
+	'terraria/inviting#when-terraria-wont-let-them-in': ['terraria server full'],
 	'terraria/inviting or terraria/new-world': ['journey', 'journey mode'],
+	'terraria/worlds#finding-your-world': ['where is my terraria world saved'],
 	'terraria/mods': ['tmodloader', 'tmod loader', 'calamity'],
 	'terraria/worlds#when-your-world-doesnt-load': ['1\t\t(LaterVersion) Mudflats', '1\t\t(UnknownError) Mudflats', 'Load failed!  No backup found.', 'LaterVersion'],
 	'hytale/inviting': ['authenticate hytale', '5520', 'hytale login'],
+	'hytale/inviting#when-hytale-wont-let-them-in': [
+		'hytale failed to connect to server', 'Your game client needs to be updated. Server version: 2026.12.10',
+	],
 	'hytale/mods': ['hytale mods'],
 	'hytale/new-world': ['hytale seed', 'hytale new world'],
 	'hytale/operators': ['hytale op'],
 	'hytale/settings': ['fall damage', 'MaxViewRadius'],
 	'hytale/updating': ['auto update'],
 	'hytale/whitelist': ['hytale whitelist'],
+	'hytale/whitelist#keeping-one-player-out': ['ban a player hytale'],
 	'hytale/worlds': ['hytale world upload'],
 	'valheim/admins': ['valheim admin'],
 	'valheim/inviting': ['valheim password', 'join code', 'joincode'],
 	'valheim/inviting#changing-the-password-and-who-can-join': ['Error bad password:Invalid password'],
+	'valheim/inviting#when-valheim-wont-let-them-in': ['valheim update', 'how to update valheim server'],
 	'valheim/worlds#when-your-world-doesnt-load': [
 		'Failed to load world with name "Quackcraft", data error MissingDB.', 'World load failed mid-file. Exiting without save. Check backups!',
 	],
@@ -453,18 +464,21 @@ test('a message pasted from a game leads to a row that quotes it, and shows its 
 	const wrong = rows.flatMap(({ at, messages }) =>
 		messages.filter((message) => plain(message).includes(' ')).flatMap((message) => {
 			const game = gameOf(at.replace(/#.*/, ''));
-			const quotes = (pasted: string, same: (other: string) => boolean) =>
+			const quotes = (pasted: string, said: (message: string) => string) =>
 				['', game].flatMap((from) => {
 					const hit = find(pasted, from).hits[0];
 					const shown = hit?.text.map(({ text }) => text).join('') ?? '';
+					// Where no game is meant yet, another game's that has it all and goes on is as good: Hytale's "You are not
+					// whitelisted!" is in Java's "You are not white-listed on this server!".
+					const same = (other: string) => (from ? said(other) === said(message) : said(other).includes(said(message)));
 					const right = rows.some((row) => row.at === hit?.url && row.messages.some((other) => same(other) && shown === `${other} ${row.answer}`));
 					return right ? [] : `${pasted} (from ${from || 'home'}) → ${hit?.url}: ${shown.slice(0, 90)}`;
 				});
 			// Whole, with its codeword; without it; and as a game says it, with a number and more after it.
 			return [
-				...quotes(message, (other) => letters(other) === letters(message)),
+				...quotes(message, letters),
 				...[plain(message), `${plain(message).replace('…', '12')} (code 7: see the log)`].flatMap((pasted) =>
-					quotes(pasted, (other) => letters(plain(other)) === letters(plain(message)))
+					quotes(pasted, (said) => letters(plain(said)))
 				),
 			];
 		})

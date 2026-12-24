@@ -8,14 +8,16 @@
  *   one, and with too little of what was asked it is left out. When none has
  *   every word, the results are said to be only close.
  * - The game whose guides the reader is in comes first: "whitelist" typed in
- *   a Java Edition guide means Java Edition's. Typed anywhere else, what each
- *   game has under that name is as good, and in the site's order of games, and
- *   no game's best is left out for another's.
+ *   a Java Edition guide means Java Edition's, and "hytale whitelist" Hytale's
+ *   wherever it is typed, and no other's where Hytale has one. Typed anywhere
+ *   else, what each game has under that name is as good, and in the site's
+ *   order of games, and no game's best is left out for another's.
  * - A word nobody wrote finds nothing, rather than whatever starts alike. A
  *   misspelled one finds what it is a letter or two from.
  * - A name counts written in one word or in two: "datapack" finds Data Packs, and "mod pack" a modpack.
  * - Words that stand together in a guide, as "join code" does, count for more than the same words apart. So a
- *   message pasted from a game finds where a guide quotes it, or the part of it that the guide quotes.
+ *   message pasted from a game finds where a guide quotes it, or the part of it that the guide quotes, and first
+ *   the guide that quotes the most of it.
  * - A result shows the passage that has the words, or the message and its answer, or the section's title, where only
  *   that has them all, and leads to the section.
  */
@@ -39,7 +41,7 @@ export interface Found {
 
 /** Words that say how something is asked, not what: "won't start" and "doesn't start" are one thing. */
 const asked = new Set(
-	'a able after also am an and anybody anyone anything are as at be been best between but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need no not of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial us use used uses using very want was way ways we what whats when where which who why will with wont would you your'.split(
+	'a able after also am an and anybody anyone anything are as at be been best between but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need needs no not of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial us use used uses using very want was way ways we what whats when where which who why will with wont would you your'.split(
 		' '
 	)
 );
@@ -53,10 +55,12 @@ const theirs = {
 	ftp: 'sftp',
 	gone: 'lost',
 	house: 'builds',
+	migrate: 'move',
 	pc: 'computer',
 	people: 'friends',
 	reboot: 'restart',
 	stuff: 'items',
+	transfer: 'move',
 	uninstall: 'remove',
 };
 
@@ -212,6 +216,16 @@ export function searcher(guides: Guide[]) {
 		})
 	);
 
+	/** Each game's folder, by a name that no other game's guides go by: Terraria has one, and neither Minecraft. */
+	const goesBy = guides.map(({ game }, guide) => new Set([...tokenize(game), ...calledBy[guide]]));
+	const folders = new Map(
+		guides.flatMap(({ url, game }) =>
+			tokenize(game)
+				.filter((term) => guides.every((other, guide) => other.game === game || !goesBy[guide].has(term)))
+				.map((term) => [term, url.replace(/[^/]+\/$/, '')])
+		)
+	);
+
 	/**
 	 * How well one word fits each entry, and the words there that it met:
 	 * the word itself, or ones that start with it as it is typed so far, so
@@ -240,7 +254,13 @@ export function searcher(guides: Guide[]) {
 		return index.search(term, { fuzzy: sofar.length < 8 ? 1 : 2, prefix: term === sofar });
 	};
 
-	return (query: string, here = ''): Found => {
+	return (text: string, from = ''): Found => {
+		// A game's name beside what is looked for says among whose guides: "hytale ban" is "ban" typed in Hytale's.
+		const name = (text.match(written) ?? []).find((word) => folders.has(termsOf(word)[0])) ?? '';
+		const rest = text.replace(name, ' ');
+		const told = name !== '' && (rest.match(written) ?? []).some((word) => !asked.has(bare(word)));
+		const [query, here] = told ? [rest, folders.get(termsOf(name)[0])!] : [text, from];
+
 		const typed = query.match(written) ?? [];
 		const meant = typed.filter((word) => !asked.has(bare(word)));
 		const sofar = new Map(
@@ -283,20 +303,28 @@ export function searcher(guides: Guide[]) {
 			guideHas.forEach((guide) => guide.terms.has(term) && (guide.worth += worth));
 		}
 
-		const phrase = spoken(query);
+		const phrase = spoken(text);
 		// What was typed as it may stand among what a guide is called: in its own words, or two as the one they make.
 		const names = [meantBy(query), ...(two.length ? [spoken(two.join(' '))] : [])];
 		const denied = deniedIn(query);
 		// Most of what was asked, by worth; or, where no guide has that, what comes closest.
 		const most = Math.max(...guideHas.map(({ worth }) => worth)) >= total * 0.6 ? 0.6 : 0.4;
-		const answers = ({ messages }: Line) => messages.some((said) => said.trim().includes(' ') && phrase.includes(said));
-		const quotes = (line: Line) => answers(line) || ((terms.length > 1 || typed.length > 3) && line.all.includes(phrase));
+		/** The messages that are in what was typed, whole. */
+		const answered = ({ messages }: Line) => messages.filter((said) => said.trim().includes(' ') && phrase.includes(said));
+		/** How much of what was typed a line has in a row. */
+		const quotes = (line: Line) =>
+			Math.max(
+				(terms.length > 1 || typed.length > 3) && line.all.includes(phrase) ? phrase.length : 0,
+				...answered(line).map((said) => said.length)
+			);
 		const ranked = guideHas
 			.map(({ score, worth, named }, guide) => {
-				const quoted = lines[guide].flat().some(quotes);
-				const together = quoted || (typed.length > 1 && names.some((name) => called[guide].includes(name)));
+				const passages = lines[guide].flat();
+				const quoted = Math.max(0, ...passages.map(quotes));
+				const together = quoted > 0 || (typed.length > 1 && names.some((name) => called[guide].includes(name)));
 				// Four words in a row, or a whole message, are no accident.
-				const weight = quoted && (typed.length > 3 || lines[guide].flat().some(answers)) ? 100 : together ? 3 : 1;
+				const sure = quoted > 0 && (typed.length > 3 || passages.some((line) => answered(line).length > 0));
+				const weight = sure ? 100 : together ? 3 : 1;
 				return {
 					guide,
 					weight,
@@ -304,7 +332,8 @@ export function searcher(guides: Guide[]) {
 					named: named.size === terms.length,
 					calledSo: called[guide].split('|').some((said) => names.includes(said)),
 					home: here !== '' && guides[guide].url.startsWith(here),
-					quoted,
+					quoted: quoted > 0,
+					said: sure ? quoted : 0,
 				};
 			})
 			.filter(({ score }) => score > 0);
@@ -329,7 +358,7 @@ export function searcher(guides: Guide[]) {
 		}
 		const best = Math.max(...[...firsts.values()].map(({ score }) => score));
 		for (const hit of firsts.values()) hit.score = best;
-		ranked.sort((a, b) => Number(b.home) - Number(a.home) || b.score - a.score);
+		ranked.sort((a, b) => Number(b.home) - Number(a.home) || b.said - a.said || b.score - a.score);
 		const close = !ranked.some(({ guide, quoted }) => quoted || guideHas[guide].terms.size === terms.length);
 		// What only brushes the words, beside a guide that is about them, is left out.
 		const enough = (home: boolean) => Math.max(...ranked.filter((hit) => hit.home === home).map(({ score }) => score)) / 5;
@@ -365,6 +394,7 @@ export function searcher(guides: Guide[]) {
 
 		const hits = ranked
 			.filter((hit) => hit.quoted || hit.score >= floor.get(hit.home)! || (!here && stays(hit)))
+			.filter(({ guide, home }, _, all) => !told || home || !all[0].home || guides[guide].game === 'QuackPlane')
 			.slice(0, close ? 3 : 8)
 			.map(({ guide, named }): Hit => {
 				const { url, title, game, tone, summary = '', sections } = guides[guide];
@@ -375,27 +405,30 @@ export function searcher(guides: Guide[]) {
 				// has all of. Of two with as many, the one that has more of them itself, then the one whose words are worth
 				// more, as "hardcore mode" is about hardcore, then the one that says it isn't so, where that was typed, then the
 				// row that is named so, then the one in a section that is named so, unless it is for when something fails, then
-				// the guide's opening, which says what the guide is about, then the one in the section that fits better.
-				let best = { count: 0, own: 0, worth: 0, denies: 0, name: 0, about: 0, score: 0, section: 0, passage: '' };
+				// the guide's opening, which says what the guide is about, then the one that says the game's name, where that was
+				// typed, then the one in the section that fits better.
+				let best = { count: 0, own: 0, worth: 0, denies: 0, row: 0, about: 0, says: 0, score: 0, section: 0, passage: '' };
 				sections.forEach(({ id, heading = '', passages }, section) =>
 					passages.forEach((passage, at) => {
 						const line = lines[guide][section][at];
 						const { count: own, worth } = has(line.words);
 						const titled = terms.length > 1 && has(line.title).count === terms.length;
-						const count = has(line.words, line.title).count + Number(quotes(line)) + Number(titled);
+						const count = has(line.words, line.title).count + Number(quotes(line) > 0) + Number(titled);
 						const denies = Number(denied !== '' && line.denied.includes(denied));
-						const name = has(line.name).count;
+						const row = has(line.name).count;
 						const about = id ? 2 * (/^When /.test(heading) ? 0 : has(line.title).count) : 1;
+						const says = Number(told && line.words.has(termsOf(name)[0]));
 						const { score } = sectionHas[guide][section];
 						const better =
 							count - best.count ||
 							own - best.own ||
 							worth - best.worth ||
 							denies - best.denies ||
-							name - best.name ||
+							row - best.row ||
 							about - best.about ||
+							says - best.says ||
 							score - best.score;
-						if (count && better > 0) best = { count, own, worth, denies, name, about, score, section, passage };
+						if (count && better > 0) best = { count, own, worth, denies, row, about, says, score, section, passage };
 					})
 				);
 				// One word of several, met in passing, says less than the guide's own line.
