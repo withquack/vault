@@ -2,7 +2,7 @@
 title: Giving Players Ranks
 description: Make ranks on your Minecraft server with LuckPerms, such as moderators who can kick and ban, and show each player's rank in chat.
 summary: Let moderators kick and ban, and show ranks in chat
-words: LuckPerms, permissions, permission node, groups, roles, staff, admin, helper, VIP, prefix, tag, colored name, name color, tab list, lp
+words: LuckPerms, permissions, groups, roles, staff, admin, helper, VIP, lp
 says:
   - I'm sorry, but you do not have permission to perform this command.
 sidebar:
@@ -40,7 +40,7 @@ An [operator](/minecraft/java-edition/operators/) can do everything on your Java
 
 It takes effect at once.
 
-`minecraft.command.kick` is a permission. Each of Minecraft's own commands has one, named the same way, such as `minecraft.command.ban` or `minecraft.command.gamemode`. For `/tp`, it's `minecraft.command.teleport`. A plugin's page lists the permissions it has, such as `coreprotect.inspect` for `/co inspect`.
+`minecraft.command.kick` is a permission. Each of Minecraft's own commands has one, named the same way, such as `minecraft.command.ban` or `minecraft.command.gamemode`. For `/tp`, it's `minecraft.command.teleport`. A plugin's page lists the permissions it has, such as `coreprotect.inspect` for `/co inspect`. {/* words: permission node */}
 
 Every player is in the rank `default`, so what you set there, everyone can do.
 
@@ -64,7 +64,7 @@ With more than a few ranks, run `lp editor`, and open the link it gives you: Luc
 
 1. On the **Plugins** page, search for LPC, add **LPC Minimessage**, and select **Restart now**.
 
-2. On the **Console** page, give the rank a prefix, which stands in front of its players' names. `&c` makes it red, and the Minecraft Wiki [lists the other colors' codes](https://minecraft.wiki/w/Formatting_codes).
+2. On the **Console** page, give the rank a prefix, which stands in front of its players' names. `&c` makes it red, and the Minecraft Wiki [lists the other colors' codes](https://minecraft.wiki/w/Formatting_codes). {/* words: prefix, tag, colored name, name color */}
 
    ```
    lp group moderator meta setprefix "&c[Mod] "
@@ -72,7 +72,7 @@ With more than a few ranks, run `lp editor`, and open the link it gives you: Luc
 
 </Steps>
 
-To show it in the player list and over their heads too, add the TAB plugin.
+To show it in the player list and over their heads too, add the TAB plugin. {/* words: tab list */}
 
 ## Making ranks on a modded server
 On a Fabric server, add LuckPerms and Vanilla Permissions on the **Mods** page. Without the second, a rank can't have Minecraft's own commands. On NeoForge and Forge, it can't have them at all, only the commands of mods that have permissions of their own.

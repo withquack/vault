@@ -2,7 +2,7 @@
 title: Fixing a Crashed Server
 description: Find out why your Minecraft server crashed or won't start, and put it right, whether it's a mod, the memory or the world.
 summary: Find out why your server crashed or won't start, and put it right
-words: keeps crashing, crash loop, keeps restarting, crash report, exit code, won't start, server won't start, stuck on starting, server down, server offline, server stopped, server restarted, corrupted world, watchdog, ram, memory, more memory, more ram, storage, disk space, change size, upgrade plan, restarts all the time, rollback, roll back, undo, yesterday, server broken
+words: keeps crashing, crash loop, keeps restarting, exit code, won't start, server won't start, stuck on starting, server down, server offline, server stopped, server restarted, memory, more memory, storage, disk space, change size, restarts all the time, server broken
 says:
   - Incompatible mods found!
   - Some of your mods are incompatible with the game or each other!
@@ -42,7 +42,7 @@ A world played without a mod loses the blocks and items that came from it. Befor
 
 </Rows>
 
-To get more memory and storage, select **Change size** on the **Settings** page, under **Size**.
+To get more memory and storage, select **Change size** on the **Settings** page, under **Size**. {/* words: ram, more ram, upgrade plan */}
 
 ## When QuackPlane can't tell why
 If you've just added or changed something, such as a mod, that's most likely what's wrong. Turn it off or change it back, then start your server. Otherwise, its log says why.
@@ -51,7 +51,7 @@ If you've just added or changed something, such as a mod, that's most likely wha
 
 1. On the **Console** page, scroll up from the end to the lines in red. "Failed to start the minecraft server" and "Encountered an unexpected exception" only say that your server went down: the lines under them say why.
 
-   If your server runs again, its log from before is on the **Files** page. In the `logs` folder, select the `.log.gz` from when it crashed, then **Unzip here**, and open the file it makes. The red lines have `ERROR` in them there.
+   If your server runs again, its log from before is on the **Files** page. In the `logs` folder, select the `.log.gz` from when it crashed, then **Unzip here**, and open the file it makes. The red lines have `ERROR` in them there. {/* words: crash report */}
 
 2. Look for one of the messages below. If there's none, look for the name of a plugin or mod you have, such as `geese-mzing.jar` or `geesemzing`. Update that one, or turn it off.
 
@@ -67,7 +67,7 @@ If you've just added or changed something, such as a mod, that's most likely wha
 | Server attempted to load chunk saved with newer version of minecraft!<br />The world has land from a later Minecraft | Part of your world was made on a newer Minecraft version than your server runs. [Update your server](/minecraft/java-edition/version/#updating-your-server) to that one. |
 | Ticking entity<br />Ticking block entity | A mod fails on a mob or a block in your world whenever a player is near it. On the **Mods** page, [add](/minecraft/java-edition/mods/#adding-a-mod) **Neruina**. It holds that mob or block still, so your server stays up, and says in chat where it is. |
 | Failed loading config file … of type … for modid …<br />There is a mistake in … | There's a mistake in a settings file. Correct it on the **Files** page, or delete the file: your server then makes a new one, with the settings it first had. |
-| The server has stopped responding! | Something kept your server busy for a whole minute, so it was stopped. If it happens again, update the plugin that the lines under it name, or turn it off. |
+| The server has stopped responding! | Something kept your server busy for a whole minute, so it was stopped. If it happens again, update the plugin that the lines under it name, or turn it off. {/* words: watchdog */} |
 | A single server tick took … seconds | Your server fell a whole minute behind, so it was stopped. If it lagged before that, [make it keep up](/minecraft/java-edition/lag/). Otherwise, update the mod that the lines under it name, or turn it off. |
 | Overworld settings missing<br />No key preset in MapLike… | The data pack or mod that made your world's land, or a dimension of it, is gone: "Missing data pack", above it, says which. [Put the pack back](/minecraft/java-edition/data-packs/#when-a-pack-doesnt-load), or the mod, then start your server. |
 | Failed to load datapacks, can't proceed with server load | A data pack doesn't work on your server. [Replace it, or take it off](/minecraft/java-edition/data-packs/#when-a-pack-doesnt-load). |
@@ -77,7 +77,7 @@ If you've just added or changed something, such as a mod, that's most likely wha
 If more than one is there, the one highest on the list is the cause.
 
 ## Going back to a backup
-If nothing else helps, put your server back to how it was before it first crashed. QuackPlane takes a backup every night, and before it changes your server's software or modpack.
+If nothing else helps, put your server back to how it was before it first crashed. QuackPlane takes a backup every night, and before it changes your server's software or modpack. {/* words: rollback, roll back, undo, yesterday, corrupted world, broken world */}
 
 :::caution
 Whatever players have built or found since that backup is lost.

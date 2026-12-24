@@ -2,7 +2,7 @@
 title: Letting Players Teleport
 description: Let players on your Minecraft server teleport to homes they save, to each other and to the places you choose, with HuskHomes.
 summary: Give players homes and warps, and a way to each other
-words: sethome, /home, tpa, teleport request, /spawn, /back, set spawn, setwarp, random teleport, rtp, wild, hub, lobby, waypoint, fast travel, HuskHomes, EssentialsX, Essentials
+words: sethome, /home, tpa, /spawn, /back, set spawn, setwarp, rtp, HuskHomes, EssentialsX, Essentials
 sidebar:
   order: 6.5
 ---
@@ -28,17 +28,17 @@ Every player can use these commands from then on.
 | --- | --- |
 | `/sethome` | Saves where they stand as their home. With names, such as `/sethome farm`, they can have ten. |
 | `/home` | Takes them home, and `/home farm` to the one of that name. `/homelist` lists them, and `/delhome farm` deletes one. |
-| `/tpa <player>` | Asks a player whether they may come. The other runs `/tpaccept` or `/tpdecline` within a minute. |
+| `/tpa <player>` | Asks a player whether they may come. The other runs `/tpaccept` or `/tpdecline` within a minute. {/* words: teleport request */} |
 | `/tpahere <player>` | Asks a player to come to them. |
 | `/back` | Takes them to where they last teleported from, or died. |
-| `/rtp` | Takes them somewhere random, up to 5,000 blocks out. |
+| `/rtp` | Takes them somewhere random, up to 5,000 blocks out. {/* words: random teleport, wild */} |
 
 </Rows>
 
 They stand still for five seconds first. Whoever moves or gets hurt in that time stays where they are.
 
 ## Setting warps and a spawn
-A warp is a place anyone can teleport to, such as a shop or an arena. To make one, an [operator](/minecraft/java-edition/operators/) stands there, and runs `/setwarp` with a name for it.
+A warp is a place anyone can teleport to, such as a shop or an arena. To make one, an [operator](/minecraft/java-edition/operators/) stands there, and runs `/setwarp` with a name for it. {/* words: waypoint, fast travel */}
 
 ```
 /setwarp shop
@@ -46,7 +46,7 @@ A warp is a place anyone can teleport to, such as a shop or an arena. To make on
 
 Players go there with `/warp shop`, and `/warplist` shows them every warp. `/delwarp shop` deletes it.
 
-`/setspawn` makes the spot you stand on the one that `/spawn` takes players to. New players start there too, and so does anyone who dies with no bed to come back to.
+`/setspawn` makes the spot you stand on the one that `/spawn` takes players to. New players start there too, and so does anyone who dies with no bed to come back to. {/* words: hub, lobby */}
 
 ## Changing what players can do
 <Steps>

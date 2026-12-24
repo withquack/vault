@@ -2,7 +2,7 @@
 title: Changing Server Settings
 description: Change your Hytale server's name, password, player limit, view distance and PvP, or turn off the death penalty.
 summary: Change the name, password, player limit, PvP and more
-words: config, configure, view distance, slots, more players, memory, day length, longer days, set spawn, MOTD
+words: config, configure, MOTD
 sidebar:
   order: 5
 ---
@@ -45,8 +45,8 @@ The file has more in it than this. Leave the rest as it is.
 | `ServerName` | Your server's name. |
 | `MOTD` | Your server's message of the day. |
 | `Password` | What players have to enter to join. With nothing between the quotes, there's no password. |
-| `MaxPlayers` | How many players can be online at once. |
-| `MaxViewRadius` | How far players can see, in chunks of 32 blocks. It takes more memory than anything else, so lower it first if your server lags or runs short. |
+| `MaxPlayers` | How many players can be online at once. {/* words: slots, more players */} |
+| `MaxViewRadius` | How far players can see, in chunks of 32 blocks. It takes more memory than anything else, so lower it first if your server lags or runs short. {/* words: view distance, memory */} |
 | `GameMode` | The game mode players start in: `Adventure` or `Creative`. |
 
 </Rows>
@@ -88,10 +88,10 @@ These are in the world's file too. `IsFallDamageEnabled` is there already. The o
 | Setting | |
 | --- | --- |
 | `"IsFallDamageEnabled": false` | Falling doesn't hurt. |
-| `"DaytimeDurationSeconds": 3600` | Each day lasts an hour. |
+| `"DaytimeDurationSeconds": 3600` | Each day lasts an hour. {/* words: day length, longer days */} |
 | `"NighttimeDurationSeconds": 600` | Each night lasts 10 minutes. |
 
 </Rows>
 
 ## Setting the spawn point
-New players, and players who die with no bed of their own, appear at the world's spawn point. To change it, stand where you want it and run `/world config setspawn` in-game, as an [operator](/hytale/operators/).
+New players, and players who die with no bed of their own, appear at the world's spawn point. To change it, stand where you want it and run `/world config setspawn` in-game, as an [operator](/hytale/operators/). {/* words: set spawn */}

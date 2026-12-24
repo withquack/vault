@@ -2,7 +2,7 @@
 title: Inviting Friends
 description: Connect your Hytale account to your Hytale server, send your friends the address, and see what to do when Hytale won't let them in.
 summary: Connect your Hytale account and send friends the address
-words: authenticate, authorize, device code, log in, port 5520, connect, invite, join by IP, domain, SRV record, can't join, can't connect, authentication, failed to connect to server, slow connection
+words: connect, invite, domain, SRV record
 sidebar:
   order: 1
 ---
@@ -16,7 +16,7 @@ The first time your Hytale server starts, it asks for a Hytale account that owns
 
 1. On your server's **Console** page in QuackPlane, select **Start**.
 
-2. When it asks for a Hytale login, select **Log in to Hytale**, log in, and approve the request.
+2. When it asks for a Hytale login, select **Log in to Hytale**, log in, and approve the request. {/* words: authenticate, authorize, authentication, device code, log in */}
 
 3. Wait for your server to download Hytale. It's ready when the console shows `Hytale Server Booted!`.
 
@@ -31,7 +31,7 @@ The login is kept in `.hytale-auth.json`, in your Hytale server's root file dire
 :::
 
 ## Sending friends the address
-Send them your server's address with `:5520` after it, such as `203.0.113.61:5520`, from the top of its pages in QuackPlane. Hytale needs the port, even though it's the usual one. Then they do this:
+Send them your server's address with `:5520` after it, such as `203.0.113.61:5520`, from the top of its pages in QuackPlane. Hytale needs the port, even though it's the usual one. Then they do this: {/* words: join by IP, port 5520 */}
 
 <Steps>
 
@@ -46,6 +46,7 @@ Send them your server's address with `:5520` after it, such as `203.0.113.61:552
 If you have a domain name, an SRV record lets friends join at one such as `play.example.com`, with no port. [Hytale's server manual](https://support.hytale.com/hc/en-us/articles/45326769420827-Hytale-Server-Manual#srv-record-support) has the steps.
 
 ## When Hytale won't let them in
+{/* words: can't join */}
 <Rows>
 
 | Hytale says | |
@@ -53,7 +54,7 @@ If you have a domain name, an SRV record lets friends join at one such as `play.
 | Your game client needs to be updated.<br />Your game client is out of date. | Their Hytale is older than your server. They update it in the Hytale Launcher. |
 | The server is out of date and cannot accept your connection.<br />The server is running an older version and cannot accept your connection. | Their Hytale has updated and your server hasn't. [Update your server](/hytale/updating/). |
 | Unable to connect due to a version mismatch between the client and server. | One of the two is older. They update Hytale, and you [update your server](/hytale/updating/). |
-| Connection timed out. Please check your internet connection and try again.<br />Connection could not be established<br />Failed to connect to any available address. | Nothing answers at the address. Your server is stopped or still starting, or the address has a typo. Some school and work networks keep players out too, and their phone's own connection gets around that. |
+| Connection timed out. Please check your internet connection and try again.<br />Connection could not be established<br />Failed to connect to any available address. | Nothing answers at the address. Your server is stopped or still starting, or the address has a typo. Some school and work networks keep players out too, and their phone's own connection gets around that. {/* words: can't connect, failed to connect to server */} |
 | Could not find the server "…". Please check the address and your internet connection. | The address has a typo. If it's on your own domain, its DNS records aren't there yet, or have a typo. |
 | You are not whitelisted! | They aren't on the [whitelist](/hytale/whitelist/). |
 | You are permanently banned! | You or an operator banned them. You can [unban them](/hytale/whitelist/#keeping-one-player-out). |
@@ -63,4 +64,4 @@ If you have a domain name, an SRV record lets friends join at one such as `play.
 
 </Rows>
 
-If a friend on Windows gets in but the world never loads, the driver of their network card is most likely the cause. [Hytale's support page](https://support.hytale.com/hc/en-us/articles/45419578597403-Slow-Connection-World-Not-Loading-on-Server) has the settings that put it right.
+If a friend on Windows gets in but the world never loads, the driver of their network card is most likely the cause. [Hytale's support page](https://support.hytale.com/hc/en-us/articles/45419578597403-Slow-Connection-World-Not-Loading-on-Server) has the settings that put it right. {/* words: slow connection */}

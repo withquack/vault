@@ -2,7 +2,7 @@
 title: Making a Player an Operator
 description: Let yourself or another player use server commands in-game on your Minecraft server.
 summary: Let a player use commands in-game
-words: admin, OP, deop, permissions, cheats, command list, /tp, give items, change the time, broadcast, announcement
+words: admin, OP, cheats
 says:
   - Unknown or incomplete command. See below for error
 sidebar:
@@ -13,9 +13,9 @@ import Rows from '../../../../theme/Rows.astro';
 An operator can run server commands in-game on your Java Edition server, such as `/gamemode`, `/tp` and `/ban`, and can join even when the [whitelist](/minecraft/java-edition/whitelist/) is on. Your server's **Console** page runs every command without being an operator.
 
 ## Making a player an operator
-On QuackPlane's **Players** page, enter their Minecraft name under **Find a player, or write a new name**, and check **Operator** in their row. They don't need to be online, or to have joined your server before.
+On QuackPlane's **Players** page, enter their Minecraft name under **Find a player, or write a new name**, and check **Operator** in their row. They don't need to be online, or to have joined your server before. {/* words: give op */}
 
-To take it away again, uncheck it. In-game, an operator does the same with `/op` and `/deop`.
+To take it away again, uncheck it. In-game, an operator does the same with `/op` and `/deop`. {/* words: deop */}
 
 Once your server has an operator, players who aren't one can't build within 16 blocks of the world's spawn point. [`spawn-protection`](/minecraft/java-edition/settings/) sets that distance, and `0` turns it off.
 
@@ -26,20 +26,20 @@ In-game, a command needs a `/` in front. On the **Console** page, leave it out.
 
 | Command | |
 | --- | --- |
-| `time set day` | Makes it day. `time set night` makes it night. |
+| `time set day` | Makes it day. `time set night` makes it night. {/* words: change the time */} |
 | `weather clear` | Stops the rain. |
 | `gamemode creative <player>` | Lets a player build in Creative. `gamemode survival <player>` ends it. |
-| `tp <player> <other player>` | Teleports a player to another player. |
-| `give <player> diamond 10` | Gives a player an item, here ten diamonds. |
-| `say <message>` | Sends a message to everyone on your server. |
+| `tp <player> <other player>` | Teleports a player to another player. {/* words: /tp */} |
+| `give <player> diamond 10` | Gives a player an item, here ten diamonds. {/* words: give items */} |
+| `say <message>` | Sends a message to everyone on your server. {/* words: broadcast, announcement */} |
 | `list` | Lists who's on your server. |
 
 </Rows>
 
-The Minecraft Wiki [lists every command](https://minecraft.wiki/w/Commands).
+The Minecraft Wiki [lists every command](https://minecraft.wiki/w/Commands). {/* words: command list */}
 
 ## Choosing what operators can do
-Operators get level 4 by default, which runs every command. To give new operators less, stop your server, set `op-permission-level` in `server.properties` to a lower level, and start it again.
+Operators get level 4 by default, which runs every command. To give new operators less, stop your server, set `op-permission-level` in `server.properties` to a lower level, and start it again. {/* words: permissions */}
 
 <Rows>
 

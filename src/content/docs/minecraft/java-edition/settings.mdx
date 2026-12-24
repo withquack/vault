@@ -2,7 +2,7 @@
 title: Changing Server Settings
 description: Change your Minecraft server's difficulty, game mode, player limit, message of the day, game rules, world border and icon.
 summary: Change the difficulty, player limit, game rules and more
-words: keepinventory, mobgriefing, dodaylightcycle, sleep, disable nether, render distance, slots, max players, more players, configure, set spawn, world border, server icon, server picture, logo, survival, turn on command blocks, spawn protection, can't build, can't build at spawn, can't break blocks, daylight cycle, message of the day, color codes, colored text, creepers, TNT, server rules, code of conduct
+words: configure
 sidebar:
   order: 6
 ---
@@ -34,17 +34,17 @@ QuackPlane sets `server-ip`, `server-port` and the query settings each time your
 
 | Setting | |
 | --- | --- |
-| `motd` | The line under your server's name in players' server lists. A `§` with a [code](https://minecraft.wiki/w/Formatting_codes) colors what follows, such as `§6` for gold, and `\n` starts a second line. |
-| `max-players` | How many players can be online at once. |
+| `motd` | The line under your server's name in players' server lists. A `§` with a [code](https://minecraft.wiki/w/Formatting_codes) colors what follows, such as `§6` for gold, and `\n` starts a second line. {/* words: message of the day, color codes, colored text */} |
+| `max-players` | How many players can be online at once. {/* words: slots, max players, more players */} |
 | `difficulty` | `peaceful`, `easy`, `normal` or `hard`. |
-| `gamemode` | The game mode new players start in: `survival`, `creative`, `adventure` or `spectator`. |
+| `gamemode` | The game mode new players start in: `survival`, `creative`, `adventure` or `spectator`. {/* words: survival */} |
 | `force-gamemode` | With `true`, every player is put in that game mode each time they join. |
 | `hardcore` | With `true`, players who die can only watch from then on. It counts for [new worlds](/minecraft/java-edition/new-world/), not for one your server has already. |
-| `view-distance` | The furthest players can see, in chunks of 16 blocks, even if their own render distance is longer. |
+| `view-distance` | The furthest players can see, in chunks of 16 blocks, even if their own render distance is longer. {/* words: render distance */} |
 | `simulation-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. |
 | `player-idle-timeout` | Minutes a player can stand still (AFK) before they're kicked. `0` never kicks. |
 | `allow-flight` | With `true`, players who fly in survival aren't kicked. Mods and plugins that let players fly need it. |
-| `spawn-protection` | How far from the world's spawn point players can't build, in blocks. [Operators](/minecraft/java-edition/operators/) can. |
+| `spawn-protection` | How far from the world's spawn point players can't build, in blocks. [Operators](/minecraft/java-edition/operators/) can. {/* words: spawn protection, can't build, friends can't build, can't build at spawn, can't break blocks, can't place blocks */} |
 
 </Rows>
 
@@ -71,16 +71,16 @@ execute in minecraft:the_end run gamerule keep_inventory true
 
 | Rule | | Before 1.21.11 |
 | --- | --- | --- |
-| `keep_inventory` | Players keep their items and experience when they die. | `keepInventory` |
-| `mob_griefing` | Mobs change blocks: creepers destroy them when they blow up, endermen pick them up. | `mobGriefing` |
-| `tnt_explodes` | TNT explodes. | `tntExplodes` |
+| `keep_inventory` | Players keep their items and experience when they die. | `keepInventory` {/* words: keepinventory, lost items */} |
+| `mob_griefing` | Mobs change blocks: creepers destroy them when they blow up, endermen pick them up. | `mobGriefing` {/* words: mobgriefing, creepers */} |
+| `tnt_explodes` | TNT explodes. | `tntExplodes` {/* words: TNT */} |
 | `fire_spread_radius_around_player` | How far from players, in blocks, fire spreads and burns blocks away. `0` stops it. | `doFireTick`, `false` to stop it |
 | `pvp` | Players can hurt each other. | |
-| `command_blocks_work` | Command blocks run. Only an operator in creative mode can place one. | `commandBlocksEnabled` |
-| `players_sleeping_percentage` | How many of the players online, in percent, have to sleep to skip the night. | `playersSleepingPercentage` |
-| `advance_time` | Day turns into night. To have it always day, set it to `false` and run `time set day`. | `doDaylightCycle` |
+| `command_blocks_work` | Command blocks run. Only an operator in creative mode can place one. | `commandBlocksEnabled` {/* words: command blocks, enable command blocks, turn on command blocks */} |
+| `players_sleeping_percentage` | How many of the players online, in percent, have to sleep to skip the night. | `playersSleepingPercentage` {/* words: sleep */} |
+| `advance_time` | Day turns into night. To have it always day, set it to `false` and run `time set day`. | `doDaylightCycle` {/* words: dodaylightcycle, daylight cycle */} |
 | `advance_weather` | The weather changes. To stop the rain for good, set it to `false` and run `weather clear`. | `doWeatherCycle` |
-| `allow_entering_nether_using_portals` | Players can go to the Nether. | `allowEnteringNetherUsingPortals` |
+| `allow_entering_nether_using_portals` | Players can go to the Nether. | `allowEnteringNetherUsingPortals` {/* words: disable nether */} |
 | `locator_bar` | Players see which way the others are, on a bar at the bottom of the screen. | `locatorBar` |
 | `immediate_respawn` | Players respawn without the death screen. | `doImmediateRespawn` |
 | `respawn_radius` | How far from the spawn point, in blocks, players can appear. `0` puts them all on the same block. | `spawnRadius` |
@@ -92,7 +92,7 @@ execute in minecraft:the_end run gamerule keep_inventory true
 Before Minecraft 1.21.9, PvP, command blocks and the Nether weren't game rules: they were set with `pvp`, `enable-command-block` and `allow-nether` in `server.properties`.
 
 ## Setting the spawn point
-New players, and players who die with no bed to come back to, appear within 10 blocks of the world's spawn point. To change it, run `setworldspawn` on your server's **Console** page with the coordinates of the new spot. Press F3 in-game to see where you're standing, after `XYZ`.
+New players, and players who die with no bed to come back to, appear within 10 blocks of the world's spawn point. To change it, run `setworldspawn` on your server's **Console** page with the coordinates of the new spot. Press F3 in-game to see where you're standing, after `XYZ`. {/* words: set spawn */}
 
 ```
 setworldspawn 200 70 -300
@@ -101,7 +101,7 @@ setworldspawn 200 70 -300
 In-game, an [operator](/minecraft/java-edition/operators/) can run `/setworldspawn` on the spot itself, without coordinates.
 
 ## Setting a world border
-A world takes up more of your server's storage wherever players go. A border stops that, as nobody gets past it.
+A world takes up more of your server's storage wherever players go. A border stops that, as nobody gets past it. {/* words: world border */}
 
 :::caution
 A player outside the border dies within seconds, and what's built there can't be reached. Make it wide enough for everyone, or have them move in first.
@@ -124,7 +124,7 @@ To take a border away, set it to `59999968`, the widest it goes.
 Before Minecraft 1.21.9, a server that isn't on Paper has one border for all three, so set it once.
 
 ## Having players agree to your rules
-Minecraft can show your server's rules to everyone before they join, and let in only those who agree. It takes Minecraft 1.21.9 or newer.
+Minecraft can show your server's rules to everyone before they join, and let in only those who agree. It takes Minecraft 1.21.9 or newer. {/* words: server rules, code of conduct */}
 
 <Steps>
 
@@ -139,7 +139,7 @@ Minecraft can show your server's rules to everyone before they join, and let in 
 </Steps>
 
 ## Setting a server icon
-The icon is the picture beside your server's name in players' server lists.
+The icon is the picture beside your server's name in players' server lists. {/* words: server icon, server picture, logo */}
 
 <Steps>
 

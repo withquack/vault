@@ -4,9 +4,9 @@
  * say how well one word fits one text. What is done with that is here:
  *
  * - A guide counts for the words it has, in its title, in what else readers
- *   call it, or in any of its sections, a rare word for more than a common
- *   one, and with too little of what was asked it is left out. When none has
- *   every word, the results are said to be only close.
+ *   call it or a part of it, or in any of its sections, a rare word for more
+ *   than a common one, and with too little of what was asked it is left out.
+ *   When none has every word, the results are said to be only close.
  * - The game whose guides the reader is in comes first: "whitelist" typed in
  *   a Java Edition guide means Java Edition's, and "hytale whitelist" Hytale's
  *   wherever it is typed, and no other's where Hytale has one. Typed anywhere
@@ -18,8 +18,8 @@
  * - Words that stand together in a guide, as "join code" does, count for more than the same words apart. So a
  *   message pasted from a game finds where a guide quotes it, or the part of it that the guide quotes, and first
  *   the guide that quotes the most of it.
- * - A result shows the passage that has the words, or the message and its answer, or the section's title, where only
- *   that has them all, and leads to the section.
+ * - A result shows the passage that has the words or is called by them, or the message and its answer, or the
+ *   section's title, where only that has them all, and leads to the section.
  */
 import MiniSearch, { type SearchResult } from 'minisearch';
 import type { Guide } from './guides';
@@ -109,6 +109,9 @@ const stem = (form: string) => {
 	return base.replace(/([b-df-hj-np-tv-z])\1$/, '$1').replace(/(\w{3})e$/, '$1');
 };
 
+/** The words above, as they are found by. */
+const small = new Set([...asked].map(stem));
+
 const bare = (text: string) =>
 	text
 		.normalize('NFD')
@@ -149,15 +152,18 @@ const pairs = (text: string) => {
 const wordsOf = (text: string) => new Set([...tokenize(text), ...pairs(text).map(stem)]);
 
 interface Line {
+	passage: string;
 	all: string;
 	/** What a game says, that this answers. */
 	messages: string[];
 	words: Set<string>;
-	/** Those of its section's title. */
+	/** What else readers call what it is about, each by the words that make it that. */
+	callings: string[][];
+	/** The words of its section's title. */
 	title: Set<string>;
 	/** Those of what a row is named, unless by numbers, as "1.20.5 to 1.21.11" is. */
 	name: Set<string>;
-	/** What it or its section's title says isn't so. */
+	/** What it, its section's title or what it is called says isn't so. */
 	denied: string;
 }
 
@@ -166,6 +172,25 @@ const spoken = (text: string) => ` ${(text.match(written) ?? []).map((word) => t
 
 /** The same, with all that says no as one word: "won't start", "doesn't start" and "not starting" are one thing. */
 const meantBy = (text: string) => spoken(text).replace(/ (?:cannot|cant|didnt|doesnt|dont|isnt|wont)(?= )/g, ' not');
+
+/** Whether a list of numbers is higher than another, by the first in which they differ. One that isn't there is 0. */
+const higher = (one: number[], other: number[]) => {
+	const by = one.map((number, at) => number - (other[at] ?? 0));
+	return (by.find((difference) => difference !== 0) ?? 0) > 0;
+};
+
+/** The words of a text that say what is asked, and not how. */
+const meantIn = (text: string) => (text.match(written) ?? []).filter((word) => !asked.has(bare(word)));
+
+/** What a list such as "PS5, Xbox One" has in it. */
+const eachOf = (words: string) => words.split(',').filter((each) => each.trim());
+
+/** The words that make a name what it is: "change time" is "change the time" too, but "log" alone isn't "log in". */
+const makingOf = (name: string) => {
+	const all = meantBy(name).trim().split(' ');
+	const own = all.filter((word) => word === 'not' || !small.has(word));
+	return own.length > 1 ? own : all;
+};
 
 /** What a text says isn't so, each by its next word. */
 const deniedIn = (text: string) => [...meantBy(text).matchAll(/ not( \S+)/g)].map(([, word]) => `${word} `).join('');
@@ -190,30 +215,44 @@ export function searcher(guides: Guide[]) {
 		processTerm: (term) => term,
 		searchOptions: { boost, tokenize: (term) => [term] },
 	});
+	// What else readers call each guide, or any part of it.
+	const callings = guides.map(({ words = '', sections }) =>
+		[words, ...sections.flatMap(({ words = {} }) => Object.values(words))].flatMap(eachOf)
+	);
 	// A guide is one entry for its name and what it is called, and one for each section: "3" and "3.0", "3.1".
-	guides.forEach(({ title, words = '', game, summary, sections }, guide) => {
-		const wordPairs = words.split(',').flatMap(pairs).join(' ');
-		index.add({ id: `${guide}`, title, titlePairs: pairs(title).join(' '), words, wordPairs, game, summary });
+	guides.forEach(({ title, game, summary, sections }, guide) => {
+		index.add({
+			id: `${guide}`,
+			title,
+			titlePairs: pairs(title).join(' '),
+			words: callings[guide].join(' '),
+			wordPairs: callings[guide].flatMap(pairs).join(' '),
+			game,
+			summary,
+		});
 		sections.forEach(({ heading, passages, code }, section) =>
 			index.add({ id: `${guide}.${section}`, heading, text: passages.join(' '), code })
 		);
 	});
 
-	// What each guide is called, and each passage as it is said.
-	const called = guides.map(({ title, words = '' }) => [title, ...words.split(',')].map(meantBy).join('|'));
-	const calledBy = guides.map(({ title, words = '' }) => wordsOf(`${title} ${words}`));
+	const called = guides.map(({ title }, guide) => [title, ...callings[guide]].map(meantBy).join('|'));
+	const calledBy = guides.map(({ title }, guide) => wordsOf([title, ...callings[guide]].join(' ')));
+	// Each passage as it is said, and the title of a section that is called something too.
+	const lineOf = (passage: string, heading: string, words = ''): Line => ({
+		passage,
+		all: spoken(passage),
+		messages: [...passage.split('\n').slice(0, -1), ...quotedIn(passage)].map(always),
+		words: wordsOf(passage),
+		callings: eachOf(words).map(makingOf),
+		title: wordsOf(heading),
+		name: wordsOf(/^\D+(?=\t)/.exec(passage)?.[0] ?? ''),
+		denied: deniedIn([heading, passage.split('\n').pop(), ...eachOf(words)].join('\n')),
+	});
 	const lines = guides.map(({ sections }) =>
-		sections.map(({ heading = '', passages }) => {
-			const title = wordsOf(heading);
-			return passages.map((passage): Line => ({
-				all: spoken(passage),
-				messages: [...passage.split('\n').slice(0, -1), ...quotedIn(passage)].map(always),
-				words: wordsOf(passage),
-				title,
-				name: wordsOf(/^\D+(?=\t)/.exec(passage)?.[0] ?? ''),
-				denied: deniedIn(`${heading}\n${passage.split('\n').pop()}`),
-			}));
-		})
+		sections.map(({ heading = '', passages, words = {} }) => [
+			...passages.map((passage, at) => lineOf(passage, heading, words[at])),
+			...(words.title ? [lineOf(heading, heading, words.title)] : []),
+		])
 	);
 
 	/** Each game's folder, by a name that no other game's guides go by: Terraria has one, and neither Minecraft. */
@@ -262,7 +301,7 @@ export function searcher(guides: Guide[]) {
 		const [query, here] = told ? [rest, folders.get(termsOf(name)[0])!] : [text, from];
 
 		const typed = query.match(written) ?? [];
-		const meant = typed.filter((word) => !asked.has(bare(word)));
+		const meant = meantIn(query);
 		const sofar = new Map(
 			(meant.length ? meant : typed).map((word) => [termsOf(word)[0], solid(word)])
 		);
@@ -365,6 +404,9 @@ export function searcher(guides: Guide[]) {
 		const floor = new Map([true, false].map((home) => [home, enough(home)]));
 
 		const all = new Set([...met.values()].flatMap(({ words }) => [...words]));
+		/** The words of what a line is called, where that was typed, whatever else was: "my world is gone" has "lost world". */
+		const callsIt = ({ callings }: Line) =>
+			new Set(callings.filter((name) => name.every((word) => all.has(word) || names[0].includes(` ${word} `))).flat());
 		const searched = [...met.values()].map(({ words, worth }) => ({ words: [...words], worth }));
 		/** How many of the words searched for are in these, and what they are worth. */
 		const has = (...texts: Set<string>[]) => {
@@ -396,39 +438,41 @@ export function searcher(guides: Guide[]) {
 			.filter((hit) => hit.quoted || hit.score >= floor.get(hit.home)! || (!here && stays(hit)))
 			.filter(({ guide, home }, _, all) => !told || home || !all[0].home || guides[guide].game === 'QuackPlane')
 			.slice(0, close ? 3 : 8)
-			.map(({ guide, named }): Hit => {
+			.map(({ guide, named, said: sure }): Hit => {
 				const { url, title, game, tone, summary = '', sections } = guides[guide];
 				const whole = { url, title, game, tone, text: mark(summary) };
 				if (named) return whole;
 
-				// The passage that has the most of the words with its section's title, and a section is about what its title
-				// has all of. Of two with as many, the one that has more of them itself, then the one whose words are worth
-				// more, as "hardcore mode" is about hardcore, then the one that says it isn't so, where that was typed, then the
-				// row that is named so, then the one in a section that is named so, unless it is for when something fails, then
-				// the guide's opening, which says what the guide is about, then the one that says the game's name, where that was
+				// The passage that quotes the most, where that is sure, then the one that has the most of the words, with its
+				// section's title and what else it is called. A section is about what its title has all of, a passage about what
+				// it is called, and what was typed with a "can't" about what can't be. Of two with as many, the one that has more
+				// of them itself, then the one whose words are worth more, as "hardcore mode" is about hardcore, then the row that
+				// is named so, then the one in a section that is named so, unless it is for when something fails, then the
+				// guide's opening, which says what the guide is about, then the one that says the game's name, where that was
 				// typed, then the one in the section that fits better.
-				let best = { count: 0, own: 0, worth: 0, denies: 0, row: 0, about: 0, says: 0, score: 0, section: 0, passage: '' };
-				sections.forEach(({ id, heading = '', passages }, section) =>
-					passages.forEach((passage, at) => {
-						const line = lines[guide][section][at];
+				let best = { rank: [] as number[], count: 0, own: 0, section: 0, passage: '', called: false };
+				sections.forEach(({ id, heading = '' }, section) =>
+					lines[guide][section].forEach((line) => {
 						const { count: own, worth } = has(line.words);
-						const titled = terms.length > 1 && has(line.title).count === terms.length;
-						const count = has(line.words, line.title).count + Number(quotes(line) > 0) + Number(titled);
-						const denies = Number(denied !== '' && line.denied.includes(denied));
-						const row = has(line.name).count;
-						const about = id ? 2 * (/^When /.test(heading) ? 0 : has(line.title).count) : 1;
-						const says = Number(told && line.words.has(termsOf(name)[0]));
-						const { score } = sectionHas[guide][section];
-						const better =
-							count - best.count ||
-							own - best.own ||
-							worth - best.worth ||
-							denies - best.denies ||
-							row - best.row ||
-							about - best.about ||
-							says - best.says ||
-							score - best.score;
-						if (count && better > 0) best = { count, own, worth, denies, row, about, says, score, section, passage };
+						const called = callsIt(line);
+						const count =
+							has(line.words, line.title, called).count +
+							Number(quotes(line) > 0) +
+							Number(terms.length > 1 && has(line.title).count === terms.length) +
+							Number(called.size > 0) +
+							Number(denied !== '' && line.denied.includes(denied));
+						const rank = [
+							sure && quotes(line),
+							count,
+							own,
+							worth,
+							has(line.name).count,
+							id ? 2 * (/^When /.test(heading) ? 0 : has(line.title).count) : 1,
+							Number(told && line.words.has(termsOf(name)[0])),
+							sectionHas[guide][section].score,
+						];
+						if (count && higher(rank, best.rank))
+							best = { rank, count, own, section, passage: line.passage, called: called.size > 0 };
 					})
 				);
 				// One word of several, met in passing, says less than the guide's own line.
@@ -439,13 +483,21 @@ export function searcher(guides: Guide[]) {
 				// A section whose title has all of it, as none of its passages does, is told by its title.
 				if (best.own < terms.length && has(wordsOf(heading)).count === terms.length) return { ...there, text: mark(heading) };
 
-				// The message that has the words, and its answer. A long passage starts at the sentence that has them.
+				// The answer starts at the sentence that says the most, with as many before it as leave that in sight, or, where it
+				// is called what was typed and no sentence says half of that, at its first. Before it stands the message that
+				// says the most, unless the answer says all of that and more.
 				const messages = best.passage.replaceAll('\t', ' ').split('\n');
-				const sentences = messages.pop()!.replace(/([.!?]) (?=\p{Lu})/gu, '$1\n').split('\n');
-				const counts = [...messages, ...sentences].map((part) => has(wordsOf(part)).count);
-				const from = counts.indexOf(Math.max(...counts));
-				const shown = from < messages.length ? [messages[from], ...sentences] : sentences.slice(from - messages.length);
-				return { ...there, text: mark(shown.join(' ')) };
+				const answer = messages.pop()!.replace(/([.!?]) (?=\p{Lu})/gu, '$1\n').split('\n');
+				const worthOf = (part: string) => (phrase.includes(always(part)) ? Infinity : has(wordsOf(part)).worth);
+				const mostOf = (parts: string[]) => parts.reduce((most, part) => (worthOf(part) > worthOf(most) ? part : most), '');
+				const [message, sentence] = [mostOf(messages), mostOf(answer)];
+				const adds = worthOf(message) >= worthOf(sentence) || worthOf(`${message} ${sentence}`) > worthOf(sentence);
+				const parts = message && adds ? [message, ...answer] : answer;
+				const telling = mostOf(parts);
+				const at = best.called && worthOf(telling) < total / 2 ? 0 : Math.max(parts.indexOf(telling), 0);
+				let from = at;
+				while (from && parts.slice(from - 1, at).join(' ').length < 110) from -= 1;
+				return { ...there, text: mark(parts.slice(from).join(' ')) };
 			});
 
 		return { hits, close };

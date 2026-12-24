@@ -2,7 +2,7 @@
 title: Setting Up an Allowlist
 description: Make sure only the players you choose can join your Bedrock Edition server.
 summary: Choose exactly who can join your server
-words: whitelist, Bedrock whitelist, private server, kick, ban, unban, You're not invited to play on this server, password, online-mode, offline mode, won't start, server won't start, only friends, kick a player, ban a player
+words: whitelist, Bedrock whitelist, private server, You're not invited to play on this server, password, only friends
 sidebar:
   order: 5
 ---
@@ -17,12 +17,12 @@ On QuackPlane's **Players** page, enter a gamertag under **Find a player, or wri
 Your friends can also ask to be let in, from your server's [join page](/minecraft/bedrock-edition/inviting/).
 
 ## Taking a player off
-Uncheck **Allowlist** in their row. If they're online, select **Kick** too.
+Uncheck **Allowlist** in their row. If they're online, select **Kick** too. {/* words: kick, kick a player */}
 
 ## Turning the allowlist on or off
-Check **Only players on the allowlist can join** to turn it on, or uncheck it to let anyone join. A Bedrock Edition server has no bans, so only the allowlist keeps a player out for good.
+Check **Only players on the allowlist can join** to turn it on, or uncheck it to let anyone join. A Bedrock Edition server has no bans, so only the allowlist keeps a player out for good. {/* words: ban, unban, ban a player */}
 
-An allowlist needs `online-mode=true` in `server.properties`, which is the default. If your server doesn't start, and its **Console** page says "Using an allowlist without online authentication can be dangerous", set it back to `true`.
+An allowlist needs `online-mode=true` in `server.properties`, which is the default. If your server doesn't start, and says "Using an allowlist without online authentication can be dangerous", select **Turn online-mode on and start** on its **Console** page. {/* words: online-mode, offline mode, won't start, server won't start */}
 
 ## Letting a player in when your server is full
 On QuackPlane's **Files** page, open `allowlist.json`, and set `ignoresPlayerLimit` to `true` for that player. Then run `allowlist reload` on your server's **Console** page.

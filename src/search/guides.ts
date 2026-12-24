@@ -16,6 +16,8 @@ export interface Section {
 	id?: string;
 	heading?: string;
 	passages: string[];
+	/** What else readers call what it is about, by "title", and what each passage is, by its place among them. */
+	words?: Record<string, string>;
 	/** Commands, files, folders and older names: looked through, but never shown in a result. */
 	code?: string;
 }
@@ -45,6 +47,7 @@ const plain = (text: string) =>
 	text
 		.replace(/(^|\s)See \[[^\]]*\]\([^)]*\)\./g, '')
 		.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/<br \/>/g, ' ')
 		.split(/`([^`]*)`/)
 		.map((part, index) => (index % 2 ? part : set(part.replace(/<\/?[A-Za-z][^>]*>|\*\*/g, '').replace(/\\(.)/g, '$1'))))
 		.join('')
@@ -69,6 +72,8 @@ const rowOf = (line: string, messages: boolean) => {
  * Cuts a guide's Markdown into sections. The ids are the page's own, in
  * order, from Astro, so a result always leads to a title that is there.
  * What a game says that the guide's first lines answer (says) stands over them, as in a list of messages.
+ * A comment that starts with "words:" has what else readers call what its line is about, or, on a line of its own,
+ * what the whole section is.
  */
 export function sectionsOf(body: string, ids: string[], says: string[] = []): Section[] {
 	const sections: Section[] = [{ passages: [] }];
@@ -86,7 +91,8 @@ export function sectionsOf(body: string, ids: string[], says: string[] = []): Se
 
 	const lines = body.replace(/\r\n/g, '\n').split('\n');
 	lines.forEach((raw, index) => {
-		const line = raw.trim();
+		const [comment, words] = /\{\/\* words: (.+?) \*\/\}/.exec(raw) ?? [''];
+		const line = raw.replace(comment, '').trim();
 
 		if (inside === 'fence' || inside === 'tree') {
 			if (inside === 'fence' ? line.startsWith('```') : line === '</FileTree>') inside = undefined;
@@ -95,6 +101,8 @@ export function sectionsOf(body: string, ids: string[], says: string[] = []): Se
 		}
 		if (line.startsWith('```')) return void (inside = 'fence');
 		if (line === '<FileTree>') return void (inside = 'tree');
+
+		if (words && !line) return void ((last().words ??= {}).title = words);
 
 		// Blank lines, imports, a component's own tags, the edges of a note, and the line under a table's head.
 		if (!line || /^(import |<\/?[A-Z]\w*[^>]*>$|:::|\|[\s:|-]+\|$)/.test(line)) return;
@@ -113,7 +121,10 @@ export function sectionsOf(body: string, ids: string[], says: string[] = []): Se
 		const { passage, more } = line.startsWith('|')
 			? rowOf(line, messages)
 			: { passage: plain(line.replace(/^(\d+\.|-) /, '')), more: '' };
-		if (passage) last().passages.push(passage);
+		if (passage) {
+			if (words) (last().words ??= {})[last().passages.length] = words;
+			last().passages.push(passage);
+		}
 		if (more) code.push(more);
 	});
 	close();

@@ -2,7 +2,7 @@
 title: Protecting Builds from Griefers
 description: Let players on your Minecraft server claim their land, so nobody else can break or steal there, and undo what a griefer did.
 summary: Keep builds and chests safe, and undo what a griefer did
-words: grief, griefing, anti-grief, grief protection, land claim, region, protect house, protect base, protect chest, lock chest, stealing, thief, destroyed, GriefPrevention, CoreProtect, WorldGuard, Flan, Ledger, block logger, rollback, roll back, undo, golden shovel
+words: grief, griefing, anti-grief, grief protection, GriefPrevention, CoreProtect, Flan, Ledger
 sidebar:
   order: 5.5
 ---
@@ -20,14 +20,14 @@ A [whitelist](/minecraft/java-edition/whitelist/) keeps strangers off your serve
 
 </Steps>
 
-Claimed land is protected: nobody but its owner, and the friends they choose, can build, break blocks or open chests there. Outside claims too, creepers and TNT no longer break the surface, and fire doesn't spread.
+Claimed land is protected: nobody but its owner, and the friends they choose, can build, break blocks or open chests there. Outside claims too, creepers and TNT no longer break the surface, and fire doesn't spread. {/* words: land claim, region, protect house, protect base, protect chest, lock chest */}
 
 <Rows>
 
 | To | |
 | --- | --- |
 | Make a first claim | Put down a chest. A player's first one claims the 9 by 9 blocks around it. |
-| Make it bigger | With a golden shovel in hand, right-click a corner of the claim, then the spot it should move to. |
+| Make it bigger | With a golden shovel in hand, right-click a corner of the claim, then the spot it should move to. {/* words: golden shovel */} |
 | Claim another place | With the shovel, right-click two opposite corners, at least 10 by 10 blocks. |
 | See whose land it is | Right-click the ground with a stick. |
 | Let a friend build | Stand in the claim, and run `/trust <player>`. `/untrust <player>` ends it. |
@@ -44,7 +44,7 @@ adjustbonusclaimblocks <player> 1000
 The claims of a player who stays away are deleted after 60 days, and sooner where little is built. To change that, see `Expiration` in `plugins/GriefPreventionData/config.yml`.
 
 ## Protecting the spawn
-An [operator](/minecraft/java-edition/operators/) can claim land for the server itself, as much as they like, where nobody else can build.
+An [operator](/minecraft/java-edition/operators/) can claim land for the server itself, as much as they like, where nobody else can build. {/* words: WorldGuard */}
 
 <Steps>
 
@@ -59,7 +59,7 @@ An [operator](/minecraft/java-edition/operators/) can claim land for the server 
 For everyone to use the buttons and levers there, stand in the claim, and run `/accesstrust public`. For chests, it's `/containertrust public`.
 
 ## Undoing what a griefer did
-CoreProtect remembers who broke, placed or took what, from the moment you add it. It catches up with each new Minecraft version some time after that comes out, and does nothing until then.
+CoreProtect remembers who broke, placed or took what, from the moment you add it. It catches up with each new Minecraft version some time after that comes out, and does nothing until then. {/* words: stealing, thief, destroyed, block logger */}
 
 <Steps>
 
@@ -67,7 +67,7 @@ CoreProtect remembers who broke, placed or took what, from the moment you add it
 
 2. To see who did something, run `/co inspect` in-game as an [operator](/minecraft/java-edition/operators/), and hit the spot where a block is or was, or right-click a chest. Run it again when you're done looking.
 
-3. To undo it, run this on your server's **Console** page. `t:1h` is the last hour, and `t:2d` the last two days.
+3. To undo it, run this on your server's **Console** page. `t:1h` is the last hour, and `t:2d` the last two days. {/* words: rollback, roll back, undo */}
 
    ```
    co rollback u:<player> t:1h

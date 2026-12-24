@@ -2,7 +2,7 @@
 title: Changing Server Settings
 description: Change your Bedrock Edition server's name, game mode, difficulty, player limit and game rules.
 summary: Change the name, game mode, difficulty, game rules and more
-words: configure, sleep, gamerule, player limit, slots, more players, keep inventory, mob griefing, daylight cycle, weather cycle, set spawn, simulation distance, render distance
+words: configure
 sidebar:
   order: 6
 ---
@@ -46,9 +46,9 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 
 | Setting | |
 | --- | --- |
-| `max-players` | How many players can be online at once. |
-| `view-distance` | The furthest players can see, in chunks of 16 blocks. |
-| `tick-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. From `4` to `12`. |
+| `max-players` | How many players can be online at once. {/* words: player limit, slots, more players */} |
+| `view-distance` | The furthest players can see, in chunks of 16 blocks. {/* words: render distance */} |
+| `tick-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. From `4` to `12`. {/* words: simulation distance */} |
 | `player-idle-timeout` | Minutes a player can stand still before they're kicked. `0` never kicks. |
 | `default-player-permission-level` | What players can do the first time they join. See [Making a Player an Operator](/minecraft/bedrock-edition/operators/#choosing-what-new-players-can-do). |
 | `texturepack-required` | With `true`, players have to download your [resource packs](/minecraft/bedrock-edition/addons/) to join. |
@@ -58,7 +58,7 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 If your server lags, lower `view-distance` first. It starts at `32`.
 
 ## Changing game rules
-Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an operator puts a `/` in front, and needs cheats on to change `keepinventory`, `mobgriefing`, `dodaylightcycle`, `doweathercycle` or `doinsomnia`.
+Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an operator puts a `/` in front, and needs cheats on to change `keepinventory`, `mobgriefing`, `dodaylightcycle`, `doweathercycle` or `doinsomnia`. {/* words: gamerule */}
 
 ```
 gamerule keepinventory true
@@ -68,13 +68,13 @@ gamerule keepinventory true
 
 | Rule | |
 | --- | --- |
-| `keepinventory` | Players keep their items and experience when they die. |
-| `mobgriefing` | Mobs change blocks: creepers blow holes, endermen pick blocks up. |
+| `keepinventory` | Players keep their items and experience when they die. {/* words: keep inventory, lost items */} |
+| `mobgriefing` | Mobs change blocks: creepers blow holes, endermen pick blocks up. {/* words: mob griefing */} |
 | `showcoordinates` | Players see their coordinates on their screen. |
 | `pvp` | Players can hurt each other. |
-| `playerssleepingpercentage` | How many of the players online, in percent, have to sleep to skip the night. |
-| `dodaylightcycle` | Day turns into night. |
-| `doweathercycle` | The weather changes. |
+| `playerssleepingpercentage` | How many of the players online, in percent, have to sleep to skip the night. {/* words: sleep */} |
+| `dodaylightcycle` | Day turns into night. {/* words: daylight cycle */} |
+| `doweathercycle` | The weather changes. {/* words: weather cycle */} |
 | `dofiretick` | Fire spreads and burns blocks away. |
 | `doimmediaterespawn` | Players respawn without the death screen. |
 | `spawnradius` | How far from the spawn point, in blocks, players can appear. |
@@ -84,7 +84,7 @@ gamerule keepinventory true
 </Rows>
 
 ## Setting the spawn point
-New players, and players who die with no bed to come back to, appear within 10 blocks of the world's spawn point. To change it, run `setworldspawn` on your server's **Console** page with the new spot's position, which `showcoordinates` puts on players' screens.
+New players, and players who die with no bed to come back to, appear within 10 blocks of the world's spawn point. To change it, run `setworldspawn` on your server's **Console** page with the new spot's position, which `showcoordinates` puts on players' screens. {/* words: set spawn */}
 
 ```
 setworldspawn 200 80 200

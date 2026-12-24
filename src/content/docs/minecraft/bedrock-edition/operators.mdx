@@ -2,7 +2,7 @@
 title: Making a Player an Operator
 description: Let yourself or another player use server commands in-game on your Bedrock Edition server.
 summary: Let a player use commands in-game
-words: admin, OP, moderator, permissions, command list, change the time, broadcast, announcement
+words: admin, OP, moderator
 says:
   - "Unknown command: … Please check that the command exists and that you have permission to use it."
 sidebar:
@@ -18,7 +18,7 @@ An operator can run server commands in-game on your Bedrock Edition server, such
 
 1. Have the player join your server. If your [allowlist](/minecraft/bedrock-edition/allowlist/) is on, add them to it first.
 
-2. On your server's **Console** page in QuackPlane, run `op` with their gamertag. Put a gamertag with a space in it in quotes.
+2. On your server's **Console** page in QuackPlane, run `op` with their gamertag. Put a gamertag with a space in it in quotes. {/* words: give op */}
 
    ```
    op YourGamertag
@@ -44,26 +44,26 @@ In-game, a command needs a `/` in front. On the **Console** page, leave it out. 
 
 | Command | |
 | --- | --- |
-| `time set day` | Makes it day. `time set night` makes it night. |
+| `time set day` | Makes it day. `time set night` makes it night. {/* words: change the time */} |
 | `weather clear` | Stops the rain. |
 | `gamemode creative <player>` | Lets a player build in Creative. `gamemode survival <player>` ends it. |
 | `tp <player> <other player>` | Teleports a player to another player. |
 | `give <player> diamond 10` | Gives a player an item, here ten diamonds. |
-| `say <message>` | Sends a message to everyone on your server. |
+| `say <message>` | Sends a message to everyone on your server. {/* words: broadcast, announcement */} |
 | `list` | Lists who's on your server. |
 
 </Rows>
 
-The Minecraft Wiki [lists every command](https://minecraft.wiki/w/Commands).
+The Minecraft Wiki [lists every command](https://minecraft.wiki/w/Commands). {/* words: command list */}
 
 ## Choosing what new players can do
-`default-player-permission-level` in `server.properties` sets what players get the first time they join. Stop your server, change it, and start it again.
+`default-player-permission-level` in `server.properties` sets what players get the first time they join. Stop your server, change it, and start it again. {/* words: permissions */}
 
 <Rows>
 
 | Level | |
 | --- | --- |
-| `visitor` | Look around, but not build or break blocks. |
+| `visitor` | Look around, but not build or break blocks. {/* words: can't place blocks */} |
 | `member` | Play normally. The default. |
 | `operator` | Everything an operator can, from their first visit. |
 

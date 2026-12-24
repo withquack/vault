@@ -2,7 +2,7 @@
 title: Installing Mods
 description: Add mods to your Fabric, NeoForge or Forge Minecraft server from QuackPlane, or upload ones from elsewhere, then update, configure and remove them.
 summary: Add new blocks, items and creatures with Fabric, NeoForge or Forge
-words: custom mods, Modrinth, CurseForge, Fabric API, jar, mod mismatch, Internal Exception, DecoderException, open a port, voice chat, Simple Voice Chat, BlueMap, mod not working, broken mod
+words: Modrinth, CurseForge, Fabric API, jar
 sidebar:
   order: 2
 ---
@@ -32,9 +32,9 @@ For a whole set of mods made to be played together, see [Installing a Modpack](/
 
 Your friends get the mods they need from your server's [join page](/minecraft/java-edition/inviting/), as one pack in the right versions. They open it in [Modrinth App](https://modrinth.com/app) or [Prism Launcher](https://prismlauncher.org), as the Minecraft Launcher doesn't take packs.
 
-Some mods, such as Simple Voice Chat, take connections on a port of their own. Open it [as for a plugin](/minecraft/java-edition/plugins/#opening-a-port-for-a-plugin).
+Some mods, such as Simple Voice Chat, take connections on a port of their own. Open it [as for a plugin](/minecraft/java-edition/plugins/#opening-a-port-for-a-plugin). {/* words: open a port, voice chat, Simple Voice Chat, BlueMap */}
 
-If your server doesn't start after you add a mod, [its **Console** page says why](/minecraft/java-edition/crashes/), with a button that puts it right.
+If your server doesn't start after you add a mod, [its **Console** page says why](/minecraft/java-edition/crashes/), with a button that puts it right. {/* words: mod not working, broken mod */}
 
 ## Updating and removing mods
 Select a mod in the list on the **Mods** page. Whatever you choose takes effect when your server next starts.
@@ -56,7 +56,7 @@ A world played without a mod loses the blocks and items that came from it. Befor
 If your server doesn't start after you remove a mod, put it back: some worlds can't open without the mod that made their land.
 
 ## Adding a mod from elsewhere
-Mods that are only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods) go on by hand, and are updated by hand too.
+Mods that are only on [CurseForge](https://www.curseforge.com/minecraft/mc-mods) go on by hand, and are updated by hand too. {/* words: custom mods */}
 
 <Steps>
 
@@ -106,6 +106,6 @@ On NeoForge, a file ending in `-server.toml` can have a copy of its own for a wo
 | Minecraft says | |
 | --- | --- |
 | This server requires Fabric Loader and Fabric API installed on your client!<br />You are trying to connect to a server that is running NeoForge, but you are not.<br />This server has mods that require Forge to be installed on the client. | They're playing without the mods. In Modrinth App or Prism Launcher, they play what the pack from your [join page](/minecraft/java-edition/inviting/) made. |
-| Received … registry entries that are unknown to this client.<br />The server sent registries with unknown keys<br />This channel is missing on the client side, but required on the server!<br />Your client is missing the following mods | Your mods have changed since they downloaded the pack. They download it again. If it still says so, they need a mod you [added from elsewhere](#adding-a-mod-from-elsewhere). |
+| Received … registry entries that are unknown to this client.<br />The server sent registries with unknown keys<br />This channel is missing on the client side, but required on the server!<br />Your client is missing the following mods | Your mods have changed since they downloaded the pack. They download it again. If it still says so, they need a mod you [added from elsewhere](#adding-a-mod-from-elsewhere). {/* words: mod mismatch, Internal Exception, DecoderException */} |
 
 </Rows>

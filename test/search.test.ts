@@ -19,8 +19,9 @@ const gameOf = (url: string) => url.replace(/[^/]+\/$/, '');
 /** What is typed among a game's guides, by the guide there that is to come first. */
 const among: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends': [
-		'bedrock friends', 'bedrockfriends', 'cross play', 'mcpe', 'fwhitelist', 'whitelist bedrock player',
+		'bedrock friends', 'bedrockfriends', 'cross play', 'mcpe', 'whitelist bedrock player',
 	],
+	'minecraft/java-edition/bedrock-friends#letting-a-friend-in': ['fwhitelist'],
 	'minecraft/java-edition/bedrock-friends#when-your-server-doesnt-know-a-friend': [
 		"The server doesn't know Quack Nobody9 yet. Turn the whitelist off until they have joined once, then tick Whitelist in their row.",
 	],
@@ -28,26 +29,33 @@ const among: Record<string, string[]> = {
 		"Phones and tablets can't join Goose Island right now", 'Encountered a problem while downloading or applying resource pack.',
 	],
 	'minecraft/java-edition/crashes': [
-		'crash', 'server crashed', 'server keeps crashing', 'mods crash', 'crash loop', "server won't start", "won't start", 'server not starting', 'stuck on starting',
-		'keeps restarting', 'server restarted', 'server randomly restarts', 'server offline', 'crash report', 'exit code 137', 'corrupted world', 'Incompatible mods found!',
+		'crash', 'server crashed', 'server keeps crashing', 'mods crash', 'crash loop', "server won't start",
+		"won't start", 'server not starting', 'stuck on starting', 'keeps restarting', 'server restarted',
+		'server randomly restarts', 'server offline', 'exit code 137', 'Incompatible mods found!',
 		'The server crashed at 04:03:22, and is started again', 'It crashed again at 04:03:30, so it stays down',
 		"Could not execute entrypoint stage 'main' due to errors, provided by 'geeseclient' at 'geese.Client'!",
-		'Mod geesemissing requires curios 5.3 or above', 'go back to yesterday', 'server restarts all the time', 'my server broke', 'server is broken',
+		'Mod geesemissing requires curios 5.3 or above', 'server restarts all the time', 'my server broke',
+		'server is broken',
 	],
 	'minecraft/java-edition/crashes#when-memory-or-storage-runs-out': [
-		'out of memory', 'disk full', 'disk space', 'out of disk space', 'storage full', 'memory', 'more memory', 'change size', 'java.lang.OutOfMemoryError: Java heap space',
+		'out of memory', 'disk full', 'disk space', 'out of disk space', 'storage full', 'memory', 'more memory',
+		'change size', 'java.lang.OutOfMemoryError: Java heap space',
 		'The server ran out of memory, all 4 GiB of it, at 04:03:22, and is started again',
-		"The server's storage is full, 20 of 20 GiB, so it was stopped at 04:17:39",
+		"The server's storage is full, 20 of 20 GiB, so it was stopped at 04:17:39", 'ram', 'more ram',
 	],
 	'minecraft/java-edition/crashes#when-quackplane-cant-tell-why': [
 		'neruina', "The server crashed, and QuackPlane can't tell why", 'Encountered an unexpected exception',
-		'net.minecraft.ReportedException: Ticking entity', 'A single server tick took 60.00 seconds (should be max 0.05)',
-		'The server has stopped responding! This is (probably) not a Paper bug.',
+		'net.minecraft.ReportedException: Ticking entity',
+		'A single server tick took 60.00 seconds (should be max 0.05)',
+		'The server has stopped responding! This is (probably) not a Paper bug.', 'crash report', 'watchdog',
 	],
-	'minecraft/java-edition/crashes#going-back-to-a-backup': ['restore backup'],
+	'minecraft/java-edition/crashes#going-back-to-a-backup': [
+		'restore backup', 'corrupted world', 'go back to yesterday',
+	],
 	'minecraft/java-edition/data-packs': [
-		'data pack', 'datapacks', 'datapack not working', 'terralith', 'custom crafting recipes', 'graves',
+		'data pack', 'datapacks', 'datapack not working', 'custom crafting recipes', 'graves',
 	],
+	'minecraft/java-edition/data-packs#starting-a-new-world-with-a-pack': ['terralith'],
 	'minecraft/java-edition/data-packs#removing-a-data-pack': ['remove data pack', 'uninstall datapack'],
 	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load': [
 		'Failed to load datapacks', 'Missing metadata in pack file/x.zip', '[12:36:33] [main/WARN]: Missing data pack file/graves.zip', 'Missing data pack mod:terralith',
@@ -59,68 +67,89 @@ const among: Record<string, string[]> = {
 		'WorldGenSettings: Failed to get element ResourceKey[minecraft:worldgen/noise_settings / a:b]; No key preset in MapLike[{biomes:[{biome:"a:b"',
 	],
 	'minecraft/java-edition/griefing': [
-		'grief', 'griefer', 'griefing', 'anti grief', 'protect my house', 'lock chest', 'worldguard', 'someone destroyed my house',
-		'who stole from my chest', 'fabric grief protection', 'griefprevention', 'coreprotect',
+		'grief', 'griefer', 'griefing', 'anti grief', 'protect my house', 'fabric grief protection', 'griefprevention',
+		'coreprotect',
 	],
-	'minecraft/java-edition/griefing#letting-players-claim-their-land': ['claim land', 'protect chest'],
-	'minecraft/java-edition/griefing#protecting-the-spawn': ['protect spawn'],
-	'minecraft/java-edition/griefing#undoing-what-a-griefer-did': ['rollback', 'undo griefing', 'someone griefed my server'],
+	'minecraft/java-edition/griefing#letting-players-claim-their-land': [
+		'claim land', 'protect chest', 'lock chest', 'golden shovel',
+	],
+	'minecraft/java-edition/griefing#protecting-the-spawn': ['protect spawn', 'worldguard'],
+	'minecraft/java-edition/griefing#undoing-what-a-griefer-did': [
+		'rollback', 'undo griefing', 'someone griefed my server', 'someone destroyed my house',
+		'who stole from my chest',
+	],
 	'minecraft/java-edition/griefing#protecting-builds-on-a-fabric-server': ['flan', 'ledger'],
-	'minecraft/java-edition/homes': ['teleport', 'teleport player', 'let players teleport', 'tpa plugin', 'lobby'],
+	'minecraft/java-edition/homes': ['teleport', 'teleport player', 'let players teleport', 'tpa plugin'],
 	'minecraft/java-edition/homes#adding-huskhomes': ['home', '/home', 'sethome', 'set home', 'tpa', 'rtp', 'huskhomes'],
-	'minecraft/java-edition/homes#setting-warps-and-a-spawn': ['warp', 'how to make a warp', '/spawn'],
+	'minecraft/java-edition/homes#setting-warps-and-a-spawn': ['warp', 'how to make a warp', '/spawn', 'lobby'],
 	'minecraft/java-edition/homes#when-essentialsx-refuses-a-command': ['essentialsx', 'You do not have access to that command.'],
 	'minecraft/java-edition/inviting': [
-		"can't connect", 'how do i add friends', 'own domain', 'invite link', 'join link', 'ip address', 'server address',
-		'child account', 'add people', "people can't join", 'best way to invite friends', 'trying to join',
+		"can't connect", 'how do i add friends', 'invite link', 'join link', 'server address', 'child account',
+		'add people', 'best way to invite friends', 'trying to join',
 	],
-	'minecraft/java-edition/inviting#when-minecraft-wont-let-them-in': ['server full'],
+	'minecraft/java-edition/inviting#joining-with-the-address': ['own domain', 'ip address'],
+	'minecraft/java-edition/inviting#when-minecraft-wont-let-them-in': [
+		'server full', "people can't join", "can't join", "child can't join",
+	],
 	'minecraft/java-edition/inviting or minecraft/java-edition/bedrock-friends': ["my friend can't join my server"],
 	'minecraft/java-edition/lag': [
-		'lag', 'laggy', 'server lagging', 'lag spikes', 'my server is slow', 'fix lag', 'block lag', 'rubber banding', 'tps', 'low tps',
-		'mspt', 'tick query', 'cpu', 'spark', 'high ping', 'optimize server', 'mods for performance', 'chunks loading slowly',
-		'my server is very laggy', 'server froze', 'server is frozen',
+		'lag', 'laggy', 'server lagging', 'lag spikes', 'my server is slow', 'fix lag', 'block lag', 'rubber banding',
+		'cpu', 'spark', 'optimize server', 'mods for performance', 'my server is very laggy', 'server froze',
+		'server is frozen',
 	],
+	'minecraft/java-edition/lag#when-only-one-player-lags': ['high ping', 'fps'],
 	'minecraft/java-edition/lag#checking-your-server': [
 		'tick time', "Can't keep up! Is the server overloaded? Running 6903ms or 138 ticks behind",
 		"The server can't keep up, so the game goes at 78% of its speed.",
-		"The game is running, but can't keep up with the target tick rate",
+		"The game is running, but can't keep up with the target tick rate", 'tps', 'low tps', 'mspt', 'tick query',
 	],
-	'minecraft/java-edition/lag#making-land-beforehand': ['chunky', 'pregenerate world', 'pregen', 'make land', 'stop making land', 'generate chunks beforehand'],
+	'minecraft/java-edition/lag#making-land-beforehand': [
+		'chunky', 'pregenerate world', 'pregen', 'make land', 'stop making land', 'generate chunks beforehand',
+		'chunks loading slowly',
+	],
 	'minecraft/java-edition/modpacks': [
-		'mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack',
-		'how much ram do i need for mods', 'all the mods', 'rlcraft', 'building a mod pack',
+		'mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack', 'all the mods', 'rlcraft',
+		'building a mod pack',
 	],
+	'minecraft/java-edition/modpacks#installing-a-modpack': ['how much ram do i need for mods'],
 	'minecraft/java-edition/modpacks#updating-and-removing-the-pack': ['remove modpack', 'uninstall modpack'],
 	'minecraft/java-edition/mods': [
-		'mods', 'server wont start after adding mod', 'mod mismatch',
-		'how should i add mods', 'using mods', 'mod is not working',
+		'mods', 'server wont start after adding mod', 'how should i add mods', 'using mods',
 	],
+	'minecraft/java-edition/mods#adding-a-mod': ['mod is not working'],
+	'minecraft/java-edition/mods#when-a-friend-cant-join': ['mod mismatch'],
 	'minecraft/java-edition/mods#updating-and-removing-mods': ['removed a mod now server wont start', 'server wont start without mod', 'uninstall mod'],
 	'minecraft/java-edition/mods or minecraft/java-edition/modpacks': ['curseforge', 'curse forge'],
 	'minecraft/java-edition/mods or minecraft/java-edition/software': ['fabric', 'neo forge', 'mod loader'],
 	'minecraft/java-edition/new-world': [
-		'newworld', 'new map', 'reset world', 'start over', 'delete world', 'seed', 'change seed', 'super flat', 'lost world', 'my world is gone', 'multiple worlds',
-		'start a fresh world', 'my inventory is gone', 'my builds are gone', 'what i built is gone', 'my house is gone', 'everything is gone',
+		'newworld', 'new map', 'reset world', 'start over', 'delete world', 'seed', 'change seed',
+		'start a fresh world', 'everything is gone',
 	],
-	'minecraft/java-edition/new-world#making-a-new-world': ['find seed', 'where do i find the seed'],
+	'minecraft/java-edition/new-world#what-carries-over': ['my inventory is gone'],
+	'minecraft/java-edition/new-world#going-back-to-the-old-world': [
+		'lost world', 'my world is gone', 'multiple worlds', 'my builds are gone', 'what i built is gone',
+		'my house is gone',
+	],
+	'minecraft/java-edition/new-world#making-a-new-world': ['find seed', 'where do i find the seed', 'super flat'],
 	'minecraft/java-edition/new-world#resetting-the-nether-or-the-end': [
 		'reset nether', 'reset the end', 'delete nether', 'ender dragon', 'respawn the dragon', 'new end cities',
 	],
 	'minecraft/java-edition/new-world or minecraft/java-edition/worlds': ['old world', 'switch back to old world'],
 	'minecraft/java-edition/operators': [
-		'op', 'give op', 'operater', 'admin', 'make my friend admin', 'give items', 'who gave him op', 'took op away',
-		'unknown command', 'tp Goose<--[HERE] Unknown or incomplete command, see below for error',
+		'op', 'operater', 'admin', 'make my friend admin', 'give items', 'took op away', 'unknown command',
+		'tp Goose<--[HERE] Unknown or incomplete command, see below for error',
 	],
+	'minecraft/java-edition/operators#making-a-player-an-operator': ['give op', 'who gave him op'],
 	'minecraft/java-edition/operators#using-commands': ['commands', 'use commands', 'make it day', 'tp', 'command list'],
 	'minecraft/java-edition/plugins': [
-		'plugin', 'plugns', 'how to install plugins', 'bukkit', 'open port', 'open a port', 'port forwarding', 'bluemap',
-		'blue map', 'dynmap', 'multiverse', 'best way to add plugins', 'guide to plugins', 'use plugins', 'broken plugin',
+		'plugin', 'plugns', 'how to install plugins', 'bukkit', 'open port', 'open a port', 'bluemap', 'blue map',
+		'multiverse', 'best way to add plugins', 'guide to plugins', 'use plugins',
 	],
+	'minecraft/java-edition/plugins#opening-a-port-for-a-plugin': ['port forwarding', 'dynmap'],
 	'minecraft/java-edition/plugins#updating-and-removing-plugins': ['remove plugin', 'uninstall plugin', 'delete plugin'],
 	'minecraft/java-edition/plugins#when-a-plugin-doesnt-work': [
 		'plugin not working', 'plugins not loading', "Could not load plugin 'Essentials.jar' in folder 'plugins'",
-		"Could not load 'plugins/Essentials.jar' in 'plugins'",
+		"Could not load 'plugins/Essentials.jar' in 'plugins'", 'broken plugin',
 	],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voicechat', 'simple voice chat'],
 	'minecraft/java-edition/ranks': [
@@ -132,8 +161,8 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/ranks#making-ranks-on-a-modded-server': ['luckperms fabric'],
 	'minecraft/java-edition/resource-pack': [
 		'resource pack', 'resourcepack', 'texturepack', 'resource pack not loading',
-		'force everyone to use my resource pack',
 	],
+	'minecraft/java-edition/resource-pack#choosing-how-its-offered': ['force everyone to use my resource pack'],
 	'minecraft/java-edition/resource-pack#using-a-pack-of-your-own': ['update resource pack'],
 	'minecraft/java-edition/settings': [
 		'serversettings', 'difficulty', 'dificulty', 'max players', 'more players', 'motd', 'render distance',
@@ -141,46 +170,56 @@ const among: Record<string, string[]> = {
 		'gamerules', 'game rules', 'keep inventory', 'keepInventory', 'how to keep items when you die', 'mob griefing',
 		'creeper', 'stop creepers blowing up', 'sleep one player', 'command blocks', 'allow flight', 'flying kicked',
 		'server icon not showing', 'afk kick', 'idle timeout', 'always day', 'stop fire spreading', 'locator bar',
-		'disable nether', 'world border', 'worldborder', 'keep inventory not working in nether', 'slots',
+		'disable nether', 'world border', 'worldborder', 'keep inventory not working in nether',
 		'how to turn on command blocks', 'i cant break blocks near spawn',
 	],
 	'minecraft/java-edition/software': [
-		'change software', 'server type', 'server jar', 'modloader', 'change from paper to fabric', 'switch to forge',
-		'switch to neoforge', 'install fabric', 'install forge', 'install neoforge', 'change to paper', 'fabric or forge',
-		'forge or neoforge', 'plugins and mods', 'vanilla server', 'purpur', 'quilt', 'mohist', 'which software should i choose',
+		'change software', 'server type', 'server jar', 'modloader', 'change from paper to fabric', 'change to paper',
+		'fabric or forge', 'forge or neoforge', 'plugins and mods', 'mohist', 'which software should i choose',
+	],
+	'minecraft/java-edition/software#choosing-the-software': ['vanilla server', 'purpur', 'quilt'],
+	'minecraft/java-edition/software#changing-the-software': [
+		'switch to forge', 'switch to neoforge', 'install fabric', 'install forge', 'install neoforge',
 	],
 	'minecraft/java-edition/software#going-back': ['back to paper'],
 	'minecraft/java-edition/settings#setting-the-spawn-point': ['set spawn', 'change spawn point', 'setworldspawn'],
 	'minecraft/java-edition/settings#changing-game-rules': [
 		'i died and lost my items', 'dont lose items when you die', 'keep my stuff when i die', 'disable tnt', 'stop creepers from destroying blocks',
 	],
-	'minecraft/java-edition/settings#changing-serverproperties': ['color in motd', 'cant build', 'cant build at spawn'],
+	'minecraft/java-edition/settings#changing-serverproperties': [
+		'color in motd', 'cant build', 'cant build at spawn', 'slots', 'i cant place blocks', "friends can't build",
+	],
 	'minecraft/java-edition/settings#having-players-agree-to-your-rules': ['code of conduct', 'server rules', 'rules before joining'],
 	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['gamemode', 'stop rain'],
-	'minecraft/java-edition/version': ['minecraftversion', '1.21.11', '26.3', 'update to 1.20.1', 'unsupported java version'],
+	'minecraft/java-edition/version': ['minecraftversion', '1.21.11', '26.3', 'update to 1.20.1'],
 	'minecraft/java-edition/version#updating-your-server': ['update', 'update server', 'update minecraft'],
 	'minecraft/java-edition/version#going-back-to-an-older-version': ['undo update', 'older version'],
 	'minecraft/java-edition/version#letting-other-versions-join': [
 		'viaversion', 'let older versions join', 'friends have a newer version', "different version can't join",
 	],
-	'minecraft/java-edition/version#when-a-plugin-or-mod-needs-a-newer-java': ['needs java 25', 'UnsupportedClassVersionError'],
+	'minecraft/java-edition/version#when-a-plugin-or-mod-needs-a-newer-java': [
+		'needs java 25', 'UnsupportedClassVersionError', 'unsupported java version',
+	],
 	'minecraft/java-edition/version#when-the-console-says-your-server-is-behind': [
 		'builds behind', '*** Currently you are 12 builds behind ***',
 		'However, you are 1 release behind the latest stable release (26.3)!',
 		'*** You are running an outdated version of Minecraft, which is 1 release and 12 builds behind!',
 	],
 	'minecraft/java-edition/whitelist': [
-		'whitelist', 'whitlist', 'white list', 'white-list', 'whitelist off', 'private server', 'online mode', 'offline mode',
-		'cracked players', 'kick someone', 'ban someone', 'ban player', 'unban', 'password', 'server password',
-		'only friends', 'kick a player',
+		'whitelist', 'whitlist', 'white list', 'white-list', 'whitelist off', 'private server', 'online mode',
+		'kick someone', 'ban someone', 'ban player', 'unban', 'password', 'server password', 'only friends',
+		'kick a player',
 	],
+	'minecraft/java-edition/whitelist#letting-players-in': ['offline mode', 'cracked players'],
 	'minecraft/java-edition/whitelist#keeping-one-player-out': ['ban'],
 	'minecraft/java-edition/whitelist or minecraft/java-edition/operators': ['kick player'],
 	'minecraft/java-edition/worlds': [
-		'upload world', 'upload my world', 'world folder', 'copy my singleplayer world', 'nether missing',
+		'upload world', 'upload my world', 'world folder', 'copy my singleplayer world',
 		'inventory lost after moving world', 'i brought my world', 'move server world to singleplayer',
 	],
-	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['transfer my world to the server', 'migrate server'],
+	'minecraft/java-edition/worlds#moving-a-world-from-another-server': [
+		'transfer my world to the server', 'migrate server', 'nether missing',
+	],
 	'minecraft/java-edition/worlds#converting-a-bedrock-edition-world': [
 		'convert bedrock world', 'bedrock to java',
 		"Mudflats is a Bedrock world, and this server runs Java Edition: the two can't open each other's worlds.",
@@ -192,84 +231,99 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/new-world#resetting-unused-land': [
 		'world too big', 'make world smaller', 'how to make the world smaller', 'delete unused chunks', 'trim world',
 	],
-	'minecraft/java-edition/xray': ['xray', 'x-ray', 'x ray', 'stop xray', 'hacker', 'anti cheat'],
+	'minecraft/java-edition/xray': ['xray', 'x-ray', 'x ray', 'stop xray'],
 	'minecraft/java-edition/xray#hiding-ores-on-a-paper-server': ['anti xray', 'hide ores'],
 	'minecraft/java-edition/xray#hiding-ores-on-a-fabric-or-neoforge-server': ['antixray fabric'],
-	'minecraft/java-edition/xray#finding-out-who-cheats': ['who mined diamonds', 'someone is cheating'],
+	'minecraft/java-edition/xray#finding-out-who-cheats': [
+		'who mined diamonds', 'someone is cheating', 'hacker', 'anti cheat',
+	],
 	'minecraft/bedrock-edition/addons': [
-		'add on pack', 'mc addon', 'mc pack', 'behaviour pack', 'resource pack', 'texture pack', 'texturepack', 'my add on broke',
+		'add on pack', 'mc addon', 'mc pack', 'behaviour pack', 'resource pack', 'texture pack', 'texturepack',
 	],
 	'minecraft/bedrock-edition/addons#installing-add-ons': ['achievements addon'],
 	'minecraft/bedrock-edition/addons#updating-and-removing-add-ons': ['update addon', 'remove addon', 'uninstall addon', 'delete add-on'],
 	'minecraft/bedrock-edition/addons#when-an-add-on-doesnt-work': [
 		'addon not working', 'addons dont work', 'beta apis', 'content log', 'min_engine_version', 'Pack Stack - None',
+		'my add on broke',
 	],
-	'minecraft/bedrock-edition/allowlist': [
-		'allow list', 'whitelist', 'ban', 'unban', 'password', 'offline mode',
-		'let only friends join',
-	],
+	'minecraft/bedrock-edition/allowlist': ['allow list', 'whitelist', 'ban', 'password', 'let only friends join'],
 	'minecraft/bedrock-edition/allowlist#turning-the-allowlist-on-or-off': [
 		"won't start", 'server not starting', 'online-mode',
-		'Using an allowlist without online authentication can be dangerous and is not allowed.',
+		'Using an allowlist without online authentication can be dangerous and is not allowed.', 'unban',
+		'offline mode',
 	],
 	'minecraft/bedrock-edition/consoles': ['play station', 'x box', 'nintendo switch'],
 	'minecraft/bedrock-edition/inviting': [
 		'phone', 'port', 'cant connect', 'child account', 'java players', 'can java players join',
-		'play with my kids',
+		'playstation cant join',
 	],
-	'minecraft/bedrock-edition/new-world': ['new world', 'new seed', 'realistic seed', 'lost world', 'world gone', 'my builds are gone'],
+	'minecraft/bedrock-edition/inviting#when-minecraft-wont-let-them-in': [
+		'play with my kids', "can't join", "child can't join",
+	],
+	'minecraft/bedrock-edition/new-world': ['new world', 'new seed', 'realistic seed'],
+	'minecraft/bedrock-edition/new-world#going-back-to-the-old-world': [
+		'lost world', 'world gone', 'my builds are gone',
+	],
 	'minecraft/bedrock-edition/new-world#making-a-new-world': ['find seed'],
 	'minecraft/bedrock-edition/operators': [
 		'moderator', 'cheats', 'teleport', 'unknown command',
 		'Unknown command: gamemode. Please check that the command exists and that you have permission to use it.',
 	],
+	'minecraft/bedrock-edition/operators#choosing-what-new-players-can-do': ['i cant place blocks'],
 	'minecraft/bedrock-edition/operators#letting-operators-use-cheats': ["Cheats aren't enabled in this world."],
 	'minecraft/bedrock-edition/operators#using-commands': ['commands', 'make it day', 'stop rain', 'give items', 'send message'],
 	'minecraft/bedrock-edition/settings': [
-		'player limit', 'more players', 'game mode', 'creative mode', 'daylight cycle', 'coordinates', 'phantoms', 'slots', 'laggy',
-		'increase simulation distance',
+		'more players', 'game mode', 'creative mode', 'coordinates', 'phantoms', 'laggy',
+	],
+	'minecraft/bedrock-edition/settings#changing-game-rules': ['daylight cycle'],
+	'minecraft/bedrock-edition/settings#changing-serverproperties': [
+		'player limit', 'slots', 'increase simulation distance',
 	],
 	'minecraft/bedrock-edition/settings#setting-the-spawn-point': ['set spawn', 'spawn point'],
 	'minecraft/bedrock-edition/updating': ['latest version', 'server version', 'update server', '26.71'],
 	'minecraft/bedrock-edition/updating or minecraft/bedrock-edition/inviting': ['outdated server'],
-	'minecraft/bedrock-edition/worlds': ['transfer world', 'realm', 'broken world'],
+	'minecraft/bedrock-edition/worlds': ['transfer world', 'realm'],
 	'minecraft/bedrock-edition/worlds#converting-a-java-edition-world': [
 		'convert java world', 'java to bedrock',
 		"Mudflats is a Java world, and this server runs Bedrock Edition: the two can't open each other's worlds.",
 	],
 	'minecraft/bedrock-edition/worlds#downloading-your-servers-world': ['download world', 'download my world'],
-	'minecraft/bedrock-edition/worlds#when-your-world-is-corrupted': ['corrupted world', 'damaged world'],
+	'minecraft/bedrock-edition/worlds#when-your-world-is-corrupted': [
+		'corrupted world', 'damaged world', 'broken world',
+	],
 	'terraria/commands': [
 		'admin', 'op', 'console', 'change time', 'make it day', 'broadcast', 'who is online',
 		'use commands', 'skip the night', 'send a message to all players',
 	],
-	'terraria/inviting': [
-		'playstation', 'server password', 'kick', 'whitelist', 'slots', "can't connect", 'lost connection', 'unban',
-		'how to join on ps4',
-	],
+	'terraria/inviting': ['playstation', 'server password', 'kick', 'whitelist', 'how to join on ps4'],
+	'terraria/inviting#keeping-someone-out': ['unban'],
+	'terraria/inviting#when-terraria-wont-let-them-in': ['slots', "can't connect", 'lost connection'],
 	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9', 'download mods'],
 	'terraria/mods#updating-and-removing-mods': ['uninstall mod'],
-	'terraria/new-world': [
-		'expert mode', 'master mode', 'world size', 'special seeds', 'drunk world', 'not the bees',
-		'make a big world',
-	],
+	'terraria/new-world': ['expert mode', 'master mode', 'world size', 'special seeds', 'make a big world'],
+	'terraria/new-world#making-a-new-world': ['drunk world', 'not the bees'],
 	'terraria/new-world#choosing-corruption-or-crimson': ['corruption', 'crimson', 'evil'],
-	'terraria/worlds': ['lost world', 'stuck on starting', 'download world to my pc', 'broken world', 'world got corrupted'],
+	'terraria/worlds': ['download world to my pc'],
 	'terraria/worlds#downloading-your-servers-world': ['download world'],
-	'terraria/worlds#when-your-world-doesnt-load': ["won't start", "server doesn't start", 'not starting'],
-	'hytale/inviting': ["can't join", "can't connect", 'server asks for authentication', 'join by ip'],
-	'hytale/inviting#sending-friends-the-address': ['add server', 'how do friends join'],
-	'hytale/inviting#when-hytale-wont-let-them-in': ['server full', 'version mismatch', 'world not loading', 'wrong password'],
+	'terraria/worlds#when-your-world-doesnt-load': [
+		"won't start", "server doesn't start", 'not starting', 'lost world', 'stuck on starting', 'broken world',
+		'world got corrupted',
+	],
+	'hytale/inviting': ["can't connect", 'server asks for authentication'],
+	'hytale/inviting#sending-friends-the-address': ['add server', 'how do friends join', 'join by ip'],
+	'hytale/inviting#when-hytale-wont-let-them-in': [
+		'server full', 'version mismatch', 'world not loading', 'wrong password', "can't join",
+	],
 	'hytale/inviting#connecting-your-hytale-account': ['log in', 'needs a Hytale login', 'log in with another account', 'hytale account'],
 	'hytale/mods': ['mod', 'plugins', "won't start", 'server not starting'],
 	'hytale/mods#removing-a-mod': ['uninstall mod'],
-	'hytale/new-world': [
-		'new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over', 'lost world',
-		'how do i change the world', 'what i built is gone',
-	],
+	'hytale/new-world': ['new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over'],
+	'hytale/new-world#going-back-to-the-old-world': ['lost world', 'how do i change the world', 'what i built is gone'],
 	'hytale/operators': ['operator', 'uuid'],
 	'hytale/operators#using-commands': ['commands', 'make it day', 'teleport', 'send message'],
-	'hytale/settings': ['view distance', 'pvp', 'laggy', 'slots', 'fall damage', 'longer days', 'set spawn'],
+	'hytale/settings': ['pvp', 'laggy', 'fall damage', 'set spawn'],
+	'hytale/settings#changing-fall-damage-and-the-length-of-a-day': ['longer days'],
+	'hytale/settings#changing-the-servers-settings': ['view distance', 'slots'],
 	'hytale/settings#turning-off-the-death-penalty': ['keep inventory', 'keep items on death', 'death penalty', 'i died and lost my items'],
 	'hytale/updating': ['update', '0.8.3'],
 	'hytale/whitelist': ['whitelist', 'white list'],
@@ -278,20 +332,26 @@ const among: Record<string, string[]> = {
 	'hytale/worlds#downloading-your-servers-world': ['download world'],
 	'valheim/admins or valheim/whitelist': ['steam id'],
 	'valheim/inviting': [
-		'password', 'crossplay', 'cross play', 'cross-play', 'ps5', 'public server', 'slots', 'player limit', 'max players',
-		'server list', "can't connect",
+		'password', 'crossplay', 'cross play', 'cross-play', 'ps5', 'public server', 'server list', "can't connect",
 	],
+	'valheim/inviting#when-valheim-wont-let-them-in': ['slots', 'player limit', 'max players'],
 	'valheim/modifiers': [
-		'difficulty', 'world modifiers', 'preset', 'hardcore', 'hard mode', 'easy mode', 'creative mode', 'raids', 'no raids',
-		'portals', 'ore through portals', 'no map', 'death penalty', 'keep items on death', 'keep inventory', 'drop rate',
-		'more resources', 'free building', 'server settings', 'change settings', 'more loot', 'let friends teleport metal', 'i died and lost my skills', 'no build cost',
+		'difficulty', 'world modifiers', 'preset', 'hardcore', 'creative mode', 'raids', 'no raids', 'portals',
+		'ore through portals', 'no map', 'death penalty', 'keep items on death', 'more resources', 'free building',
+		'server settings', 'change settings', 'i died and lost my skills',
 	],
-	'valheim/mods': ['r2 modman', 'bep inex', 'download mods', 'stuck on starting', 'how do i use mods', 'friends need the mods too'],
+	'valheim/modifiers#changing-one-modifier': [
+		'keep inventory', 'drop rate', 'more loot', 'let friends teleport metal',
+	],
+	'valheim/modifiers#choosing-a-preset': ['hard mode', 'easy mode', 'no build cost'],
+	'valheim/mods': ['r2 modman', 'bep inex', 'download mods', 'how do i use mods'],
+	'valheim/mods#adding-a-mod': ['friends need the mods too'],
 	'valheim/mods#updating-and-removing-mods': ['uninstall mod'],
-	'valheim/mods#when-your-server-doesnt-start': ["won't start", 'server not starting'],
+	'valheim/mods#when-your-server-doesnt-start': ["won't start", 'server not starting', 'stuck on starting'],
 	'valheim/new-world': ['new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over'],
 	'valheim/whitelist': ['ban'],
-	'valheim/worlds': ['world upload', 'lost world', 'world gone', 'world got corrupted'],
+	'valheim/worlds': ['world upload'],
+	'valheim/worlds#when-your-world-doesnt-load': ['lost world', 'world gone', 'world got corrupted'],
 	'valheim/worlds#downloading-your-servers-world': ['download world'],
 };
 
@@ -303,24 +363,39 @@ const anywhere: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/bedrock-friends or minecraft/bedrock-edition/consoles': ['xbox friends on java server'],
 	'minecraft/java-edition/crashes': [
-		'crash', 'server crashed', 'crash report', 'incompatible mods', 'Incompatible mods found!', "won't start", "server doesn't start", "server didn't start", 'memory',
-		'why did my server restart', 'server offline', 'upgrade plan', 'help server crashed',
+		'crash', 'server crashed', 'incompatible mods', 'Incompatible mods found!', "won't start",
+		"server doesn't start", "server didn't start", 'memory', 'why did my server restart', 'server offline',
+		'help server crashed',
 	],
-	'minecraft/java-edition/crashes#when-memory-or-storage-runs-out': ['disk space', 'more storage', 'need more memory'],
+	'minecraft/java-edition/crashes#when-quackplane-cant-tell-why': ['crash report'],
+	'minecraft/java-edition/crashes#when-memory-or-storage-runs-out': [
+		'disk space', 'more storage', 'need more memory', 'upgrade plan',
+	],
 	'minecraft/java-edition/data-packs': ['data pack', 'data packs', 'datapack', 'vanilla tweaks'],
 	'minecraft/java-edition/inviting': [
-		'invite friends', 'custom domain', "can't join", 'my friends cannot join', "can't connect", 'i cannot connect', 'connection lost', 'disconnected', 'connection refused',
-		'connection timed out', 'outdated client', 'unknown host', 'invalid session', 'you are not white-listed', 'Connection refused: no further information',
-		'Failed to verify username!', 'The server is full!', 'You are banned from this server',
+		'invite friends', "can't join", "can't connect", 'i cannot connect', 'connection refused',
+		'connection timed out', 'outdated client', 'unknown host', 'invalid session', 'you are not white-listed',
+		'Connection refused: no further information', 'Failed to verify username!', 'The server is full!',
+		'You are banned from this server',
 	],
+	'minecraft/java-edition/inviting#when-minecraft-wont-let-them-in': [
+		'my friends cannot join', 'connection lost', 'disconnected',
+	],
+	'minecraft/java-edition/inviting#joining-with-the-address': ['custom domain'],
 	'minecraft/java-edition/modpacks': ['modpack', 'modpacks', 'mod pack', 'mrpack', 'cobblemon', 'neoforge modpack'],
 	'minecraft/java-edition/mods': [
 		'mods', 'more mods', 'need help with mods', 'install mods', 'java mods', 'mods 1.20.1', 'modded', 'fabric api',
+	],
+	'minecraft/java-edition/mods#when-a-friend-cant-join': [
 		'Internal Exception: io.netty.handler.codec.DecoderException',
 	],
 	'minecraft/java-edition/mods or minecraft/java-edition/plugins or minecraft/java-edition/modpacks': ['modrinth'],
 	'minecraft/java-edition/mods or minecraft/java-edition/software': ['forge', 'neoforge'],
-	'minecraft/java-edition/new-world': ['new world', 'create world', 'create a new world', 'change map', 'seed', 'superflat', 'amplified', 'lost world'],
+	'minecraft/java-edition/new-world': [
+		'new world', 'create world', 'create a new world', 'change map', 'seed', 'amplified',
+	],
+	'minecraft/java-edition/new-world#going-back-to-the-old-world': ['lost world'],
+	'minecraft/java-edition/new-world#making-a-new-world': ['superflat'],
 	'minecraft/java-edition/new-world or terraria/new-world': ['world seed'],
 	'minecraft/java-edition/lag': ['im lagging'],
 	'minecraft/java-edition/operators': ['deop', 'am i op'],
@@ -329,7 +404,8 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/homes': ['sethome', 'let players teleport', 'essentials'],
 	'minecraft/java-edition/ranks': ['ranks', 'luckperms', 'vip'],
 	'minecraft/java-edition/xray': ['xray', 'anti-xray', 'antixray'],
-	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'votifier', 'worldedit'],
+	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'worldedit'],
+	'minecraft/java-edition/plugins#opening-a-port-for-a-plugin': ['votifier'],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voice chat'],
 	'minecraft/java-edition/resource-pack': ['resourcepack', "Server resource pack couldn't be applied"],
 	'minecraft/java-edition/resource-pack or minecraft/bedrock-edition/addons': ['texture pack', 'texturepacks'],
@@ -337,12 +413,18 @@ const anywhere: Record<string, string[]> = {
 		'server settings', 'more players', 'game mode', 'keep inventory', 'keep_inventory', 'keepinventory', 'server icon', 'server-icon.png',
 	],
 	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['spawn protection'],
-	'minecraft/java-edition/software': ['paper to fabric', 'install forge', 'fabric server', 'vanilla server', 'server jar', 'papermc'],
+	'minecraft/java-edition/software': ['paper to fabric', 'fabric server', 'server jar'],
+	'minecraft/java-edition/software#choosing-the-software': ['vanilla server', 'papermc'],
+	'minecraft/java-edition/software#changing-the-software': ['install forge'],
 	'minecraft/java-edition/version': [
-		'26.4', '1.20.1', 'update to 26.4', 'change version to 1.21.4', 'downgrade', 'downgrade to 1.20.4', 'java version',
-		'java 21', 'UnsupportedClassVersionError', 'viaversion',
+		'26.4', '1.20.1', 'update to 26.4', 'change version to 1.21.4', 'java version', 'java 21',
+		'UnsupportedClassVersionError', 'viaversion',
 	],
-	'minecraft/java-edition/whitelist': ['whitelist', 'white list', 'ban', 'kick', 'pardon', 'online-mode', 'online mode', 'cracked', 'password', 'private server'],
+	'minecraft/java-edition/version#going-back-to-an-older-version': ['downgrade', 'downgrade to 1.20.4'],
+	'minecraft/java-edition/whitelist': [
+		'whitelist', 'white list', 'ban', 'kick', 'pardon', 'online-mode', 'online mode', 'password', 'private server',
+	],
+	'minecraft/java-edition/whitelist#letting-players-in': ['cracked'],
 	'minecraft/java-edition/worlds': ['upload world', 'singleplayer', 'download world'],
 	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['ftp', 'sftp', 'filezilla', 'winscp'],
 	'minecraft/java-edition/new-world#resetting-unused-land': ['world too big'],
@@ -353,8 +435,9 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/bedrock-edition/allowlist': ['allowlist', 'allow list'],
 	'minecraft/bedrock-edition/consoles': ['ps5', 'xbox', 'switch', 'BedrockConnect', '26.70'],
 	'minecraft/bedrock-edition/operators#letting-operators-use-cheats': ['achievements', 'achievements disabled'],
-	'minecraft/bedrock-edition/inviting': [
-		'port 19132', 'unable to connect to world', "You're not invited to play on this server", 'Wow this server is popular',
+	'minecraft/bedrock-edition/inviting': ['port 19132', "You're not invited to play on this server"],
+	'minecraft/bedrock-edition/inviting#when-minecraft-wont-let-them-in': [
+		'unable to connect to world', 'Wow this server is popular',
 	],
 	'minecraft/bedrock-edition/worlds': ['mcworld'],
 	'minecraft/bedrock-edition/worlds#when-your-world-is-corrupted': [
@@ -366,7 +449,8 @@ const anywhere: Record<string, string[]> = {
 	'terraria/worlds#finding-your-world': ['where is my terraria world saved'],
 	'terraria/mods': ['tmodloader', 'tmod loader', 'calamity'],
 	'terraria/worlds#when-your-world-doesnt-load': ['1\t\t(LaterVersion) Mudflats', '1\t\t(UnknownError) Mudflats', 'Load failed!  No backup found.', 'LaterVersion'],
-	'hytale/inviting': ['authenticate hytale', '5520', 'hytale login'],
+	'hytale/inviting': ['5520', 'hytale login'],
+	'hytale/inviting#connecting-your-hytale-account': ['authenticate hytale'],
 	'hytale/inviting#when-hytale-wont-let-them-in': [
 		'hytale failed to connect to server', 'Your game client needs to be updated. Server version: 2026.12.10',
 	],
@@ -435,15 +519,18 @@ test('guides of one name are in the site’s order of games', () =>
 		['/minecraft/java-edition/mods/', '/terraria/mods/', '/hytale/mods/', '/valheim/mods/']
 	));
 
-test('a result shows the passage about the word that says most, the row that is named so, or the title that has it all', () => {
+test('a result shows the sentence about the word that says most, the row that is named or called so, or the title', () => {
 	const shown = (typed: string, game: string) =>
 		find(typed, `/minecraft/${game}/`).hits[0].text.map(({ text }) => text).join('');
 	assert.match(shown('hardcore mode', 'java-edition'), /^hardcore: /);
 	assert.match(shown('can bedrock join java', 'java-edition'), /^Two plugins, Geyser and Floodgate, /);
 	assert.match(shown('disable nether', 'java-edition'), /^allow_entering_nether_using_portals: /);
 	assert.match(shown('keep inventory', 'bedrock-edition'), /^keepinventory: /);
+	assert.match(shown('slots', 'java-edition'), /^max-players: /);
+	assert.match(shown('setworldspawn', 'java-edition'), /^To change it, run setworldspawn /);
 	assert.equal(shown('addon not working', 'bedrock-edition'), 'When an add-on doesn’t work');
 	assert.equal(shown('reset nether', 'java-edition'), 'Resetting the Nether or the End');
+	assert.equal(shown('cant join', 'java-edition'), 'When Minecraft won’t let them in');
 });
 
 test('a message pasted from a game leads to a row that quotes it, and shows its answer', () => {

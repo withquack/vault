@@ -2,7 +2,7 @@
 title: Stopping X-Ray
 description: Keep players on your Minecraft server from seeing diamonds and other ores through the ground, on Paper, Fabric and NeoForge.
 summary: Hide ores from players who see through the ground
-words: xray, anti-xray, antixray, cheat, hack, hacker, hacked client, anti-cheat, anticheat, diamonds, ancient debris, netherite, freecam
+words: xray, anti-xray, antixray, anti-cheat, anticheat, diamonds, freecam
 sidebar:
   order: 5.7
 ---
@@ -15,7 +15,7 @@ With X-ray, a mod or resource pack that makes stone see-through, a player digs s
 
 1. Stop your Minecraft server.
 
-2. On QuackPlane's **Files** page, open `config`, then `paper-world-defaults.yml`. Under `anti-xray`, set `enabled` to `true`. For the Nether, add `ancient_debris` to the `hidden-blocks`, with as many spaces before it as the others have.
+2. On QuackPlane's **Files** page, open `config`, then `paper-world-defaults.yml`. Under `anti-xray`, set `enabled` to `true`. For the Nether, add `ancient_debris` to the `hidden-blocks`, with as many spaces before it as the others have. {/* words: ancient debris, netherite */}
 
    ```yaml title="config/paper-world-defaults.yml"
    anticheat:
@@ -36,7 +36,7 @@ In our test, a player's game was then told of 62 diamond ores, instead of 2,931.
 On the **Mods** page, search for AntiXray, select **Add** in its row, then **Restart now**. The ground is then full of ores that aren't there, so nobody can tell which are real. Your friends don't need the mod.
 
 ## Finding out who cheats
-With [CoreProtect](/minecraft/java-edition/griefing/#undoing-what-a-griefer-did) on your server, run this on its **Console** page. It lists who has mined diamonds in the last three days, and where.
+With [CoreProtect](/minecraft/java-edition/griefing/#undoing-what-a-griefer-did) on your server, run this on its **Console** page. It lists who has mined diamonds in the last three days, and where. {/* words: cheat, hack, hacker, hacked client */}
 
 ```
 co lookup t:3d a:-block b:diamond_ore,deepslate_diamond_ore

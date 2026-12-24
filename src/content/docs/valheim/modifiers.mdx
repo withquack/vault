@@ -2,7 +2,7 @@
 title: Changing World Modifiers
 description: Make your Valheim server's world easier or harder, with a preset such as Casual or Hardcore, or one modifier at a time.
 summary: Make fights easier or harder, stop raids, take ore through portals and more
-words: difficulty, easy mode, hard mode, casual mode, hardcore mode, hammer mode, death penalty, keep items, keep inventory, skill loss, teleport metal, drop rate, server settings, more loot, more resources, no build cost
+words: difficulty, server settings
 sidebar:
   order: 5
 ---
@@ -22,12 +22,12 @@ setworldpreset casual
 | Preset | |
 | --- | --- |
 | `default` | Valheim as it's meant to be played. |
-| `casual` | Very easy fights, no raids, and creatures leave you alone until you attack. You gather half as much again, and ore and metal go through portals. When you die, you keep what you're wearing. |
-| `easy` | Easier fights, and fewer raids. |
-| `hard` | Harder fights, and more raids. |
-| `hardcore` | Very hard fights, more raids and no map, and no portal works during a boss fight. When you die, everything you carry and all your skills are gone for good. |
+| `casual` | Very easy fights, no raids, and creatures leave you alone until you attack. You gather half as much again, and ore and metal go through portals. When you die, you keep what you're wearing. {/* words: casual mode */} |
+| `easy` | Easier fights, and fewer raids. {/* words: easy mode */} |
+| `hard` | Harder fights, and more raids. {/* words: hard mode */} |
+| `hardcore` | Very hard fights, more raids and no map, and no portal works during a boss fight. When you die, everything you carry and all your skills are gone for good. {/* words: hardcore mode */} |
 | `immersive` | No map and no portals, and wood catches fire. |
-| `hammer` | A creative mode: building is free, there are no raids, and creatures leave you alone until you attack. |
+| `hammer` | A creative mode: building is free, there are no raids, and creatures leave you alone until you attack. {/* words: hammer mode, no build cost */} |
 
 </Rows>
 
@@ -45,10 +45,10 @@ setworldmodifier portals casual
 | Modifier | |
 | --- | --- |
 | `combat` | `veryeasy`, `easy`, `hard`, `veryhard` |
-| `deathpenalty` | `casual`: you keep what you're wearing.<br />`veryeasy`, `easy`: you lose fewer skill points.<br />`hard`: what you aren't wearing is gone for good.<br />`hardcore`: everything you carry and all your skills are gone for good. |
-| `resources` | `muchless` (× 0.5), `less` (× 0.75), `more` (× 1.5), `muchmore` (× 2), `most` (× 3) |
+| `deathpenalty` | `casual`: you keep what you're wearing.<br />`veryeasy`, `easy`: you lose fewer skill points.<br />`hard`: what you aren't wearing is gone for good.<br />`hardcore`: everything you carry and all your skills are gone for good. {/* words: death penalty, keep items, keep inventory, skill loss */} |
+| `resources` | `muchless` (× 0.5), `less` (× 0.75), `more` (× 1.5), `muchmore` (× 2), `most` (× 3) {/* words: drop rate, more loot, more resources */} |
 | `raids` | `none`, `muchless`, `less`, `more`, `muchmore` |
-| `portals` | `casual`: ore and metal go through too.<br />`hard`: none work during a boss fight.<br />`veryhard`: none work at all. |
+| `portals` | `casual`: ore and metal go through too.<br />`hard`: none work during a boss fight.<br />`veryhard`: none work at all. {/* words: teleport metal */} |
 
 </Rows>
 

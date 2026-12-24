@@ -2,7 +2,7 @@
 title: Uploading a World
 description: Upload a world from your own Terraria game to your Terraria server, or download the one your server plays.
 summary: Carry on your own world on your server
-words: custom world, transfer, import, migrate, move a save, wld, singleplayer, cloud, download world, lost world, world gone, world disappeared, won't start, server won't start, stuck on starting, crash, broken world, corrupted world, builds gone
+words: custom world, transfer, import, migrate, move a save, wld, singleplayer, cloud, download world
 sidebar:
   order: 3
 ---
@@ -65,14 +65,14 @@ Download your server's world to keep it on your computer, or to play it there on
 </Steps>
 
 ## When your world doesn't load
-If you find a new world instead of yours, check the spelling and capitals of **World Name**. If your server doesn't start, its **Console** page says why.
+If you find a new world instead of yours, check the spelling and capitals of **World Name**. If your server doesn't start, the end of its log on the **Console** page says why, with a button that puts it right, or leads to where you can. {/* words: lost world, world gone, world disappeared, builds gone, won't start, server won't start, stuck on starting, crash */}
 
 <Rows>
 
 | The console says | |
 | --- | --- |
 | (LaterVersion) | The world is from a newer Terraria than your server's. [Update your server](/terraria/updating/). |
-| (UnknownError)<br />Load failed! No backup found. | The file didn't arrive whole. Upload it again. |
-| m Mods List | [tModLoader](/terraria/mods/#turning-tmodloader-on) can't open the world, and gives no reason. Most likely the world is from a newer Terraria than its own. |
+| (UnknownError)<br />Load failed! No backup found. | The world's file is damaged. If you've just uploaded it, upload it again. If your server has played it before, select **Use the spare copy and start** to go back to the save before. {/* words: broken world, corrupted world */} |
+| m Mods List | [tModLoader](/terraria/mods/#turning-tmodloader-on) can't open the world, most likely because it's from a newer Terraria than its own. To play it, upload it to `saves/Worlds` instead, and turn tModLoader off. |
 
 </Rows>
