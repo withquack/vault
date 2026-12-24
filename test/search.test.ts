@@ -177,7 +177,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/new-world#what-carries-over': ['my inventory is gone'],
 	'minecraft/java-edition/new-world#going-back-to-the-old-world': [
 		'lost world', 'my world is gone', 'my builds are gone', 'what i built is gone',
-		'my house is gone',
+		'my house is gone', 'switch between two worlds',
 	],
 	'minecraft/java-edition/new-world#making-a-new-world': ['find seed', 'where do i find the seed', 'super flat'],
 	'minecraft/java-edition/new-world#resetting-a-dimension-of-a-mod-or-data-pack': ['reset mining dimension', 'reset twilight forest', 'reset a dimension'],
@@ -274,7 +274,7 @@ const among: Record<string, string[]> = {
 		'inventory lost after moving world', 'i brought my world', 'move server world to singleplayer',
 	],
 	'minecraft/java-edition/worlds#moving-a-world-from-another-server': [
-		'transfer my world to the server', 'migrate server', 'nether missing',
+		'transfer my world to the server', 'migrate server', 'nether missing', 'aternos', 'move from aternos', 'old host', 'another host',
 	],
 	'minecraft/java-edition/worlds#converting-a-bedrock-edition-world': [
 		'convert bedrock world', 'bedrock to java',
@@ -308,7 +308,10 @@ const among: Record<string, string[]> = {
 	'minecraft/bedrock-edition/addons#updating-and-removing-add-ons': ['update addon', 'remove addon', 'uninstall addon', 'delete add-on'],
 	'minecraft/bedrock-edition/addons#when-an-add-on-doesnt-work': [
 		'addon not working', 'addons dont work', 'beta apis', 'content log', 'min_engine_version', 'Pack Stack - None',
-		'my add on broke',
+		'my add on broke', 'script error',
+		"[Scripting] [Honking Geese] TypeError: cannot read property 'honk' of undefined at <anonymous> (main.js:2:36)",
+		"[Watchdog] Unhandled critical exception of type 'Hang' in behavior pack 'Honking Geese'",
+		"[Watchdog] Out of memory exception in 'Honking Geese'",
 	],
 	'minecraft/bedrock-edition/allowlist': ['allow list', 'whitelist', 'ban', 'password', 'let only friends join'],
 	'minecraft/bedrock-edition/allowlist#turning-the-allowlist-on-or-off': [
@@ -327,7 +330,7 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/bedrock-edition/new-world': ['new world', 'new seed', 'realistic seed'],
 	'minecraft/bedrock-edition/new-world#going-back-to-the-old-world': [
-		'lost world', 'world gone', 'my builds are gone',
+		'lost world', 'world gone', 'my builds are gone', 'switch between two worlds',
 	],
 	'minecraft/bedrock-edition/new-world#making-a-new-world': ['find seed', 'hardcore'],
 	'minecraft/bedrock-edition/operators': [
@@ -338,7 +341,7 @@ const among: Record<string, string[]> = {
 	'minecraft/bedrock-edition/operators#letting-operators-use-cheats': ["Cheats aren't enabled in this world.", 'achievements turned off', 'get achievements back'],
 	'minecraft/bedrock-edition/operators#using-commands': ['commands', 'make it day', 'give items', 'creative mode', 'send message', 'find a village', 'private message', 'ticking area', 'daily restart', 'connect two servers'],
 	'minecraft/bedrock-edition/settings': [
-		'more players', 'game mode', 'coordinates', 'phantoms', 'laggy',
+		'more players', 'game mode', 'coordinates', 'phantoms', 'view distance',
 	],
 	'minecraft/bedrock-edition/settings or minecraft/bedrock-edition/operators': ['stop rain'],
 	'minecraft/bedrock-edition/settings#changing-game-rules': ['daylight cycle', 'always day', 'random tick speed', 'show days played', 'turn on coordinates'],
@@ -352,11 +355,22 @@ const among: Record<string, string[]> = {
 		'server version', 'downgrade', 'turn off auto update',
 	],
 	'minecraft/bedrock-edition/updating or minecraft/bedrock-edition/inviting': ['outdated server'],
+	'minecraft/bedrock-edition/lag': [
+		'lag', 'laggy', 'lag spikes', 'freezing', 'performance', 'tps', 'slow server', 'my server is lagging',
+		'The server is running slowly. Consider reducing resource-intensive activity.',
+	],
+	'minecraft/bedrock-edition/lag#finding-what-slows-it-down': ['chunks loading slowly', 'too many mobs', 'clear lag'],
+	'minecraft/bedrock-edition/lag#finding-a-slow-add-on': [
+		'slow addon', "[Scripting] [Watchdog] Slowdown from 'Honking Geese' (30ms average)",
+	],
+	'minecraft/bedrock-edition/lag#when-memory-runs-out': ['out of memory', 'more ram', 'The server ran out of memory'],
+	'minecraft/bedrock-edition/lag#when-only-one-player-lags': ['low fps', 'high ping'],
 	'minecraft/bedrock-edition/worlds': ['transfer world', 'realm', 'skyblock', 'one block'],
 	'minecraft/bedrock-edition/worlds#converting-a-java-edition-world': [
 		'convert java world', 'java to bedrock',
 		"Mudflats is a Java world, and this server runs Bedrock Edition: the two can't open each other's worlds.",
 	],
+	'minecraft/bedrock-edition/worlds#moving-a-world-from-another-server': ['another host', 'migrate server', 'aternos'],
 	'minecraft/bedrock-edition/worlds#downloading-your-servers-world': ['download world', 'download my world'],
 	'minecraft/bedrock-edition/worlds#when-your-world-is-corrupted': [
 		'corrupted world', 'damaged world', 'broken world',
@@ -382,7 +396,8 @@ const among: Record<string, string[]> = {
 	'terraria/new-world': ['expert mode', 'master mode', 'world size', 'special seeds', 'make a big world'],
 	'terraria/new-world#making-a-new-world': ['drunk world', 'not the bees', 'journey mode', 'change difficulty of the world'],
 	'terraria/new-world#choosing-corruption-or-crimson': ['corruption', 'crimson', 'evil'],
-	'terraria/worlds': ['download world to my pc'],
+	'terraria/worlds': ['download world to my pc', 'move my world to the server'],
+	'terraria/worlds#moving-from-another-host': ['another host', 'migrate server', 'move my server'],
 	'terraria/worlds#downloading-your-servers-world': ['download world'],
 	'terraria/worlds#when-your-world-doesnt-load': [
 		"won't start", "server doesn't start", 'not starting', 'lost world', 'stuck on starting', 'broken world',
@@ -401,15 +416,20 @@ const among: Record<string, string[]> = {
 	'hytale/operators': ['operator', 'uuid'],
 	'hytale/operators#using-commands': ['commands', 'make it day', 'teleport', 'send message', 'give items', 'spawn a mob', 'warps', 'daily restart'],
 	'hytale/operators#giving-a-player-some-of-the-commands': ['ranks', 'permissions', 'moderator'],
-	'hytale/settings': ['pvp', 'laggy', 'fall damage', 'set spawn'],
+	'hytale/lag': ['lag', 'laggy', 'lag spikes', 'performance', 'my server is slow'],
+	'hytale/lag#checking-your-server': ['tps', 'world perf'],
+	'hytale/lag#giving-your-server-less-to-do': ['chunks loading slowly', 'maxviewradius 12'],
+	'hytale/lag#when-only-one-player-lags': ['high ping', 'low fps'],
+	'hytale/settings': ['pvp', 'fall damage', 'set spawn'],
 	'hytale/settings#changing-fall-damage-and-the-length-of-a-day': ['longer days'],
-	'hytale/settings#changing-the-servers-settings': ['view distance', 'slots', 'lag spikes', 'performance'],
+	'hytale/settings#changing-the-servers-settings': ['view distance', 'slots'],
 	'hytale/settings#turning-off-the-death-penalty': ['keep inventory', 'keep items on death', 'death penalty', 'i died and lost my items'],
 	'hytale/settings#changing-how-the-world-plays': ['always day'],
 	'hytale/updating': ['update', '0.8.3'],
 	'hytale/whitelist': ['whitelist', 'white list'],
 	'hytale/whitelist#keeping-one-player-out': ['ban', 'kick', 'unban', 'keep a player out'],
-	'hytale/worlds': ['import save'],
+	'hytale/worlds': ['import save', 'move my world to the server'],
+	'hytale/worlds#moving-from-another-host': ['another host', 'migrate server', 'move my server'],
 	'hytale/worlds#downloading-your-servers-world': ['download world'],
 	'valheim/admins or valheim/whitelist': ['steam id'],
 	'valheim/admins#using-cheats': ['devcommands', 'cheats', 'spawn items', 'god mode', 'fly', 'achievements'],
@@ -437,8 +457,9 @@ const among: Record<string, string[]> = {
 	'valheim/mods#when-your-server-doesnt-start': ["won't start", 'server not starting', 'stuck on starting'],
 	'valheim/new-world': ['new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over', 'deep north', 'new biomes'],
 	'valheim/whitelist': ['ban'],
-	'valheim/worlds': ['world upload'],
+	'valheim/worlds': ['world upload', 'move my world to the server'],
 	'valheim/worlds#when-your-world-doesnt-load': ['lost world', 'world gone', 'world got corrupted'],
+	'valheim/worlds#moving-from-another-host': ['another host', 'migrate server', 'move my server'],
 	'valheim/worlds#downloading-your-servers-world': ['download world'],
 };
 
@@ -524,7 +545,9 @@ const anywhere: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/whitelist#letting-players-in': ['cracked'],
 	'minecraft/java-edition/worlds': ['upload world', 'singleplayer', 'download world'],
-	'minecraft/java-edition/worlds#moving-a-world-from-another-server': ['ftp', 'sftp', 'filezilla', 'winscp'],
+	'minecraft/java-edition/worlds#moving-a-world-from-another-server': [
+		'ftp', 'sftp', 'filezilla', 'winscp', 'aternos', 'move my server from another host', 'switch hosts', 'moving from my old host',
+	],
 	'minecraft/java-edition/new-world#resetting-unused-land': ['world too big'],
 	'minecraft/java-edition/worlds or minecraft/java-edition/new-world or minecraft/java-edition/settings': ['nether'],
 	'minecraft/java-edition/skyblock': ['skyblock', 'oneblock'],

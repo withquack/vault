@@ -46,15 +46,14 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 | Setting | |
 | --- | --- |
 | `max-players` | How many players can be online at once. {/* words: player limit, slots, more players */} |
-| `view-distance` | The furthest players can see, in chunks of 16 blocks. {/* words: render distance */} |
-| `tick-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. From `4` to `12`. {/* words: simulation distance */} |
+| `view-distance` | The furthest players can see, in chunks of 16 blocks. It starts at `32`: if [your server lags](/minecraft/bedrock-edition/lag/), lower it first. {/* words: render distance */} |
+| `tick-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. It starts at `4`. At `12`, the furthest, it was more than twice the work for the server in our tests. {/* words: simulation distance */} |
 | `player-idle-timeout` | Minutes a player can stand still before they're kicked. `0` never kicks. |
 | `default-player-permission-level` | What players can do the first time they join. See [Making a Player an Operator](/minecraft/bedrock-edition/operators/#choosing-what-new-players-can-do). |
 | `texturepack-required` | With `true`, players have to download your [resource packs](/minecraft/bedrock-edition/addons/) to join. |
+| `server-performance-warning-threshold-ms` | With `0`, Minecraft no longer tells everyone when your server is slow. {/* words: running slowly message */} |
 
 </Rows>
-
-If your server lags, lower `view-distance` first. It starts at `32`.
 
 ## Changing game rules
 Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an operator puts a `/` in front, and needs cheats on to change `keepinventory`, `mobgriefing`, `randomtickspeed`, `dodaylightcycle`, `doweathercycle` or `doinsomnia`. {/* words: gamerule */}

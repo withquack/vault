@@ -8,7 +8,7 @@ sidebar:
 ---
 import { Steps } from '@astrojs/starlight/components';
 
-Any Java Edition world can move to your Minecraft server: one you built in singleplayer, a map you downloaded, or one from another server. It goes in as a `.zip` file, and your inventory comes with it when you join with the same Minecraft account.
+Any Java Edition world can move to your Minecraft server: one you built in singleplayer, a map you downloaded, or one from another server. It goes in as a `.zip` file, and your inventory comes with it when you join with the same Minecraft account. {/* words: move my world */}
 
 :::caution
 Your server needs to run your world's Minecraft version, or a newer one. A newer one upgrades the world for good, and older versions can't open it again, so keep your `.zip` file. To choose your server's version, see [Changing the Minecraft Version](/minecraft/java-edition/version/).
@@ -41,9 +41,11 @@ A map you downloaded is usually a `.zip` file already.
 Your server's previous world stays on the **Worlds** page. To go back to it, select it, then **Play this one**, then **Restart now**. With Multiverse, your server [plays both at once](/minecraft/java-edition/more-worlds/#bringing-in-a-map).
 
 ## Moving a world from another server
-Zip the world's folder. If there are folders named after it beside it, such as `quackcraft_nether` and `quackcraft_the_end`, put them in the same `.zip` file: they hold its Nether and End, and QuackPlane puts them where your server looks for them. Then upload it the same way. {/* words: another host, migrate, transfer, nether missing, end missing */}
+We move your server from your old host for you, free: its worlds, plugins, mods and settings. Reply with that host's name, never your password there, to the email that says your new server is ready. {/* words: another host, switch hosts, migrate, Aternos, Minehut */}
 
-A world on Realms goes through your own game. In Minecraft, select **Minecraft Realms**, your Realm, then **Configure**, **World Backups** and **Download Latest**. It's then among your singleplayer worlds, to [zip](#zipping-a-singleplayer-world) and upload.
+To move a world yourself, zip its folder. If there are folders named after it beside it, such as `quackcraft_nether` and `quackcraft_the_end`, put them in the same `.zip` file: they hold its Nether and End, and QuackPlane puts them where your server looks for them. Then upload it the same way. {/* words: transfer, nether missing, end missing */}
+
+A world on Realms goes through your own game. In Minecraft, select **Minecraft Realms**, your Realm, then **Configure**, **World Backups** and **Download Latest**. It's then among your singleplayer worlds, to [zip](#zipping-a-singleplayer-world) and upload. {/* words: transfer realm */}
 
 A world can be as big as your server has room for. To send its `.zip` file with an SFTP program instead, such as FileZilla or WinSCP, use the details on the **Settings** page, under **SFTP**. Put it in your server's own folder, and it's listed under **Bring a world in**, with **Bring in** beside it.
 

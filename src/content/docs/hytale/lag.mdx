@@ -1,0 +1,46 @@
+---
+title: Fixing a Laggy Server
+description: See whether your Hytale server is slow or only one player's game is, and make it keep up.
+summary: See whether your server is slow, and make it keep up
+words: lag, lagging, lag spikes, desync, delay, rubberbanding, slow, stutter, freezing, performance, optimize, CPU
+sidebar:
+  order: 8
+---
+import Rows from '../../../theme/Rows.astro';
+
+A Hytale server moves its world on 30 times a second. When it has too much to do for that, everyone on it feels it at once: creatures jump about, and broken blocks come back.
+
+## Checking your server
+While it lags, run this on QuackPlane's **Console** page: {/* words: tps, ticks per second, world perf */}
+
+```
+world perf --world default
+```
+
+In the line with "10 sec", "Avg" is how many times a second your world moved on.
+
+<Rows>
+
+| "Avg" is | |
+| --- | --- |
+| 30, or close to it | Your server keeps up. When a player still lags, [it's on their side](#when-only-one-player-lags). |
+| Lower | Your server has too much to do. [Give it less](#giving-your-server-less-to-do). |
+
+</Rows>
+
+## Giving your server less to do
+Each player needs the land around them, and new land is made as they explore. On the **Console** page, run `maxviewradius 12`, which lets players see 384 blocks far, as Hytale's makers recommend. It starts at `32`, with seven times as much land around each player. {/* words: view distance, render distance, memory, ram, chunks loading slowly */}
+
+If that isn't enough, [remove the mod](/hytale/mods/#removing-a-mod) you added last. Many creatures at one place take time too, so keep fewer animals there.
+
+## When only one player lags
+They run `/ping` in-game. Beside "Raw" is how long your server's answers take to reach them.
+
+<Rows>
+
+| "Raw" is | |
+| --- | --- |
+| Over 100 ms | Their connection is slow or unsteady. A cable instead of Wi-Fi often helps. {/* words: high ping */} |
+| Less | Their computer can't draw the game fast enough. In Hytale's settings, they lower **View Distance**. {/* words: fps, low fps, fps drops */} |
+
+</Rows>

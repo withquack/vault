@@ -113,7 +113,7 @@ To update an add-on:
 To remove an add-on, stop your server, delete its folders in `behavior_packs` and `resource_packs` on the **Files** page, and start it again. Its blocks and creatures are gone from the world too, and come back only if you add it again.
 
 ## When an add-on doesn't work
-To see what's wrong, stop your server, set `content-log-console-output-enabled=true` in `server.properties`, and start it again. Its **Console** page then says so as it starts. {/* words: broken add-on */}
+To see what's wrong, stop your server, set `content-log-console-output-enabled=true` in `server.properties`, and start it again. Its **Console** page then says so. {/* words: broken add-on */}
 
 <Rows>
 
@@ -124,5 +124,7 @@ To see what's wrong, stop your server, set `content-log-console-output-enabled=t
 | The property '/header/min_engine_version' has a version which is too high. | The add-on is for a newer version of Minecraft. [Update your server](/minecraft/bedrock-edition/updating/). |
 | The Beta APIs experiment is not enabled. | The world needs **Beta APIs**, one of the experiments you [turn on in Minecraft](#installing-add-ons). |
 | Requested invalid version of @minecraft/server. | The add-on is for another version of Minecraft. Look for one made for the version your server runs. |
+| [Honking Geese] TypeError: … | The add-on named there has a mistake, so a part of it does nothing. Look for a newer version of it. {/* words: script error, ReferenceError, SyntaxError */} |
+| Unhandled critical exception of type 'Hang' in behavior pack 'Honking Geese'<br />Out of memory exception in 'Honking Geese' | The add-on named there stopped your server: it kept it busy for ten seconds, or took more memory than add-ons get. Look for a newer version of it, or [remove it](#updating-and-removing-add-ons). {/* words: server stops, watchdog */} |
 
 </Rows>

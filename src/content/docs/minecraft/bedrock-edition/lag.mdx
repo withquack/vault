@@ -1,0 +1,72 @@
+---
+title: Fixing a Laggy Server
+description: Find out what slows your Bedrock Edition server down, whether it's players exploring, a crowded farm or an add-on, and make it keep up.
+summary: Find out what slows your server down, and make it keep up
+words: lag, lagging, lag spikes, slow, faster, block lag, rubberbanding, freezing, stutter, overloaded, optimize, performance, tps, CPU, blocks come back
+sidebar:
+  order: 11
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A Minecraft server moves its world on 20 times a second. When it has too much to do for that, everyone on it feels it at once: broken blocks come back, mobs freeze, and Minecraft may say "The server is running slowly. Consider reducing resource-intensive activity."
+
+## Finding what slows it down
+When your server lags tells you why. If only one player lags, [it's on their side](#when-only-one-player-lags).
+
+<Rows>
+
+| Everyone lags | |
+| --- | --- |
+| While someone explores | Your server makes new land for them, which is its hardest work. In [`server.properties`](/minecraft/bedrock-edition/settings/#changing-serverproperties), lower `view-distance` from `32` to `16`, or to `10` if that isn't enough. When three players came to new land at once in our tests, the server stood still for up to half a second at `32`, up to a third at `16`, and not at all at `10`. {/* words: chunks loading slowly, chunks not loading, chunk generation, elytra, pregenerate, render distance */} |
+| While someone is at a certain place | Too many mobs are there, such as in a farm. Keep fewer of them: in our tests, 200 cows in a pen took a quarter of a server's time, 200 villagers nearly half, and with 800 cows the whole game went at half its speed. Items on the ground add up too: 1,000 took an eighth, and 3,000 all of it. `kill @e[type=item]`, on the **Console** page, removes them. {/* words: mob farm, too many mobs, entities, villagers, clear lag, clearlagg, dropped items */} |
+| All the time, or every few moments | An add-on takes too long. [Your server's console names it](#finding-a-slow-add-on). |
+
+</Rows>
+
+## Finding a slow add-on
+<Steps>
+
+1. Stop your Minecraft server.
+
+2. On QuackPlane's **Files** page, open `server.properties`, and set these three. If there's a `#` in front of one, delete it.
+
+   ```properties title="server.properties"
+   content-log-console-output-enabled=true
+   script-watchdog-slow-threshold=10
+   script-watchdog-spike-threshold=100
+   ```
+
+3. Start your Minecraft server, and play until it lags.
+
+</Steps>
+
+The **Console** page then names the add-on, and says how much it takes of the 50 ms your server has to move its world on once.
+
+<Rows>
+
+| The console says | |
+| --- | --- |
+| Slowdown from 'Honking Geese' (30ms average) | The add-on takes 30 of those 50 ms each time. |
+| Spike from 'Honking Geese' (329ms) | The add-on had your whole server stand still for 329 ms. |
+
+</Rows>
+
+Look for a newer version of that add-on, or [remove it](/minecraft/bedrock-edition/addons/#updating-and-removing-add-ons). Then put a `#` in front of the last two lines again, as the console says it many times a second.
+
+## When memory runs out
+If your server's **Console** page says "The server ran out of memory", lower `view-distance` in `server.properties`: in our tests, each player took about 330 MiB of it at `32`, and 160 at `16`. {/* words: ram, upgrade plan */}
+
+If it runs out again, get more: select **Change size** on the **Settings** page, under **Size**. A bigger size gives your server more memory, not more speed.
+
+## When only one player lags
+They play a world of their own, on the same device.
+
+<Rows>
+
+| Their own world | |
+| --- | --- |
+| Lags too | Their device can't draw the game fast enough. In Minecraft's settings, under **Video**, they lower **Render Distance**. {/* words: fps, low fps, fps drops */} |
+| Doesn't lag | Their connection is slow or unsteady. A cable instead of Wi-Fi often helps. {/* words: high ping */} |
+
+</Rows>
