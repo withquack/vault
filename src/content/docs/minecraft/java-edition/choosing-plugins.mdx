@@ -1,0 +1,63 @@
+---
+title: Choosing Plugins
+description: Good plugins for a Minecraft server, from graves, skills and jobs to characters, kits, a sidebar and voice chat, each with what it does and the command to use it.
+summary: Find good ones for survival, a spawn and talking
+words: best plugins, recommended plugins, must-have plugins, popular plugins, which plugins to use, SMP, lobby, hub
+sidebar:
+  order: 1.5
+---
+import Rows from '../../../../theme/Rows.astro';
+
+Each of these plugins does one thing well, and they get along with each other. To add one, search for its name on QuackPlane's **Plugins** page, select **Add** in its row, then **Restart now**. A change to its settings takes a restart too.
+
+[Homes and warps](/minecraft/java-edition/homes/), [claimed land](/minecraft/java-edition/griefing/#letting-players-claim-their-land), [ranks](/minecraft/java-edition/ranks/), [money and shops](/minecraft/java-edition/economy/), [more worlds](/minecraft/java-edition/more-worlds/) and [a live map](/minecraft/java-edition/live-map/) have guides of their own.
+
+:::note
+Take one plugin for each job. Of two that have the same command, only one answers: EssentialsX, for one, has homes, kits and money too.
+:::
+
+## For survival
+<Rows>
+
+| Plugin | |
+| --- | --- |
+| AxGraves | What players carry when they die waits in a grave there for three minutes, then falls to the ground. Anyone can open it, and gets their experience too. To keep it for its owner, set `interact-only-own` to `true` in `plugins/AxGraves/config.yml`. {/* words: graves, gravestone, tombstone, death chest, corpse, keep items on death */} |
+| TreeTimber | Cutting one log of a tree with an axe fells the whole tree. {/* words: timber, tree feller, tree capitator, chop trees, lumberjack */} |
+| VeinMiner | Breaking one ore with a pickaxe takes its whole vein. {/* words: vein miner, ore miner */} |
+| AuraSkills | Players level up by mining, farming, fighting and more, and grow stronger for it. `/skills` shows how far they've come. {/* words: mcMMO, skills, levels, leveling, RPG, MMO */} |
+| uJobs | Mining, farming, hunting and ten more jobs pay as players do them, and `/jobs` shows what they've earned. It needs [a plugin for money](/minecraft/java-edition/economy/). {/* words: jobs, Jobs Reborn, earn money */} |
+| AxTrade | `/trade <player>`, or Shift and a right-click on them, asks a player to trade. What the two offer changes hands once both have agreed. {/* words: trade, safe trading, swap items */} |
+| GSit | A right-click with an empty hand on a stair, slab or carpet sits players down. `/lay` and `/crawl` work anywhere. {/* words: sit, chairs, lay down, crawl */} |
+| AxVaults | `/pv 1` opens a player's own chest, wherever they are. {/* words: backpack, private vault, player vaults, private chest, extra storage */} |
+| ChestSort | A double-click on an empty slot in a chest sorts what's in it. For that, [allow](/minecraft/java-edition/ranks/#making-a-rank) everyone `chestsort.use`. {/* words: sort chests, inventory sorting */} |
+| Invisible Item Frames | Eight item frames around a phantom membrane make eight that vanish once something is in them. {/* words: invisible frames */} |
+| Jodek's Mob Heads | Mobs drop their heads now and then. {/* words: mob heads */} |
+
+</Rows>
+
+## For your spawn
+To set these up in the game, you need to be an [operator](/minecraft/java-edition/operators/).
+
+<Rows>
+
+| Plugin | |
+| --- | --- |
+| WorldEdit | Builds big things with commands. `//wand` gives you an axe: left-click one corner with it and right-click the opposite one. Then `//set stone` fills everything between, and `//undo` takes it back. {/* words: world edit, we, build faster, fill blocks */} |
+| FancyHolograms | Text that floats in the air. `/hologram create text welcome` puts some where you stand, and `/hologram edit welcome setLine 1 Welcome!` writes on it. {/* words: hologram, floating text, hovering text, DecentHolograms */} |
+| FancyNpcs | Characters that do something when clicked. `/npc create guide` puts one where you stand, `/npc skin guide <player>` gives it that player's skin, and `/npc action guide any_click add player_command shop` runs `/shop` for whoever clicks it. {/* words: NPC, Citizens, characters */} |
+| PlayerKits 2 | `/kit create starter` makes a kit of all you're carrying, which players take with `/kit`, once an hour. For new players to start with it, set `first_join_kit` to `starter` in `plugins/PlayerKits2/config.yml`. {/* words: kits, starter kit, starter items, first join */} |
+| TAB | The list of players shows your server's name, which you set under `header-footer` in `plugins/TAB/config.yml`, and each player's [rank](/minecraft/java-edition/ranks/#showing-ranks-in-chat). With `enabled: true` under `scoreboard` there, a sidebar shows up too. {/* words: scoreboard, sidebar, tab list, player list, header, footer, name tags, prefix */} |
+| AxRewards | `/rewards` gives each player something once a day, which you choose in `plugins/AxRewards/menus/default.yml`. {/* words: daily rewards */} |
+| ImageFrame | Pictures on your walls. `/imageframe create pond <link> 3 2` turns the picture at that link into six maps, for item frames three wide and two high. {/* words: picture on a map, image on map, map art, poster */} |
+
+</Rows>
+
+## For talking and keeping order
+<Rows>
+
+| Plugin | |
+| --- | --- |
+| Simple Voice Chat | Players who have the mod of the same name in their own game hear each other within 48 blocks. Your server needs [its port](/minecraft/java-edition/plugins/#opening-a-port-for-a-plugin), `24454`, open. {/* words: proximity chat, talk in game */} |
+| EssentialsX | With `/mute <player> 10m`, an operator keeps a player from chatting for ten minutes, and with `/tempban <player> 3d`, from joining for three days. {/* words: mute, unmute, silence, temporary ban, tempban, temp ban */} |
+
+</Rows>

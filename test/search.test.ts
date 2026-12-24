@@ -28,6 +28,17 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends#when-a-friend-cant-join': [
 		"Phones and tablets can't join Goose Island right now", 'Encountered a problem while downloading or applying resource pack.',
 	],
+	'minecraft/java-edition/choosing-plugins': [
+		'best plugins', 'recommended plugins', 'must have plugins', 'good plugins', 'which plugins',
+	],
+	'minecraft/java-edition/choosing-plugins#for-survival': [
+		'survival plugins', 'graves', 'death chest', 'timber', 'tree feller', 'vein miner', 'mcmmo', 'skills', 'jobs', 'trade',
+		'trading', 'sit', 'chairs', 'backpacks', 'sort chests', 'invisible item frames',
+	],
+	'minecraft/java-edition/choosing-plugins#for-your-spawn': [
+		'npc', 'hologram', 'floating text', 'scoreboard', 'kits', 'starter kit', 'worldedit', 'daily rewards',
+	],
+	'minecraft/java-edition/choosing-plugins#for-talking-and-keeping-order': ['mute', 'mute a player', 'tempban'],
 	'minecraft/java-edition/crashes': [
 		'crash', 'server crashed', 'server keeps crashing', 'mods crash', 'crash loop', "server won't start",
 		"won't start", 'server not starting', 'stuck on starting', 'keeps restarting', 'server restarted',
@@ -53,7 +64,7 @@ const among: Record<string, string[]> = {
 		'restore backup', 'corrupted world', 'go back to yesterday',
 	],
 	'minecraft/java-edition/data-packs': [
-		'data pack', 'datapacks', 'datapack not working', 'custom crafting recipes', 'graves',
+		'data pack', 'datapacks', 'datapack not working', 'custom crafting recipes',
 	],
 	'minecraft/java-edition/data-packs#starting-a-new-world-with-a-pack': ['terralith'],
 	'minecraft/java-edition/data-packs#removing-a-data-pack': ['remove data pack', 'uninstall datapack'],
@@ -85,7 +96,7 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/economy#changing-the-shops-prices': ['change shop prices'],
 	'minecraft/java-edition/economy#letting-players-open-their-own-shops': [
-		'player shops', 'chest shop', 'quickshop', 'trading', 'let players open shops',
+		'player shops', 'chest shop', 'quickshop', 'let players open shops',
 	],
 	'minecraft/java-edition/economy#adding-an-auction-house': ['auction house', '/ah'],
 	'minecraft/java-edition/live-map': [
@@ -435,13 +446,14 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/operators': ['deop', 'am i op'],
 	'minecraft/java-edition/operators or valheim/admins': ['admin', 'how to become admin'],
 	'minecraft/java-edition/griefing': ['griefing', 'land claim', 'coreprotect'],
+	'minecraft/java-edition/choosing-plugins': ['best plugins', 'npc', 'scoreboard', 'graves', 'mute', 'worldedit'],
 	'minecraft/java-edition/economy': ['shop', 'economy', 'player shops', 'auction house'],
 	'minecraft/java-edition/homes': ['sethome', 'let players teleport', 'essentials'],
 	'minecraft/java-edition/live-map': ['bluemap', 'live map', 'world map'],
 	'minecraft/java-edition/more-worlds': ['multiverse', 'multiple worlds', 'lobby', 'creative world'],
 	'minecraft/java-edition/ranks': ['ranks', 'luckperms', 'vip'],
 	'minecraft/java-edition/xray': ['xray', 'anti-xray', 'antixray'],
-	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar', 'worldedit'],
+	'minecraft/java-edition/plugins': ['install plugins', '1.19.4 plugins', 'spigot', 'hangar'],
 	'minecraft/java-edition/plugins#opening-a-port-for-a-plugin': ['votifier'],
 	'minecraft/java-edition/plugins or minecraft/java-edition/mods': ['voice chat'],
 	'minecraft/java-edition/resource-pack': ['resourcepack', "Server resource pack couldn't be applied"],

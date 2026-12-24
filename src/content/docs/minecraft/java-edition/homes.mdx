@@ -70,9 +70,13 @@ Players go there with `/warp shop`, and `/warplist` shows them every warp. `/del
 </Rows>
 
 ## When EssentialsX refuses a command
-EssentialsX has homes and warps too, but as it comes, only operators can use them: everyone else reads "You do not have access to that command." In `plugins/Essentials/config.yml`, set `use-bukkit-permissions` to `false`, and restart your server. Players then have the commands under `player-commands` there, such as `/home` and `/warp`.
+EssentialsX has homes and warps too, and can answer in place of HuskHomes. As it comes, only operators can use them: everyone else reads "You do not have access to that command." To leave them to HuskHomes, change this line in `plugins/Essentials/config.yml`, and restart your server:
 
-If your server has [LuckPerms](/minecraft/java-edition/ranks/), that list doesn't count. Allow each command for everyone instead:
+```yaml
+disabled-commands: [home, sethome, delhome, tpa, tpahere, tpaccept, tpdeny, back, warp, setwarp, delwarp]
+```
+
+To let players use EssentialsX's own, set `use-bukkit-permissions` to `false` there instead. They then have the commands under `player-commands` in that file, such as `/home` and `/warp`. If your server has [LuckPerms](/minecraft/java-edition/ranks/), that list doesn't count. Allow each command for everyone instead:
 
 ```
 lp group default permission set essentials.home true
