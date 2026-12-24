@@ -2,7 +2,7 @@
 title: Uploading a World
 description: Upload a world from your own Terraria game to your Terraria server, or download the one your server plays.
 summary: Carry on your own world on your server
-words: custom world, transfer, import, migrate, move a save, wld, singleplayer, cloud, download world, lost world, world gone, world disappeared, won't start, server won't start, stuck on starting, broken world, corrupted world, builds gone
+words: custom world, transfer, import, migrate, move a save, wld, singleplayer, cloud, download world, lost world, world gone, world disappeared, won't start, server won't start, stuck on starting, crash, broken world, corrupted world, builds gone
 sidebar:
   order: 3
 ---
@@ -71,9 +71,8 @@ If you find a new world instead of yours, check the spelling and capitals of **W
 
 | The console says | |
 | --- | --- |
-| Choose World: | Your server can't read your world. The line with the world's name, above this one, says why. With `(LaterVersion)`, the world is from a newer Terraria than your server's: [update your server](/terraria/updating/). With `(UnknownError)`, the file didn't arrive whole: upload it again. [tModLoader](/terraria/mods/#turning-tmodloader-on) gives no reason, but most likely the world is from a newer Terraria than its own. |
-| Load failed! No backup found. | The file didn't arrive whole. Upload it again. |
+| (LaterVersion) | The world is from a newer Terraria than your server's. [Update your server](/terraria/updating/). |
+| (UnknownError)<br />Load failed! No backup found. | The file didn't arrive whole. Upload it again. |
+| m Mods List | [tModLoader](/terraria/mods/#turning-tmodloader-on) can't open the world, and gives no reason. Most likely the world is from a newer Terraria than its own. |
 
 </Rows>
-
-A server that says "Choose World:" waits there, even once you select **Stop**. Select **Force stop** in its place, then **Stop without saving**. No world is open, so nothing is lost.

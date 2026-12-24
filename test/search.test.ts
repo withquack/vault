@@ -309,7 +309,7 @@ const anywhere: Record<string, string[]> = {
 	'terraria/inviting': ['terraria password', 'terraria mobile'],
 	'terraria/inviting or terraria/new-world': ['journey', 'journey mode'],
 	'terraria/mods': ['tmodloader', 'tmod loader', 'calamity'],
-	'terraria/worlds#when-your-world-doesnt-load': ['Choose World:', 'Load failed!  No backup found.'],
+	'terraria/worlds#when-your-world-doesnt-load': ['1\t\t(LaterVersion) Mudflats', '1\t\t(UnknownError) Mudflats', 'Load failed!  No backup found.', 'LaterVersion'],
 	'hytale/inviting': ['authenticate hytale', '5520', 'hytale login'],
 	'hytale/mods': ['hytale mods'],
 	'hytale/new-world': ['hytale seed', 'hytale new world'],
