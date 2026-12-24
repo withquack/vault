@@ -1,0 +1,88 @@
+---
+title: Adding a Live Map
+description: Add a map of your Minecraft world that opens in a browser, in 3D and with everyone who's playing on it, and choose what it shows.
+summary: Let everyone look around your world in a browser
+words: BlueMap, Dynmap, squaremap, web map, world map, online map, 3D map
+sidebar:
+  order: 6.8
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+BlueMap, which is a plugin and a mod, makes a map of your server's world that opens in a web browser, in 3D and with everyone who's playing on it. Players don't have to install anything.
+
+## Adding the map
+<Steps>
+
+1. On QuackPlane's **Plugins** page, search for BlueMap, and select **Add** in its row. On Fabric, NeoForge or Forge, that's the **Mods** page.
+
+2. On the **Settings** page, under **Ports**, enter `8100` under **Port**, and select **Open**.
+
+3. Restart your Minecraft server.
+
+4. On the **Files** page, open `plugins`, then `BlueMap`, then `core.conf`. On Fabric, NeoForge or Forge, the folder is `config/bluemap`. Change `accept-download: false` to `accept-download: true`.
+
+   With that, you say that you accept Minecraft's EULA and own Minecraft: Java Edition, as BlueMap draws with the game's own files. Until then, the console says "BlueMap is missing important resources!"
+
+5. On the **Console** page, run `bluemap reload`.
+
+6. In your browser, open your server's address with `http://` before it and `:8100` after it, such as `http://203.0.113.42:8100`.
+
+</Steps>
+
+The map fills in while BlueMap draws your world, which can take hours if it's big. `bluemap` on the **Console** page says how far it is. From then on, the map follows what players build.
+
+## Hiding players
+Whoever has the map's address can open it, and sees where everyone is. To hide players, change these in `plugin.conf`, beside `core.conf`, then run `bluemap reload`. {/* words: hide from the map, hide players on the map */}
+
+<Rows>
+
+| Who's hidden | |
+| --- | --- |
+| Everyone | `live-player-markers: false` |
+| Whoever is sneaking | `hide-sneaking: true` |
+| Whoever is underground | `hide-below-sky-light: 1`<br />`hide-below-block-light: 16` |
+
+</Rows>
+
+Players in Spectator mode, or with a potion of invisibility, aren't on it either way.
+
+## Saving storage
+The map takes about twice as much of your server's storage as the world itself, whose size is on the **Worlds** page. For a smaller one, change the files in the folder `maps`, beside `core.conf`.
+
+<Rows>
+
+| To | |
+| --- | --- |
+| Leave out the Nether or the End | Delete `world_the_nether.conf` or `world_the_end.conf`. |
+| Draw only the land around spawn | In `world.conf`, under `render-mask`, take away the `#` before `min-x`, `max-x`, `min-z` and `max-z`. It then goes from -4000 to 4000, or to where you say. |
+| Draw it flat, as seen from above | In `world.conf`, set `enable-perspective-view` and `enable-free-flight-view` to `false`. It takes a quarter of the storage. |
+| Draw each block in one color | In `world.conf`, set `enable-hires` to `false`. Up close, you see less of what's built, but the map takes a hundredth of the storage. |
+
+</Rows>
+
+Then run `bluemap reload`. If the map was drawn already, run `bluemap purge world` too, with the file's name for `world`, and it's drawn anew. A map you no longer want stays in your server's storage until you delete it: open `bluemap`, then `web`, then `maps`, where each one has a folder.
+
+## When you change worlds
+After you [start a new world](/minecraft/java-edition/new-world/) or [bring one in](/minecraft/java-edition/worlds/), the map stays with the old one. On the **Files** page, delete the folder `maps`, beside `core.conf`, then run `bluemap reload` on the **Console** page. The folder comes back as it first was, for the world your server plays now.
+
+A world you [added with Multiverse](/minecraft/java-edition/more-worlds/) is only on the map once it has a file of its own in `maps`, such as `creative.conf` for one named `creative`. Put this in it, with the same `world` as in the files beside it, then run `bluemap reload`:
+
+```
+world: "world"
+dimension: "minecraft:creative"
+name: "Creative"
+```
+
+## When something's wrong
+<Rows>
+
+| | |
+| --- | --- |
+| Your browser can't open it | Its address begins with `http://`, not `https://`. If it does, restart your server: a port takes traffic only after that. |
+| The console says "failed to parse this file" | There's a typo in the file it names, such as a missing quotation mark or bracket. |
+| It's black, or parts of it are missing | BlueMap is still drawing it. Land nobody has been to isn't on it, unless you [make it beforehand](/minecraft/java-edition/lag/#making-land-beforehand). {/* words: map is black */} |
+| Something new isn't on it | BlueMap draws what your server has saved, so wait a few minutes. Then select the three lines at its top left, and **Update Map**. {/* words: map not updating */} |
+| Your server lags while it's drawn | In `plugin.conf`, set `player-render-limit` to `1`, then run `bluemap reload`. BlueMap then draws only while nobody is on. |
+
+</Rows>

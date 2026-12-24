@@ -88,6 +88,14 @@ const among: Record<string, string[]> = {
 		'player shops', 'chest shop', 'quickshop', 'trading', 'let players open shops',
 	],
 	'minecraft/java-edition/economy#adding-an-auction-house': ['auction house', '/ah'],
+	'minecraft/java-edition/live-map': [
+		'bluemap', 'blue map', 'dynmap', 'live map', 'web map', 'world map', 'map of my server', 'map plugin',
+	],
+	'minecraft/java-edition/live-map#adding-the-map': ['accept-download', 'BlueMap is missing important resources!'],
+	'minecraft/java-edition/live-map#hiding-players': ['hide players on the map'],
+	'minecraft/java-edition/live-map#saving-storage': ['map uses too much storage'],
+	'minecraft/java-edition/live-map#when-you-change-worlds': ['map shows old world', 'bluemap multiverse'],
+	'minecraft/java-edition/live-map#when-somethings-wrong': ['map is black', 'map not updating', 'bluemap lag'],
 	'minecraft/java-edition/more-worlds': ['multiverse', 'several worlds', 'more worlds'],
 	'minecraft/java-edition/more-worlds#adding-a-world': ['multiple worlds', 'second world', 'two worlds', 'mv create'],
 	'minecraft/java-edition/more-worlds#making-a-creative-world': [
@@ -162,10 +170,10 @@ const among: Record<string, string[]> = {
 		'commands', 'use commands', 'make it day', 'tp', 'command list', 'creative mode', 'survival mode', 'change to creative',
 	],
 	'minecraft/java-edition/plugins': [
-		'plugin', 'plugns', 'how to install plugins', 'bukkit', 'open port', 'open a port', 'bluemap', 'blue map',
+		'plugin', 'plugns', 'how to install plugins', 'bukkit', 'open port', 'open a port',
 		'best way to add plugins', 'guide to plugins', 'use plugins',
 	],
-	'minecraft/java-edition/plugins#opening-a-port-for-a-plugin': ['port forwarding', 'dynmap'],
+	'minecraft/java-edition/plugins#opening-a-port-for-a-plugin': ['port forwarding'],
 	'minecraft/java-edition/plugins#updating-and-removing-plugins': ['remove plugin', 'uninstall plugin', 'delete plugin'],
 	'minecraft/java-edition/plugins#when-a-plugin-doesnt-work': [
 		'plugin not working', 'plugins not loading', "Could not load plugin 'Essentials.jar' in folder 'plugins'",
@@ -234,7 +242,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/whitelist#keeping-one-player-out': ['ban'],
 	'minecraft/java-edition/whitelist or minecraft/java-edition/operators': ['kick player'],
 	'minecraft/java-edition/worlds': [
-		'upload world', 'upload my world', 'world folder', 'copy my singleplayer world',
+		'upload world', 'upload my world', 'world folder', 'copy my singleplayer world', 'add a map', 'custom map',
 		'inventory lost after moving world', 'i brought my world', 'move server world to singleplayer',
 	],
 	'minecraft/java-edition/worlds#moving-a-world-from-another-server': [
@@ -429,6 +437,7 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/griefing': ['griefing', 'land claim', 'coreprotect'],
 	'minecraft/java-edition/economy': ['shop', 'economy', 'player shops', 'auction house'],
 	'minecraft/java-edition/homes': ['sethome', 'let players teleport', 'essentials'],
+	'minecraft/java-edition/live-map': ['bluemap', 'live map', 'world map'],
 	'minecraft/java-edition/more-worlds': ['multiverse', 'multiple worlds', 'lobby', 'creative world'],
 	'minecraft/java-edition/ranks': ['ranks', 'luckperms', 'vip'],
 	'minecraft/java-edition/xray': ['xray', 'anti-xray', 'antixray'],
