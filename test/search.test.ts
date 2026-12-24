@@ -24,7 +24,9 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends#when-your-server-doesnt-know-a-friend': [
 		"The server doesn't know Quack Nobody9 yet. Turn the whitelist off until they have joined once, then tick Whitelist in their row.",
 	],
-	'minecraft/java-edition/bedrock-friends#when-a-friend-cant-join': ["Phones and tablets can't join Goose Island right now"],
+	'minecraft/java-edition/bedrock-friends#when-a-friend-cant-join': [
+		"Phones and tablets can't join Goose Island right now", 'Encountered a problem while downloading or applying resource pack.',
+	],
 	'minecraft/java-edition/crashes': [
 		'crash', 'server crashed', 'server keeps crashing', 'mods crash', 'crash loop', "server won't start", "won't start", 'server not starting', 'stuck on starting',
 		'keeps restarting', 'server restarted', 'server randomly restarts', 'server offline', 'crash report', 'exit code 137', 'corrupted world', 'Incompatible mods found!',
@@ -129,9 +131,10 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/ranks#showing-ranks-in-chat': ['prefix', 'chat prefix', 'tab list'],
 	'minecraft/java-edition/ranks#making-ranks-on-a-modded-server': ['luckperms fabric'],
 	'minecraft/java-edition/resource-pack': [
-		'resource pack', 'resourcepack', 'texturepack', 'resource pack not loading', 'update resource pack',
+		'resource pack', 'resourcepack', 'texturepack', 'resource pack not loading',
 		'force everyone to use my resource pack',
 	],
+	'minecraft/java-edition/resource-pack#using-a-pack-of-your-own': ['update resource pack'],
 	'minecraft/java-edition/settings': [
 		'serversettings', 'difficulty', 'dificulty', 'max players', 'more players', 'motd', 'render distance',
 		'game mode', 'change game mode', 'creative mode', 'survival mode', 'peaceful mode', 'hardcore', 'hardcore mode',
