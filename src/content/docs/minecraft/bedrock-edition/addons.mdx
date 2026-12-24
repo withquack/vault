@@ -2,7 +2,7 @@
 title: Installing Add-Ons
 description: Install behavior packs and resource packs on your Bedrock Edition server.
 summary: Add behavior packs and resource packs to your server
-words: mods, texture pack, mcaddon, mcpack
+words: mods, texture pack, resource packs, mcaddon, mcpack
 sidebar:
   order: 2
 ---
@@ -81,7 +81,7 @@ Many add-ons need experimental features turned on, which your Minecraft server c
    ]
    ```
 
-   Installing more than one pack? Add an entry for each one, separated by a comma. Double-check your commas and brackets: with a mistake in this file, none of its packs load.
+   Installing more than one pack? Add an entry for each one, separated by a comma. Double-check your commas and brackets: Minecraft can't read the file with a mistake in it.
 
 5. Do the same for your resource pack in `world_resource_packs.json`.
 
@@ -91,40 +91,55 @@ Many add-ons need experimental features turned on, which your Minecraft server c
 
 To make every player download your resource packs when they join, set `texturepack-required=true` in `server.properties`.
 
-## Updating and removing add-ons
-:::caution
-An add-on's items are gone for good once your server has run without it, from chests too, even if you add it again. The same goes for an update that doesn't load, such as one for a newer version of Minecraft. Take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
-:::
-
-To update an add-on:
-
+## Updating an add-on
 <Steps>
 
 1. Stop your Minecraft server.
 
 2. On the **Files** page, delete the pack's folder, and drag the new version's folder onto the page in its place.
 
-3. In the folder of the world your server plays, open `world_behavior_packs.json`, or `world_resource_packs.json` for a resource pack, and change the pack's `version` to the one in its new `manifest.json`. The pack doesn't load until the two match.
+3. Start your Minecraft server. QuackPlane puts its version number in the world's files for you.
+
+</Steps>
+
+## Removing an add-on
+:::caution
+An add-on's items are gone for good once your server has run without it, from chests too, even if you add it again. Take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+:::
+
+<Steps>
+
+1. Stop your Minecraft server.
+
+2. In the folder of the world your server plays, open `world_behavior_packs.json`, and delete the add-on's entry, from `{` to `}`, with the comma beside it. Do the same in `world_resource_packs.json`. If it's your only add-on, delete both files instead.
+
+3. Delete the add-on's folders in `behavior_packs` and `resource_packs`.
 
 4. Start your Minecraft server.
 
 </Steps>
 
-To remove an add-on, stop your server, delete its folders in `behavior_packs` and `resource_packs` on the **Files** page, and start it again. Its blocks and creatures are gone from the world too, and come back only if you add it again.
+Its blocks and creatures are gone from the world too, and come back only if you add it again.
 
 ## When an add-on doesn't work
-To see what's wrong, stop your server, set `content-log-console-output-enabled=true` in `server.properties`, and start it again. Its **Console** page then says so. {/* words: broken add-on */}
+Your server doesn't start while a behavior pack of its world can't be loaded, as every item from it would be gone for good. Its **Console** page says why. {/* words: won't start, server won't start, server doesn't start, can't be loaded, lost for good */}
+
+If your server runs, but an add-on does nothing, stop your server, set `content-log-console-output-enabled=true` in `server.properties`, and start it again. The console then says what's wrong. {/* words: broken add-on */}
 
 <Rows>
 
 | The console says | |
 | --- | --- |
-| Pack Stack - None | No behavior pack is on, which is right if you've only added a resource pack. Otherwise `world_behavior_packs.json` isn't in the folder of the world your server plays, or has a mistake in it, such as a missing comma. |
-| Configured pack was not found and was ignored | The `pack_id` or `version` in the world's file isn't the one in the pack's `header`, or the pack's folder isn't on your server. |
-| The property '/header/min_engine_version' has a version which is too high. | The add-on is for a newer version of Minecraft. [Update your server](/minecraft/bedrock-edition/updating/). |
+| Honking Geese isn't on the server | Its folder isn't in `behavior_packs`. Upload it again. If you meant to remove it, [delete its entry](#removing-an-add-on) too. |
+| An unknown behavior pack isn't on the server | A `pack_id` in `world_behavior_packs.json` isn't the one in the pack's `header`, or the pack's folder isn't on your server. |
+| world_behavior_packs.json can't be read | The file has a mistake in it, such as a missing comma, or one after the last entry. |
+| Honking Geese can't be loaded, as its manifest.json … | The add-on itself has a mistake. Look for a newer version of it, or put the old one back. |
+| Honking Geese is made for Minecraft 26.80, and this server runs 26.71<br />The property '/header/min_engine_version' has a version which is too high. | The add-on is for a newer version of Minecraft. [Update your server](/minecraft/bedrock-edition/updating/). |
+| Pack Stack - None | No behavior pack is on, which is right if you've only added a resource pack. Otherwise `world_behavior_packs.json` isn't in the folder of the world your server plays. |
+| Configured pack was not found and was ignored | The `pack_id` isn't the one in the pack's `header`, it's in the wrong one of the world's two files, or the pack's folder isn't on your server. |
 | The Beta APIs experiment is not enabled. | The world needs **Beta APIs**, one of the experiments you [turn on in Minecraft](#installing-add-ons). |
 | Requested invalid version of @minecraft/server. | The add-on is for another version of Minecraft. Look for one made for the version your server runs. |
 | [Honking Geese] TypeError: … | The add-on named there has a mistake, so a part of it does nothing. Look for a newer version of it. {/* words: script error, ReferenceError, SyntaxError */} |
-| Unhandled critical exception of type 'Hang' in behavior pack 'Honking Geese'<br />Out of memory exception in 'Honking Geese' | The add-on named there stopped your server: it kept it busy for ten seconds, or took more memory than add-ons get. Look for a newer version of it, or [remove it](#updating-and-removing-add-ons). {/* words: server stops, watchdog, server crash, server keeps crashing, crashed */} |
+| Unhandled critical exception of type 'Hang' in behavior pack 'Honking Geese'<br />Out of memory exception in 'Honking Geese' | The add-on named there stopped your server: it kept it busy for ten seconds, or took more memory than add-ons get. Look for a newer version of it, or [remove it](#removing-an-add-on). {/* words: server stops, watchdog, server crash, server keeps crashing, crashed */} |
 
 </Rows>
