@@ -9,7 +9,7 @@ sidebar:
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../theme/Rows.astro';
 
-An API key lets your own code, such as a Discord bot or a script, do what you do in QuackPlane: start and stop your server, run commands on its console and take backups. It can do everything you can, on every server in your list. It can't change your email or password, or make more keys.
+An API key lets your own code, such as a Discord bot or a script, do what you do in QuackPlane: start and stop your server, run commands on its console and take backups. It can do everything you can, on every server in your list. It can't invite people to a server's staff, change your email or password, or make more keys.
 
 ## Making an API key
 <Steps>
@@ -70,4 +70,4 @@ curl -H "Authorization: Bearer pacc_YourKey" \
   https://plane.quack.host/api/client/servers/1a2b3c4d/power
 ```
 
-QuackPlane lists every request a key can make, such as for files and schedules, at `plane.quack.host/docs/api/client`, while you're logged in.
+For every other request, such as for files and schedules, select **What an API key can ask** under **API keys** in QuackPlane. It shows what each request takes, an example of the answer, and what a refusal such as `403` means. {/* words: documentation, docs, reference, endpoints, rate limit, websocket, 401, 422, 429, 502 */}
