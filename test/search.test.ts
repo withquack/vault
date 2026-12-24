@@ -280,7 +280,11 @@ const among: Record<string, string[]> = {
 		'player limit', 'slots', 'increase simulation distance',
 	],
 	'minecraft/bedrock-edition/settings#setting-the-spawn-point': ['set spawn', 'spawn point'],
-	'minecraft/bedrock-edition/updating': ['latest version', 'server version', 'update server', '26.71'],
+	'minecraft/bedrock-edition/updating': ['update server', 'auto update', '26.71'],
+	'minecraft/bedrock-edition/updating#updating-right-away': ['latest version', 'server too old'],
+	'minecraft/bedrock-edition/updating#staying-on-one-version': [
+		'server version', 'downgrade', 'turn off auto update',
+	],
 	'minecraft/bedrock-edition/updating or minecraft/bedrock-edition/inviting': ['outdated server'],
 	'minecraft/bedrock-edition/worlds': ['transfer world', 'realm'],
 	'minecraft/bedrock-edition/worlds#converting-a-java-edition-world': [
@@ -299,7 +303,9 @@ const among: Record<string, string[]> = {
 	'terraria/inviting#keeping-someone-out': ['unban'],
 	'terraria/inviting#when-terraria-wont-let-them-in': ['slots', "can't connect", 'lost connection'],
 	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9', 'download mods'],
-	'terraria/mods#updating-and-removing-mods': ['uninstall mod'],
+	'terraria/mods#updating-and-removing-mods': ['uninstall mod', 'update tmodloader', 'tmodloader version'],
+	'terraria/updating': ['update server', 'auto update'],
+	'terraria/updating#staying-on-one-version': ['downgrade', 'turn off auto update'],
 	'terraria/new-world': ['expert mode', 'master mode', 'world size', 'special seeds', 'make a big world'],
 	'terraria/new-world#making-a-new-world': ['drunk world', 'not the bees'],
 	'terraria/new-world#choosing-corruption-or-crimson': ['corruption', 'crimson', 'evil'],

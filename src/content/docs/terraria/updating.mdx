@@ -6,21 +6,15 @@ words: version, upgrade, outdated, not using the same version as this server
 sidebar:
   order: 10
 ---
-import { Steps } from '@astrojs/starlight/components';
 
-Players can only join a Terraria server that runs the same version as their game. When Terraria updates, update your server too.
+Players can only join a Terraria server that runs the same version as their game, and their game updates itself. So QuackPlane updates your server automatically: at night, after its backup, if nobody is online. Your worlds and settings stay as they are.
 
-QuackPlane downloads your server's version when it installs the server, so updating sets the server up again. Your worlds and settings stay as they are, and QuackPlane takes a backup first.
+A server with tModLoader on runs an older Terraria, and changes only when you [update tModLoader](/terraria/mods/#updating-and-removing-mods).
 
-## Updating your server
-<Steps>
+## Updating right away
+When a newer Terraria is out, your server's **Console** page says so, under its log. Select **Back up and update** there. It takes about a minute, and everyone online loses their connection. {/* words: latest */}
 
-1. On QuackPlane's **Settings** page, under **Software**, check that **Terraria version** is `latest`.
+## Staying on one version
+On QuackPlane's **Settings** page, under **Software**, choose the **Version** your server stays on, then select **Apply the change**, and **Back up and change** if it asks. Players with a newer Terraria can't join until you choose **The newest** again. {/* words: turn off auto, disable */}
 
-2. Select **Set up again**, then **Back up and set up again**. QuackPlane takes a backup, sets the newest version up, and starts your server again if it was running.
-
-3. If it wasn't, start your Terraria server. Its console shows its new version as it starts.
-
-</Steps>
-
-To stay on one version instead, enter it in **Terraria version**, such as `1.4.6.1`, and select **Save**, then **Back up and change**.
+An older Terraria than your server has may not open its world. To undo an update, restore the backup from before it, on the **Backups** page. Everything is then as it was, and QuackPlane doesn't put the same update on again, only the next one. {/* words: downgrade */}

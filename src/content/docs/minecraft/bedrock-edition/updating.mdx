@@ -2,27 +2,21 @@
 title: Updating Your Server
 description: Update your Bedrock Edition server to the newest version of Minecraft, so players can keep joining.
 summary: Catch up with Minecraft's updates, so players can keep joining
-words: outdated client, outdated server, could not connect, version, upgrade
+words: outdated client, outdated server, could not connect, server version, upgrade
 sidebar:
   order: 10
 ---
-import { Steps } from '@astrojs/starlight/components';
 
-Minecraft updates itself on phones, tablets and consoles, and players can't join a server running an older version than their game. When a Minecraft update comes out, update your Bedrock Edition server too.
+Minecraft updates itself on phones, tablets and consoles, and players can't join a server that's an update behind. So QuackPlane updates your Bedrock Edition server automatically: at night, after its backup, if nobody is online. Your worlds, add-ons and settings stay as they are.
 
-QuackPlane downloads your server's version when it installs the server, so updating sets the server up again. Your worlds, add-ons, `server.properties`, `permissions.json` and `allowlist.json` stay as they are, and QuackPlane takes a backup first.
+Some add-ons stop working after a Minecraft update until their makers update them. If one does, check its download page for a new version, and [put it in the old one's place](/minecraft/bedrock-edition/addons/#updating-and-removing-add-ons).
 
-## Updating your server
-<Steps>
+## Updating right away
+While an update keeps players out, your server's **Console** page says so, under its log. Select **Back up and update** there. It takes about a minute, and everyone online loses their connection. {/* words: latest, too old */}
 
-1. On QuackPlane's **Settings** page, under **Software**, check that **Bedrock Version** is `latest`.
+For an update that keeps nobody out, select **Update now** on the **Settings** page, under **Software**, then **Back up and update**.
 
-2. Select **Set up again**, then **Back up and set up again**. QuackPlane takes a backup, sets the newest version up, and starts your server again if it was running.
+## Staying on one version
+On QuackPlane's **Settings** page, under **Software**, choose the **Version** your server stays on, then select **Apply the change**, and **Back up and change** if it asks. Players whose Minecraft is an update ahead can't join until you choose **The newest** again. {/* words: turn off auto, disable */}
 
-3. If it wasn't, start your Minecraft server. Its console shows its new version as it starts.
-
-</Steps>
-
-To stay on one version instead, enter it in **Bedrock Version**, such as `1.26.66.1`, and select **Save**, then **Back up and change**. On an older version than before, items that came with a newer one are lost for good, from chests and from what players carry.
-
-Some add-ons stop working after a Minecraft update until their makers update them. If one does, check its download page for a new version, and install it as in [Installing Add-Ons](/minecraft/bedrock-edition/addons/).
+On an older version than your server has, items that came with a newer one are lost for good, from chests and from what players carry. To undo an update, restore the backup from before it, on the **Backups** page. Everything is then as it was, and QuackPlane doesn't put the same update on again, only the next one. {/* words: downgrade */}
