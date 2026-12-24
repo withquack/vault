@@ -1,0 +1,66 @@
+---
+title: Using Schematics
+description: Put a house, a spawn or a castle you downloaded as a schematic into your Minecraft server's world with WorldEdit, or save a build of your own.
+summary: Put a build you downloaded into your world, or save one of your own
+words: schem, import a build, upload a build, paste a build, Litematica
+sidebar:
+  order: 3.5
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+A build that someone shares, such as a house, a spawn or a castle, is a schematic: a file that ends in `.schem` or `.schematic`. WorldEdit, a plugin for Paper and a mod for Fabric and NeoForge, puts it into your world.
+
+## Putting a build into your world
+<Steps>
+
+1. On QuackPlane's **Plugins** page, or its **Mods** page if your server runs mods, search for WorldEdit, and select **Add** in its row. Then select **Restart now**, above the list on that page.
+
+2. On the **Files** page, open `plugins`, then `WorldEdit`, then `schematics`, and upload the file. On a server with mods, the folder is `config/worldedit/schematics`.
+
+3. In-game, as an [operator](/minecraft/java-edition/operators/), stand where the build should go, and run this with the file's whole name, ending included. A name with a space in it goes in quotes.
+
+   ```
+   //schem load pond-house.schem
+   ```
+
+4. Run `//paste`. The build is then as far from you as it was from whoever saved it. If that's the wrong place, `//undo` takes it away again, and you can paste it from somewhere else.
+
+</Steps>
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `//rotate 90` | Turns the build by a quarter, before you paste it. |
+| `//paste -a` | Pastes it without its air, so whatever stands in the way stays. |
+
+</Rows>
+
+## Saving a build of your own
+<Steps>
+
+1. Run `//wand`. With the axe it gives you, left-click one corner of your build, then right-click the opposite one, at the top, so everything is between the two.
+
+2. Stand where someone who pastes it should stand, and run `//copy`.
+
+3. Run `//schem save pond-house`. On the **Files** page, `pond-house.schem` is then in the same folder, to download.
+
+</Steps>
+
+What's in its chests comes along. For its paintings, armor stands and animals too, run `//copy -e`, and later `//paste -e`. {/* words: entities, item frames, mobs */}
+
+To have it somewhere else on your server, such as in [another world](/minecraft/java-edition/more-worlds/), go there after `//copy`, and run `//paste`. That takes no file. {/* words: copy a build to another world, move a build */}
+
+## Working on big builds
+Your server stands still for everyone while WorldEdit works. Four million blocks, such as 200 by 100 by 200, take 3 seconds to paste, 20 to copy and 32 to undo. After 60 seconds, Minecraft takes your server for frozen and stops it, so copy anything much bigger in parts. {/* words: WorldEdit lag, huge schematic */}
+
+## When a build doesn't load
+<Rows>
+
+| Minecraft says | |
+| --- | --- |
+| Invalid value for &lt;schematic&gt;, acceptable values are schematic filename | The name lacks its ending, such as `.schem`. |
+| Schematic … does not exist! | There's no file of that name in the folder, or it ends in `.litematic`. That's Litematica's own kind, which WorldEdit can't read. `//schem list` shows the ones it can. {/* words: litematic */} |
+
+</Rows>

@@ -10,10 +10,10 @@ sidebar:
 ---
 import Rows from '../../../../theme/Rows.astro';
 
-An operator can run server commands in-game on your Java Edition server, such as `/gamemode`, `/tp` and `/ban`, and can join even when the [whitelist](/minecraft/java-edition/whitelist/) is on. Your server's **Console** page runs every command without being an operator.
+An operator, or admin, can run server commands in-game on your Java Edition server, such as `/gamemode`, `/tp` and `/ban`, and can join even when the [whitelist](/minecraft/java-edition/whitelist/) is on. Your server's **Console** page runs every command without being an operator.
 
 ## Making a player an operator
-On QuackPlane's **Players** page, enter their Minecraft name under **Find a player, or write a new name**, and check **Operator** in their row. They don't need to be online, or to have joined your server before. {/* words: give op */}
+On QuackPlane's **Players** page, enter their Minecraft name under **Find a player, or write a new name**, and check **Operator** in their row. They don't need to be online, or to have joined your server before. {/* words: give op, admin */}
 
 To take it away again, uncheck it. In-game, an operator does the same with `/op` and `/deop`. {/* words: deop */}
 
@@ -28,15 +28,24 @@ In-game, a command needs a `/` in front. On the **Console** page, leave it out.
 | --- | --- |
 | `time set day` | Makes it day. `time set night` makes it night. {/* words: change the time */} |
 | `weather clear` | Stops the rain. |
-| `gamemode creative <player>` | Lets a player build in Creative. `gamemode survival <player>` ends it. {/* words: creative mode, survival mode, change to creative */} |
+| `gamemode creative <player>` | Lets a player build in Creative. With `spectator` instead, they fly through walls, seen by nobody, and `survival` ends either. {/* words: creative mode, survival mode, change to creative, spectator mode, fly */} |
 | `tp <player> <other player>` | Teleports a player to another player. {/* words: /tp */} |
-| `give <player> diamond 10` | Gives a player an item, here ten diamonds. {/* words: give items */} |
+| `give <player> diamond 10` | Gives a player an item, here ten diamonds. {/* words: give items, give myself */} |
 | `say <message>` | Sends a message to everyone on your server. {/* words: broadcast, announcement, message to all players */} |
+| `msg <player> <message>` | Sends a message to one player alone. Every player can do that in-game. {/* words: private message, whisper */} |
 | `list` | Lists who's on your server. |
+| `locate structure #minecraft:village` | Finds the nearest village, from you or, on the **Console** page, from the spawn point. `locate biome minecraft:cherry_grove` does the same for a biome. {/* words: find a village, find a biome, stronghold */} |
+| `forceload add 0 0 100 100` | Keeps the land between two corners going while nobody is near, here from 0, 0 to 100, 100. `forceload remove all` ends that. {/* words: chunk loader, force load chunks */} |
+| `clear <player>` | Empties a player's inventory. `advancement revoke <player> everything` takes their advancements back. {/* words: clear inventory, reset a player, delete player data */} |
+| `save-all` | Saves your world at once. Your server does so by itself every five minutes, and when it stops. {/* words: save the world, autosave */} |
 
 </Rows>
 
 The Minecraft Wiki [lists every command](https://minecraft.wiki/w/Commands). {/* words: command list */}
+
+To run a command by itself, such as `say` with a message every hour, or to restart your server every morning, select **New schedule** on QuackPlane's **Schedules** page. {/* words: automatic message, scheduled restart, automatic restart, daily restart, every day */}
+
+EssentialsX, a plugin, has some of these commands too, and answers yours with an error, such as "Cannot set time in world without world clock" or "When running from console, usage is: /weather". Put `minecraft:` in front to have Minecraft's own, as in `minecraft:time set day`.
 
 ## Choosing what operators can do
 Operators get level 4 by default, which runs every command. To give new operators less, stop your server, set `op-permission-level` in `server.properties` to a lower level, and start it again. {/* words: permissions */}

@@ -2,7 +2,7 @@
 title: Fixing a Crashed Server
 description: Find out why your Minecraft server crashed or won't start, and put it right, whether it's a mod, the memory or the world.
 summary: Find out why your server crashed or won't start, and put it right
-words: keeps crashing, crash loop, keeps restarting, exit code, won't start, server won't start, stuck on starting, server down, server offline, server stopped, server restarted, memory, more memory, storage, disk space, change size, restarts all the time, server broken
+words: keeps crashing, crash loop, keeps restarting, exit code, won't start, server won't start, stuck on starting, server down, server offline, server stopped by itself, server restarted, memory, more memory, storage, disk space, change size, restarts all the time, server broken
 says:
   - Incompatible mods found!
   - Some of your mods are incompatible with the game or each other!
@@ -51,7 +51,7 @@ If you've just added or changed something, such as a mod, that's most likely wha
 
 1. On the **Console** page, scroll up from the end to the lines in red. "Failed to start the minecraft server" and "Encountered an unexpected exception" only say that your server went down: the lines under them say why.
 
-   If your server runs again, its log from before is on the **Files** page. In the `logs` folder, select the `.log.gz` from when it crashed, then **Unzip here**, and open the file it makes. The red lines have `ERROR` in them there. {/* words: crash report */}
+   If your server runs again, its log from before is on the **Files** page. In the `logs` folder, select the `.log.gz` from when it crashed, then **Unzip here**, and open the file it makes. The red lines have `ERROR` in them there. {/* words: crash report, where are the logs, log file, latest.log, download log */}
 
 2. Look for one of the messages below. If there's none, look for the name of a plugin or mod you have, such as `geese-mzing.jar` or `geesemzing`. Update that one, or turn it off.
 
@@ -77,7 +77,7 @@ If you've just added or changed something, such as a mod, that's most likely wha
 If more than one is there, the one highest on the list is the cause.
 
 ## Going back to a backup
-If nothing else helps, put your server back to how it was before it first crashed. QuackPlane takes a backup every night, and before it changes your server's software or modpack. {/* words: rollback, roll back, undo, yesterday, corrupted world, broken world */}
+If nothing else helps, put your server back to how it was before it first crashed. QuackPlane takes a backup every night, and before it changes your server's software or modpack. {/* words: automatic backups, rollback, roll back, undo, yesterday, corrupted world, broken world */}
 
 :::caution
 Whatever players have built or found since that backup is lost.

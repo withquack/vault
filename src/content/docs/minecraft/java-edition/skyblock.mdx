@@ -1,0 +1,78 @@
+---
+title: Adding Skyblock
+description: Give every player on your Minecraft server an island in the sky to build up, or have them start on a single block, with BentoBox.
+summary: Give every player an island in the sky, or a single block
+words: sky block, OneBlock, one block, BentoBox, BSkyBlock, AOneBlock, islands
+says:
+  - "… is a BentoBox addon, not a standalone plugin."
+sidebar:
+  order: 4.7
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+In Skyblock, a player starts on a small island in the sky with a tree and a chest, and makes everything else out of that. With BentoBox, a plugin for Paper, every player on your server gets an island of their own, in a world beside the one you have.
+
+For one island that everyone shares, [upload a Skyblock map](/minecraft/java-edition/worlds/) instead.
+
+## Giving every player an island
+<Steps>
+
+1. On QuackPlane's **Plugins** page, search for BentoBox, and select **Add** in its row. Then do the same with BSkyBlock.
+
+2. Select **Restart now**, above the list of your plugins. As your server starts, BentoBox moves BSkyBlock into a folder of its own, and the console says "It has been moved there for you. Restart the server to load it."
+
+3. Once your server is up, restart it again. BSkyBlock runs from then on, though it's no longer in the list of your plugins.
+
+</Steps>
+
+Every player can now run `/island` to pick an island, and later to go back to it. They take what they carry with them, there and back.
+
+## Playing OneBlock
+In OneBlock, a player starts on a single block, which comes back as another each time they break it. Follow the same steps with AOneBlock in place of BSkyBlock. Players start with `/ob`, and every command here that begins with `/island` begins with `/ob` for them. Your server can have both. {/* words: one block */}
+
+## Starting new players on their island
+New players start in your main world. To have them start on an island of their own instead: {/* words: spawn on island, join on island */}
+
+<Steps>
+
+1. On the **Files** page, open `plugins/BentoBox/addons/BSkyBlock/config.yml`. For OneBlock, the folder is `AOneBlock`.
+
+2. Under `create-island-on-first-login`, set `enable` to `true`.
+
+3. Restart your server.
+
+</Steps>
+
+It counts for players who have never joined your server. The others run `/island`.
+
+## Playing together
+Nobody can build on another player's island or open its chests, unless they share it. {/* words: friends, team, coop, invite to island */}
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `/island team invite <player>` | Asks a player to share your island. They select **Accept**, then **Confirm**, and lose the island they had. Four players can share one. |
+| `/island settings` | Sets who may do what on your island, or closes it to visitors. |
+| `/island sethome` | Has `/island` take you to where you stand. |
+| `/island ban <player>` | Keeps a player off your island. |
+| `/island reset` | Starts you over on a new island. |
+
+</Rows>
+
+## Adding challenges and a ranking
+BentoBox has add-ons for more to do. Add them like BSkyBlock, with both restarts.
+
+<Rows>
+
+| Add-on | |
+| --- | --- |
+| Challenges | Gives players goals, and a reward for each, under `/island challenges`. To fill it, run `/bsb challenges` once as an [operator](/minecraft/java-edition/operators/), and select **Import Database**, then **Confirm**. {/* words: quests, missions */} |
+| Island Level & Leaderboards | `/island level` counts what a player's island is worth, and `/island top` shows the best ten. {/* words: island level, leaderboard, is top */} |
+| Warps | Players invite others with a sign on their island that has `[Welcome]` on its first line. `/island warps` lists them. {/* words: island warps, visit islands */} |
+
+</Rows>
+
+## Updating an add-on
+BSkyBlock, AOneBlock and the others are in `plugins/BentoBox/addons`. To update one, delete its file there on the **Files** page, then add it again, with both restarts. With the old file still there, neither runs, and the console says "A copy is already in the addons folder. Delete this one from the plugins folder and restart."

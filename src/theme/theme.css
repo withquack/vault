@@ -329,15 +329,31 @@ body {
  * and only one wider than the column is broken.
  */
 .sl-markdown-content code:not(:where(.not-content *, pre *)) {
+	--tile: var(--qv-layer);
 	display: inline-block;
 	max-width: 100%;
 	margin-block: -0.0625rem;
 	padding: 0.0625rem 0.375rem;
-	background-color: var(--qv-layer);
+	background-color: var(--tile);
 	color: var(--qv-text);
 	font-size: 0.875em;
 	line-height: 1;
 	overflow-wrap: anywhere;
+}
+
+/*
+ * The lines of a broken one are as tall as those of the text around it, which
+ * is what 1lh means here. The margins keep that from making the line it is in
+ * taller, and are 4px, so what comes below stays on whole pixels at 125%. The
+ * tile is drawn only 1px past the type.
+ */
+@supports (line-height: 1lh) {
+	.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+		margin-block: -0.25rem;
+		padding-block: 0;
+		background: linear-gradient(var(--tile) 0 0) center / 100% calc(100% - 1lh + 1em + 0.125rem) no-repeat;
+		line-height: 1lh;
+	}
 }
 
 /* Code and the comma after it, or the bracket before it, on one line (src/middleware.ts). The code itself may still break. */
@@ -350,7 +366,7 @@ body {
 }
 
 .sl-markdown-content :is(.starlight-aside, .qv-on-layer, table) code:not(:where(.not-content *)) {
-	background-color: var(--qv-layer-2);
+	--tile: var(--qv-layer-2);
 }
 
 .sl-markdown-content blockquote:not(:where(.not-content *)) {
@@ -421,11 +437,6 @@ body {
 
 .sl-markdown-content td code:not(:where(.not-content *)) {
 	white-space: nowrap;
-}
-
-/* Code in a row of 20px lines keeps to them, or the line grows a fraction. */
-.sl-markdown-content table code:not(:where(.not-content *)) {
-	line-height: 1;
 }
 
 .sl-markdown-content details:not(:where(.not-content *)) {

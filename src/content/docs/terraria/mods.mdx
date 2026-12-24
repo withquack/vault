@@ -43,6 +43,23 @@ A friend who joins without one of the mods is offered it by your server. They jo
 
 If a mod is missing from your server, its console says why as it starts, such as `Missing mod: SerousCommonLib required by MagicStorage`. Upload the one it needs, and restart your server. {/* words: broken mod */}
 
+## Changing a mod's settings
+While you play on your server, open **Settings**, then **Mod Configuration**, and choose the mod. What you change in a **Server Side Config** and save with **Save Config** counts for everyone at once, and your server keeps it. {/* words: mod config, mod configuration, mod settings, configure mods, ModConfigs */}
+
+If tModLoader answers "Can't save because changes would require a reload" or "Only the host can change this config", change it on your own computer instead:
+
+<Steps>
+
+1. In tModLoader's menu, select **Workshop**, **Manage Mods**, then **Mod Configuration**, and make your changes there.
+
+2. On your computer, open `My Games\Terraria\tModLoader\ModConfigs`, in your Documents folder. The mod's settings are in the files that start with its name.
+
+3. On QuackPlane's **Files** page, open `saves`, then `tModLoader`, and upload them into the `ModConfigs` folder. If there's none yet, make it.
+
+4. Restart your Terraria server.
+
+</Steps>
+
 ## Bringing a modded world
 A world from your own tModLoader is two files, ending in `.wld` and `.twld`. Upload both to `saves/tModLoader/Worlds`: without the second, everything from mods is gone from the world. Then follow [Uploading a World](/terraria/worlds/) from setting **World Name** on.
 

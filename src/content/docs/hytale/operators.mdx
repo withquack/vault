@@ -39,8 +39,32 @@ In-game, a command needs a `/` in front. On the **Console** page, leave it out. 
 | --- | --- |
 | `time day` | Makes it day. `time night` makes it night. {/* words: change the time */} |
 | `gamemode creative <player>` | Lets a player build in Creative. `gamemode adventure <player>` ends it. |
-| `tp <player> <other player>` | Teleports a player to another player. |
+| `give <player> Rock_Stone_Cobble --quantity=64` | Gives a player an item, here 64 cobblestone. HytaleGuide [lists every item's ID](https://hytaleguide.net/item-ids). {/* words: give items, give myself, item ID, spawn items */} |
+| `tp <player> <other player>` | Teleports a player to another player. {/* words: teleport */} |
+| `/warp set pond` | Saves the spot where you stand as `pond`, and `/warp go pond` takes you there. Both work in-game only. {/* words: warps, homes, set home */} |
+| `/npc spawn Sheep --count=5` | Makes five sheep appear beside you. It works in-game only. {/* words: spawn a mob, spawn creatures, summon, NPC */} |
 | `say <message>` | Sends a message to everyone on your server. {/* words: broadcast, announcement, message to all players */} |
 | `who` | Lists who's on your server. |
+
+</Rows>
+
+To run a command by itself, such as `say` with a message every hour, or to restart your server every morning, select **New schedule** on QuackPlane's **Schedules** page. {/* words: auto message, automatic messages, announce every hour, scheduled restart, automatic restart, daily restart, restart every day */}
+
+## Giving a player some of the commands
+Every player is in a group, and each group can do more than the one before. On the **Console** page, run `setgroup` with a group and the name of a player who's online. {/* words: ranks, roles, groups, permissions, moderator, builder */}
+
+```
+setgroup Builder YourName
+```
+
+<Rows>
+
+| Group | |
+| --- | --- |
+| `Adventurer` | Plays normally. Everyone starts here. |
+| `Builder` | Also changes their own game mode, gives themselves items and uses warps. |
+| `WorldEditor` | Also changes the time and the weather, teleports players, and uses Hytale's building tools. |
+| `ServerEditor` | Also changes Hytale's own items and creatures, in its Asset Editor. |
+| `Admin` | An operator, the only one who can kick and ban. |
 
 </Rows>

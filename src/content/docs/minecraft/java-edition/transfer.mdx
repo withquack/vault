@@ -1,0 +1,50 @@
+---
+title: Sending Players to Another Server
+description: Let players go from one Minecraft server to another without leaving the game, with the transfer command or a character they click.
+summary: Let players go from one server to another without leaving the game
+words: transfer, link servers, connect two servers, server network, BungeeCord, Velocity, Waterfall, proxy, lobby server
+sidebar:
+  order: 4.8
+---
+import { Steps } from '@astrojs/starlight/components';
+
+A Minecraft server can send its players on to another one, and they don't leave the game for it. That takes no proxy, such as Velocity or BungeeCord, only Minecraft 1.20.5 or newer, and the same version on both servers. What players carry stays behind, as each server has its own world, inventories and [whitelist](/minecraft/java-edition/whitelist/).
+
+## Letting players come from another server
+<Steps>
+
+1. Stop the server that players go to.
+
+2. On its **Files** page in QuackPlane, open `server.properties`, and set `accepts-transfers` to `true`. Until then, players who are sent there read "Server does not accept transfers".
+
+3. Start the server.
+
+</Steps>
+
+## Sending a player there
+On the **Console** page of the server the player is on, run `transfer` with the other server's address, its port, which is `25565`, and the player's name.
+
+```
+transfer <address> 25565 <player>
+```
+
+In-game, an [operator](/minecraft/java-edition/operators/) goes there with `/transfer <address>`.
+
+## Letting players go by themselves
+Only operators can run `/transfer`. On a Paper server, the FancyNpcs plugin makes a character that runs it for whoever clicks it. {/* words: portal to another server, server selector */}
+
+<Steps>
+
+1. On QuackPlane's **Plugins** page, search for FancyNpcs, and select **Add** in its row. Then select **Restart now**, above the list of your plugins.
+
+2. In-game, stand where the character should be, as an operator, and run `/npc create` with a name for it, such as `pond`.
+
+3. Run this, with that name and the other server's address. Leave `{player}` as it is: the name of whoever clicks goes there.
+
+   ```
+   /npc action pond any_click add console_command transfer <address> 25565 {player}
+   ```
+
+</Steps>
+
+For a way back, do all of this on the other server too.

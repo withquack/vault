@@ -1,6 +1,6 @@
 ---
 title: Making a Player an Admin
-description: Let yourself or another player kick and ban players in-game on your Valheim server.
+description: Let yourself or another player kick and ban players in-game on your Valheim server, or use cheats such as spawning items.
 summary: Let a player kick and ban others in-game
 words: admin, operator, OP, adminlist, moderator, kick, ban, unban, console, F5
 sidebar:
@@ -33,6 +33,25 @@ In Valheim's settings, under **Gameplay**, turn on **Enable Console**. Then pres
 | `ban <player>` | Sends a player off and keeps them out. |
 | `banned` | Lists the IDs of everyone who's banned. |
 | `unban <ID>` | Lets a banned player join again. It takes an ID from that list, not a name. |
-| `save` | Saves the world now. |
+| `save` | Saves the world now. {/* words: save the world */} |
 
 </Rows>
+
+## Using cheats
+Valheim's cheats, such as `spawn` and `god`, only work in a world you host yourself, so not on a server, even for admins. With the mod [Server devcommands](https://thunderstore.io/c/valheim/p/JereKuusela/Server_devcommands/) in their own game, an admin can use them on yours too, and your server needs no mods for it. {/* words: devcommands, dev commands, cheats, spawn items */}
+
+<Rows>
+
+| Cheat | |
+| --- | --- |
+| `spawn Wood 100` | Drops 100 pieces of wood in front of you. The Valheim Wiki [lists every item and creature](https://valheim.wiki/Item_IDs). {/* words: give items, item ID, spawn a boss */} |
+| `god` | Nothing hurts you, until you enter it again. {/* words: god mode, invincible */} |
+| `fly` | You can fly, until you enter it again. |
+
+</Rows>
+
+:::caution
+A character that has used cheats earns no more achievements, until the mod's `clearcheats` takes that back. Nor does anyone who carries something spawned, until they put it away.
+:::
+
+To build for free without cheats, choose the [`hammer` preset](/valheim/modifiers/#choosing-a-preset).

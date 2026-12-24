@@ -148,10 +148,6 @@ const [head = [], ...rows] = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].ma
 		font-weight: 400;
 	}
 
-	.rows :global(code) {
-		line-height: 1;
-	}
-
 	/* With room, the first cell is a column of its own on the left. */
 	@container (min-width: 48rem) {
 		.row {

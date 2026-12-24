@@ -185,11 +185,21 @@ const meantIn = (text: string) => (text.match(written) ?? []).filter((word) => !
 /** What a list such as "PS5, Xbox One" has in it. */
 const eachOf = (words: string) => words.split(',').filter((each) => each.trim());
 
+/** Whether a word, as meantBy has it, says what is asked, as "not" does too. */
+const counts = (word: string) => word === 'not' || !small.has(word);
+
 /** The words that make a name what it is: "change time" is "change the time" too, but "log" alone isn't "log in". */
 const makingOf = (name: string) => {
 	const all = meantBy(name).trim().split(' ');
-	const own = all.filter((word) => word === 'not' || !small.has(word));
+	const own = all.filter(counts);
 	return own.length > 1 ? own : all;
+};
+
+/** What a question asks about, from its first such word to its last: "how do I change to creative" has "change to creative". */
+const askedIn = (query: string) => {
+	const all = meantBy(query).trim().split(' ');
+	const own = [...all.keys()].filter((at) => counts(all[at]));
+	return own.length > 1 ? ` ${all.slice(own[0], own[own.length - 1] + 1).join(' ')} ` : meantBy(query);
 };
 
 /** What a text says isn't so, each by its next word. */
@@ -343,8 +353,9 @@ export function searcher(guides: Guide[]) {
 		}
 
 		const phrase = spoken(text);
-		// What was typed as it may stand among what a guide is called: in its own words, or two as the one they make.
-		const names = [meantBy(query), ...(two.length ? [spoken(two.join(' '))] : [])];
+		// What was typed as it may stand among what a guide is called: in its own words, without those that only ask, or two
+		// as the one they make.
+		const names = [meantBy(query), askedIn(query), ...(two.length ? [spoken(two.join(' '))] : [])];
 		const denied = deniedIn(query);
 		// Most of what was asked, by worth; or, where no guide has that, what comes closest.
 		const most = Math.max(...guideHas.map(({ worth }) => worth)) >= total * 0.6 ? 0.6 : 0.4;

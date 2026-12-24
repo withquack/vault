@@ -28,22 +28,22 @@ Your Java Edition server's settings are in two places: `server.properties`, for 
 
 </Steps>
 
-QuackPlane sets `server-ip`, `server-port` and the query settings each time your server starts, so changes to those don't stick.
+QuackPlane sets `server-ip`, `server-port` and the query settings each time your server starts, so changes to those don't stick. {/* words: server port, query port */}
 
 <Rows>
 
 | Setting | |
 | --- | --- |
 | `motd` | The line under your server's name in players' server lists. A `§` with a [code](https://minecraft.wiki/w/Formatting_codes) colors what follows, such as `§6` for gold, and `\n` starts a second line. {/* words: message of the day, color codes, colored text */} |
-| `max-players` | How many players can be online at once. {/* words: slots, max players, more players */} |
+| `max-players` | How many players can be online at once. {/* words: slots, max players, more players, how many players can join */} |
 | `difficulty` | `peaceful`, `easy`, `normal` or `hard`. |
 | `gamemode` | The game mode new players start in: `survival`, `creative`, `adventure` or `spectator`. {/* words: survival */} |
 | `force-gamemode` | With `true`, every player is put in that game mode each time they join. |
-| `hardcore` | With `true`, players who die can only watch from then on. It counts for [new worlds](/minecraft/java-edition/new-world/), not for one your server has already. |
+| `hardcore` | With `true`, players who die can only watch from then on. It counts for [new worlds](/minecraft/java-edition/new-world/), not for one your server has already. {/* words: hardcore */} |
 | `view-distance` | The furthest players can see, in chunks of 16 blocks, even if their own render distance is longer. {/* words: render distance */} |
 | `simulation-distance` | How far from players, in chunks, the world keeps moving: crops grow and mobs move. |
 | `player-idle-timeout` | Minutes a player can stand still (AFK) before they're kicked. `0` never kicks. |
-| `allow-flight` | With `true`, players who fly in survival aren't kicked. Mods and plugins that let players fly need it. |
+| `allow-flight` | With `true`, players who fly in survival aren't kicked. Mods and plugins that let players fly need it. {/* words: kicked for flying */} |
 | `spawn-protection` | How far from the world's spawn point players can't build, in blocks. [Operators](/minecraft/java-edition/operators/) can. {/* words: spawn protection, can't build, friends can't build, can't build at spawn, can't break blocks, can't place blocks */} |
 
 </Rows>
@@ -71,15 +71,16 @@ execute in minecraft:the_end run gamerule keep_inventory true
 
 | Rule | | Before 1.21.11 |
 | --- | --- | --- |
-| `keep_inventory` | Players keep their items and experience when they die. | `keepInventory` {/* words: keepinventory, lost items */} |
+| `keep_inventory` | Players keep their items and experience when they die. | `keepInventory` {/* words: keep inventory on, lost items, keep items when you die */} |
 | `mob_griefing` | Mobs change blocks: creepers destroy them when they blow up, endermen pick them up. | `mobGriefing` {/* words: mobgriefing, creepers */} |
-| `tnt_explodes` | TNT explodes. | `tntExplodes` {/* words: TNT */} |
+| `tnt_explodes` | TNT explodes. | `tntExplodes` {/* words: TNT, explosions */} |
 | `fire_spread_radius_around_player` | How far from players, in blocks, fire spreads and burns blocks away. `0` stops it. | `doFireTick`, `false` to stop it |
 | `pvp` | Players can hurt each other. | |
 | `command_blocks_work` | Command blocks run. Only an operator in creative mode can place one. | `commandBlocksEnabled` {/* words: command blocks, enable command blocks, turn on command blocks */} |
 | `players_sleeping_percentage` | How many of the players online, in percent, have to sleep to skip the night. | `playersSleepingPercentage` {/* words: sleep */} |
-| `advance_time` | Day turns into night. To have it always day, set it to `false` and run `time set day`. | `doDaylightCycle` {/* words: dodaylightcycle, daylight cycle */} |
-| `advance_weather` | The weather changes. To stop the rain for good, set it to `false` and run `weather clear`. | `doWeatherCycle` |
+| `advance_time` | Day turns into night. To have it always day, set it to `false` and run `time set day`. | `doDaylightCycle` {/* words: dodaylightcycle, daylight cycle, stop time */} |
+| `advance_weather` | The weather changes. To stop the rain for good, set it to `false` and run `weather clear`. | `doWeatherCycle` {/* words: weather off, disable rain */} |
+| `random_tick_speed` | How fast crops and trees grow. It's `3` to start with. At `30`, they grow ten times as fast, and your server has more to do. | `randomTickSpeed` {/* words: randomtickspeed, tick speed, grow faster */} |
 | `allow_entering_nether_using_portals` | Players can go to the Nether. | `allowEnteringNetherUsingPortals` {/* words: disable nether */} |
 | `locator_bar` | Players see which way the others are, on a bar at the bottom of the screen. | `locatorBar` |
 | `immediate_respawn` | Players respawn without the death screen. | `doImmediateRespawn` |
@@ -90,6 +91,8 @@ execute in minecraft:the_end run gamerule keep_inventory true
 </Rows>
 
 Before Minecraft 1.21.9, PvP, command blocks and the Nether weren't game rules: they were set with `pvp`, `enable-command-block` and `allow-nether` in `server.properties`.
+
+To close the End on a Paper server, stop it, set `enable-end` to `false` in `config/paper-global.yml`, and start it again. Its portals then do nothing, and what's been built there waits until you open it again. Up to Minecraft 26.3, it's `allow-end` in `bukkit.yml`. {/* words: disable the end, end off */}
 
 ## Setting the spawn point
 New players, and players who die with no bed to come back to, appear within 10 blocks of the world's spawn point. To change it, run `setworldspawn` on your server's **Console** page with the coordinates of the new spot. Press F3 in-game to see where you're standing, after `XYZ`. {/* words: set spawn */}

@@ -57,7 +57,7 @@ QuackPlane writes these into `server.properties` each time your server starts, s
 If your server lags, lower `view-distance` first. It starts at `32`.
 
 ## Changing game rules
-Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an operator puts a `/` in front, and needs cheats on to change `keepinventory`, `mobgriefing`, `dodaylightcycle`, `doweathercycle` or `doinsomnia`. {/* words: gamerule */}
+Game rules are kept with the world and take effect at once. Run `gamerule` on your server's **Console** page with a rule and a value. In-game, an operator puts a `/` in front, and needs cheats on to change `keepinventory`, `mobgriefing`, `randomtickspeed`, `dodaylightcycle`, `doweathercycle` or `doinsomnia`. {/* words: gamerule */}
 
 ```
 gamerule keepinventory true
@@ -67,13 +67,15 @@ gamerule keepinventory true
 
 | Rule | |
 | --- | --- |
-| `keepinventory` | Players keep their items and experience when they die. {/* words: keep inventory, lost items */} |
+| `keepinventory` | Players keep their items and experience when they die. {/* words: keep inventory on, lost items */} |
 | `mobgriefing` | Mobs change blocks: creepers blow holes, endermen pick blocks up. {/* words: mob griefing */} |
 | `showcoordinates` | Players see their coordinates on their screen. |
+| `showdaysplayed` | Players see how many days have passed in the world on their screen. {/* words: show days played, day counter */} |
 | `pvp` | Players can hurt each other. |
 | `playerssleepingpercentage` | How many of the players online, in percent, have to sleep to skip the night. {/* words: sleep */} |
-| `dodaylightcycle` | Day turns into night. {/* words: daylight cycle */} |
-| `doweathercycle` | The weather changes. {/* words: weather cycle */} |
+| `dodaylightcycle` | Day turns into night. To have it always day, set it to `false` and run `time set day`. {/* words: daylight cycle, stop time */} |
+| `doweathercycle` | The weather changes. To stop the rain for good, set it to `false` and run `weather clear`. {/* words: weather cycle, weather off, disable rain */} |
+| `randomtickspeed` | How fast crops and trees grow. It's `1` to start with. At `10`, they grow ten times as fast, and your server has more to do. {/* words: random tick speed, grow faster */} |
 | `dofiretick` | Fire spreads and burns blocks away. |
 | `doimmediaterespawn` | Players respawn without the death screen. |
 | `spawnradius` | How far from the spawn point, in blocks, players can appear. |

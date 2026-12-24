@@ -10,7 +10,7 @@ import Rows from '../../../../theme/Rows.astro';
 
 Each of these plugins does one thing well, and they get along with each other. To add one, search for its name on QuackPlane's **Plugins** page, select **Add** in its row, then **Restart now**. A change to its settings takes a restart too.
 
-[Homes and warps](/minecraft/java-edition/homes/), [claimed land](/minecraft/java-edition/griefing/#letting-players-claim-their-land), [ranks](/minecraft/java-edition/ranks/), [money and shops](/minecraft/java-edition/economy/), [more worlds](/minecraft/java-edition/more-worlds/), [a live map](/minecraft/java-edition/live-map/) and [chat shared with Discord](/minecraft/java-edition/discord/) have guides of their own.
+[Homes and warps](/minecraft/java-edition/homes/), [claimed land](/minecraft/java-edition/griefing/#letting-players-claim-their-land), [ranks](/minecraft/java-edition/ranks/), [money and shops](/minecraft/java-edition/economy/), [more worlds](/minecraft/java-edition/more-worlds/), [Skyblock](/minecraft/java-edition/skyblock/), [a live map](/minecraft/java-edition/live-map/) and [chat shared with Discord](/minecraft/java-edition/discord/) have guides of their own.
 
 :::note
 Take one plugin for each job. Of two that have the same command, only one answers: EssentialsX, for one, has homes, kits and money too.
@@ -32,6 +32,9 @@ Take one plugin for each job. Of two that have the same command, only one answer
 | ChestSort | A double-click on an empty slot in a chest sorts what's in it. For that, [allow](/minecraft/java-edition/ranks/#making-a-rank) everyone `chestsort.use`. {/* words: sort chests, inventory sorting */} |
 | Invisible Item Frames | Eight item frames around a phantom membrane make eight that vanish once something is in them. {/* words: invisible frames */} |
 | Jodek's Mob Heads | Mobs drop their heads now and then. {/* words: mob heads */} |
+| Mineable Spawner | A pickaxe takes a mob spawner along, with a spawn egg for the mob it had. {/* words: silk touch, pick up spawners */} |
+| LifeStealZ | Players start with ten hearts. Whoever kills another takes one of theirs, and dying any other way costs one too. Whoever has none left is kept out until you run `revive <player>` on the **Console** page. {/* words: lifesteal, life steal */} |
+| Manhunt | Hunters chase a player who tries to beat the game. As an [operator](/minecraft/java-edition/operators/), pick them with `/manhunt speedrunner add <player>` and `/manhunt hunter add <player>`, then run `/manhunt start`. A hunter's `/compass` points to that player. {/* words: man hunt, speedrun, minigame */} |
 
 </Rows>
 
@@ -42,7 +45,7 @@ To set these up in the game, you need to be an [operator](/minecraft/java-editio
 
 | Plugin | |
 | --- | --- |
-| WorldEdit | Builds big things with commands. `//wand` gives you an axe: left-click one corner with it and right-click the opposite one. Then `//set stone` fills everything between, and `//undo` takes it back. {/* words: world edit, we, build faster, fill blocks */} |
+| WorldEdit | Builds big things with commands. `//wand` gives you an axe: left-click one corner with it and right-click the opposite one. Then `//set stone` fills everything between, and `//undo` takes it back. It also puts in [builds you've downloaded](/minecraft/java-edition/schematics/). {/* words: world edit, we, build faster, fill blocks */} |
 | FancyHolograms | Text that floats in the air. `/hologram create text welcome` puts some where you stand, and `/hologram edit welcome setLine 1 Welcome!` writes on it. {/* words: hologram, floating text, hovering text, DecentHolograms */} |
 | FancyNpcs | Characters that do something when clicked. `/npc create guide` puts one where you stand, `/npc skin guide <player>` gives it that player's skin, and `/npc action guide any_click add player_command shop` runs `/shop` for whoever clicks it. {/* words: NPC, Citizens, characters */} |
 | PlayerKits 2 | `/kit create starter` makes a kit of all you're carrying, which players take with `/kit`, once an hour. For new players to start with it, set `first_join_kit` to `starter` in `plugins/PlayerKits2/config.yml`. {/* words: kits, starter kit, starter items, first join */} |
@@ -58,6 +61,24 @@ To set these up in the game, you need to be an [operator](/minecraft/java-editio
 | Plugin | |
 | --- | --- |
 | Simple Voice Chat | Players who have the mod of the same name in their own game hear each other within 48 blocks. Your server needs [its port](/minecraft/java-edition/plugins/#opening-a-port-for-a-plugin), `24454`, open. {/* words: proximity chat, talk in game */} |
-| EssentialsX | With `/mute <player> 10m`, an operator keeps a player from chatting for ten minutes, and with `/tempban <player> 3d`, from joining for three days. {/* words: mute, unmute, silence, temporary ban, tempban, temp ban */} |
+| InventoryRollbackPlus | Gives a player back what they lost, as it saves what they carried at each of their last 50 deaths. While they're online, run `/ir restore <player>` as an operator, select **Deaths**, then the one you want, then **OVERWRITE Inventory from Backup**. {/* words: restore inventory, inventory rollback, lost items, give items back */} |
 
 </Rows>
+
+## Keeping order with EssentialsX
+EssentialsX gives [operators](/minecraft/java-edition/operators/) these commands, among many more.
+
+<Rows>
+
+| Command | |
+| --- | --- |
+| `/mute <player> 10m` | Keeps a player from chatting for ten minutes. {/* words: unmute, silence */} |
+| `/tempban <player> 3d` | Keeps a player from joining for three days. {/* words: temporary ban, temp ban */} |
+| `/vanish` | Hides you from everyone else, until you run it again. {/* words: invisible, spectate players */} |
+| `/invsee <player>` | Shows what a player carries. {/* words: see inventory, see someone's inventory, open a player's inventory */} |
+| `/nick <player> <name>` | Gives a player another name in chat. `/nick <player> off` takes it away. {/* words: nickname, nicknames, change name */} |
+| `/playtime <player>` | Shows how long a player has been on your server in all. {/* words: hours played, time played */} |
+
+</Rows>
+
+To greet everyone who joins, set `custom-join-message` to `"&6Welcome, {PLAYER}!"` in `plugins/Essentials/config.yml`, and restart your server. That stands in chat in place of "Goose joined the game", in gold. {/* words: welcome message, join message, leave message, greeting, message when players join, change join message */}
