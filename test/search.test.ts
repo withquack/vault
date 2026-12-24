@@ -370,7 +370,7 @@ const among: Record<string, string[]> = {
 		'more players', 'game mode', 'coordinates', 'phantoms', 'view distance',
 	],
 	'minecraft/bedrock-edition/settings or minecraft/bedrock-edition/operators': ['stop rain'],
-	'minecraft/bedrock-edition/settings#changing-game-rules': ['daylight cycle', 'always day', 'random tick speed', 'show days played', 'turn on coordinates'],
+	'minecraft/bedrock-edition/settings#changing-game-rules': ['daylight cycle', 'always day', 'random tick speed', 'show days played', 'turn on coordinates', 'stop mobs from spawning', 'no monsters'],
 	'minecraft/bedrock-edition/settings#changing-serverproperties': [
 		'player limit', 'slots', 'increase simulation distance',
 		'vibrant visuals', 'shaders',
