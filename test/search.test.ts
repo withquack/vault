@@ -428,7 +428,12 @@ const among: Record<string, string[]> = {
 		'fps drops', 'frame skip', 'performance',
 	],
 	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9', 'download mods', 'plugins'],
-	'terraria/mods#updating-and-removing-mods': ['uninstall mod', 'update tmodloader', 'tmodloader version'],
+	'terraria/mods#updating-and-removing-mods': ['uninstall mod', 'update mod'],
+	'terraria/mods#updating-tmodloader': ['update tmodloader', 'tmodloader version'],
+	'terraria/mods#when-a-mod-doesnt-load': [
+		'mod not working', 'broken mod', 'Missing mod: SerousCommonLib required by MagicStorage',
+		'An error occurred while loading CalamityMod v2.0', 'Error in reading custom world data for CalamityMod',
+	],
 	'terraria/mods#changing-a-mods-settings': ['mod config', 'mod settings', "Can't save because changes would require a reload", 'server rejected changes'],
 	'terraria/updating': ['update server', 'auto update'],
 	'terraria/updating#staying-on-one-version': ['downgrade', 'turn off auto update', 'rollback'],

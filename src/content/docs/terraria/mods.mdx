@@ -7,11 +7,12 @@ sidebar:
   order: 2
 ---
 import { FileTree, Steps } from '@astrojs/starlight/components';
+import Rows from '../../../theme/Rows.astro';
 
 Your Terraria server can run tModLoader, which loads mods from the Steam Workshop. Every player needs [tModLoader](https://store.steampowered.com/app/1281930/tModLoader/) too, which is free on Steam for anyone who has Terraria there. Phones and consoles can't join while it's on.
 
 ## Turning tModLoader on
-On QuackPlane's **Settings** page, under **Game settings**, check **Mods**, and select **Save**, then **Restart now**. {/* words: install tModLoader */}
+On QuackPlane's **Settings** page, under **Game settings**, check **Mods**, and select **Save**, then **Restart now**. {/* words: tModLoader, tModLoader server, install tModLoader, set up tModLoader */}
 
 tModLoader runs an older Terraria, 1.4.4.9, and can't open a newer one's worlds, so it plays worlds of its own. Your other worlds stay as they are, and you play them again by unchecking **Mods**.
 
@@ -41,8 +42,6 @@ tModLoader runs an older Terraria, 1.4.4.9, and can't open a newer one's worlds,
 
 A friend who joins without one of the mods is offered it by your server. They join as in [Inviting Friends](/terraria/inviting/), but through **Join via IP**, as tModLoader has Terraria's older menu.
 
-If a mod is missing from your server, its console says why as it starts, such as `Missing mod: SerousCommonLib required by MagicStorage`. Upload the one it needs, and restart your server. {/* words: broken mod */}
-
 ## Changing a mod's settings
 While you play on your server, open **Settings**, then **Mod Configuration**, and choose the mod. What you change in a **Server Side Config** and save with **Save Config** counts for everyone at once, and your server keeps it. {/* words: mod config, mod configuration, mod settings, configure mods, ModConfigs, accept changes, rejected changes */}
 
@@ -68,4 +67,19 @@ To update a mod, upload its new `.tmod` file in place of the old one. To remove 
 
 Removing a mod loses nothing in your world. Its blocks and items wait there as placeholders, such as **Unloaded Item**, and turn back into what they were if you add the mod again.
 
-For the newest tModLoader, select **Set up again** on the **Settings** page, under **Software**, then **Back up and set up again**. {/* words: update tModLoader, tModLoader version */}
+## Updating tModLoader
+Steam updates your players' tModLoader about once a month, and your server lets in only its own version. When it turns them away with "You are not using the same version as this server.", select **Set up again** on the **Settings** page, under **Software**, then **Back up and set up again**. Your world and mods stay as they are. {/* words: update tModLoader */}
+
+## When a mod doesn't load
+Your server runs without it, and its **Console** page says why as it starts. What the mod made waits in your world until it loads again. {/* words: broken mod, mod not working, mods not working */}
+
+<Rows>
+
+| The console says | |
+| --- | --- |
+| Missing mod: SerousCommonLib required by MagicStorage | Upload the mod it needs, and restart your server. |
+| GeeseMzing requires HonkLib version 2.0 or greater but version 1.0 is installed | Upload the newest version of the mod it needs, and restart your server. |
+| An error occurred while loading GeeseMzing | The mod doesn't fit your server's tModLoader, or another mod. Update the mod and [tModLoader](#updating-tmodloader), or remove the mod. {/* words: automatically disabled, Method not found */} |
+| Error in reading custom world data for GeeseMzing | The mod fails on your world, and keeps your server from starting. Upload its newest version, or remove it. |
+
+</Rows>
