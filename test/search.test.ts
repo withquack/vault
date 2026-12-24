@@ -287,6 +287,7 @@ const among: Record<string, string[]> = {
 		'whitelist', 'whitlist', 'white list', 'white-list', 'whitelist off', 'private server', 'online mode',
 		'kick someone', 'ban someone', 'ban player', 'unban', 'password', 'server password', 'only friends',
 		'kick a player',
+		'minecraft java server password',
 	],
 	'minecraft/java-edition/whitelist#letting-players-in': ['offline mode', 'cracked players', 'how to turn off whitelist'],
 	'minecraft/java-edition/whitelist#keeping-one-player-out': ['ban'],
@@ -467,7 +468,7 @@ const among: Record<string, string[]> = {
 	'hytale/worlds#moving-from-another-host': ['another host', 'migrate server', 'move my server'],
 	'hytale/worlds#downloading-your-servers-world': ['download world'],
 	'valheim/admins or valheim/whitelist': ['steam id'],
-	'valheim/admins#using-cheats': ['devcommands', 'cheats', 'spawn items', 'god mode', 'fly', 'achievements'],
+	'valheim/admins#using-cheats': ['devcommands', 'cheats', 'spawn items', 'god mode', 'fly', 'achievements', 'debugmode'],
 	'valheim/admins#using-the-commands': ['force save'],
 	'valheim/inviting': [
 		'password', 'crossplay', 'cross play', 'cross-play', 'ps5', 'public server', 'server list', "can't connect",
