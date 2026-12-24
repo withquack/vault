@@ -84,16 +84,17 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/griefing': [
 		'grief', 'griefer', 'griefing', 'anti grief', 'protect my house', 'fabric grief protection', 'griefprevention',
-		'coreprotect',
+		'coreprotect', 'someone griefed my server',
 	],
 	'minecraft/java-edition/griefing#letting-players-claim-their-land': [
 		'claim land', 'protect chest', 'lock chest', 'golden shovel',
 	],
 	'minecraft/java-edition/griefing#protecting-the-spawn': ['protect spawn', 'worldguard'],
-	'minecraft/java-edition/griefing#undoing-what-a-griefer-did': [
-		'rollback', 'undo griefing', 'someone griefed my server', 'someone destroyed my house',
-		'who stole from my chest',
+	'minecraft/java-edition/griefing#putting-one-place-back': [
+		'someone destroyed my house', 'my house burned down', 'creeper blew up my house', 'restore part of a world',
+		'restore a chunk', 'corrupted chunk', 'put one place back', 'my dog died',
 	],
+	'minecraft/java-edition/griefing#undoing-what-one-player-did': ['rollback', 'undo griefing', 'who stole from my chest'],
 	'minecraft/java-edition/griefing#protecting-builds-on-a-fabric-server': ['flan', 'ledger'],
 	'minecraft/java-edition/economy': ['money', 'shop', 'sell', 'coins'],
 	'minecraft/java-edition/economy#adding-money-and-a-shop': [
