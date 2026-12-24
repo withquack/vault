@@ -141,13 +141,11 @@ const [head = [], ...rows] = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].ma
 	}
 
 	/*
-	 * A name in code is one piece, at Plex Mono's own weight: there is no
-	 * semibold Mono, and one made up by the browser smears. Code keeps to
-	 * its line.
+	 * A name in code is at Plex Mono's own weight: there is no semibold
+	 * Mono, and one made up by the browser smears.
 	 */
 	.first :global(code) {
 		font-weight: 400;
-		white-space: nowrap;
 	}
 
 	.rows :global(code) {

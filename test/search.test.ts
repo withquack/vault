@@ -99,6 +99,13 @@ const among: Record<string, string[]> = {
 		'player shops', 'chest shop', 'quickshop', 'let players open shops',
 	],
 	'minecraft/java-edition/economy#adding-an-auction-house': ['auction house', '/ah'],
+	'minecraft/java-edition/discord': ['discord', 'discordsrv', 'link discord', 'link chat to discord', 'connect discord', 'connect discord to server', 'discord integration', 'discord chat'],
+	'minecraft/java-edition/discord#making-the-bot': ['discord bot', 'make a discord bot'],
+	'minecraft/java-edition/discord#connecting-your-server': ['copy channel id', 'discord channel id'],
+	'minecraft/java-edition/discord#choosing-what-else-goes-to-discord': ['join messages', 'death messages', 'turn off join messages on discord'],
+	'minecraft/java-edition/discord#running-commands-from-discord': ['run commands from discord', 'console commands discord'],
+	'minecraft/java-edition/discord#letting-in-only-members-of-your-discord-server': ['discord whitelist', 'only discord members can join', 'link account', 'verify with discord'],
+	'minecraft/java-edition/discord#when-discord-and-the-game-dont-hear-each-other': ['discord messages not showing in game', 'discord bot not working', 'DiscordSRV is disabled: your bot token is invalid.', 'missing intents'],
 	'minecraft/java-edition/live-map': [
 		'bluemap', 'blue map', 'dynmap', 'live map', 'web map', 'world map', 'map of my server', 'map plugin',
 	],
@@ -449,6 +456,8 @@ const anywhere: Record<string, string[]> = {
 	'minecraft/java-edition/choosing-plugins': ['best plugins', 'npc', 'scoreboard', 'graves', 'mute', 'worldedit'],
 	'minecraft/java-edition/economy': ['shop', 'economy', 'player shops', 'auction house'],
 	'minecraft/java-edition/homes': ['sethome', 'let players teleport', 'essentials'],
+	'minecraft/java-edition/discord': ['discord', 'link discord', 'discordsrv'],
+	'minecraft/java-edition/discord#making-the-bot': ['discord bot'],
 	'minecraft/java-edition/live-map': ['bluemap', 'live map', 'world map'],
 	'minecraft/java-edition/more-worlds': ['multiverse', 'multiple worlds', 'lobby', 'creative world'],
 	'minecraft/java-edition/ranks': ['ranks', 'luckperms', 'vip'],
@@ -522,7 +531,7 @@ const anywhere: Record<string, string[]> = {
 	'valheim/mods': ['bepinex', 'thunderstore', 'thunder store', 'valheim plus'],
 	'valheim/new-world': ['valheim seed', 'valheim new world'],
 	'quackplane/api': [
-		'api', 'api key', 'api token', 'bearer', 'curl', 'discord bot', 'python script', 'restart command api', 'rcon',
+		'api', 'api key', 'api token', 'bearer', 'curl', 'python script', 'restart command api', 'rcon',
 	],
 };
 

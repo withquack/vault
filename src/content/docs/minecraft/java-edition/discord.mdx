@@ -1,0 +1,121 @@
+---
+title: Sharing Chat with Discord
+description: Share your Minecraft server's chat with a channel on your Discord server through DiscordSRV, choose what else goes there, run commands from Discord, or let in only its members.
+summary: Let players and friends on Discord answer each other
+words: DiscordSRV, Discord integration, Discord bridge, chat bridge
+sidebar:
+  order: 6.9
+---
+import { Steps } from '@astrojs/starlight/components';
+import Rows from '../../../../theme/Rows.astro';
+
+With DiscordSRV, a plugin for Paper, what players say in the game shows up in a channel on your Discord server, and what's said there shows up in the game. It speaks through a bot of your own, which costs nothing. {/* words: link Discord, connect Discord */}
+
+## Making the bot
+<Steps>
+
+1. In Discord's [Developer Portal](https://discord.com/developers/applications), select **New Application**, name your bot, and select **Create**. {/* words: Discord bot, make a bot, create a bot */}
+
+2. On its **Bot** page, turn on **Server Members Intent** and **Message Content Intent**, and save the changes.
+
+3. Select **Reset Token** there, and copy the token. Discord shows it only this once, and your server needs it in a moment. {/* words: bot token */}
+
+4. On its **OAuth2** page, under **OAuth2 URL Generator**, tick `bot`. Below that, tick **Manage Channels**, **View Channels**, **Send Messages**, **Manage Messages** and **Embed Links**.
+
+5. Open the address under **Generated URL**, choose your Discord server, and select **Authorize**. {/* words: invite the bot */}
+
+</Steps>
+
+:::caution
+Whoever has the token can do what the bot can: read along, and delete messages and channels. If it gets out, select **Reset Token** again, and give your server the new one.
+:::
+
+## Connecting your server
+<Steps>
+
+1. On QuackPlane's **Plugins** page, search for DiscordSRV, select **Add** in its row, then **Restart now**.
+
+2. In Discord, open **User Settings**, then **Advanced**, and turn on **Developer Mode**. Then right-click the channel for the chat, and select **Copy Channel ID**. {/* words: channel ID */}
+
+3. On QuackPlane's **Files** page, open `plugins`, then `DiscordSRV`, then `config.yml`. Put the token in place of `BOTTOKEN`, and the channel's ID in place of the zeros after `"global"`:
+
+   ```yaml
+   BotToken: "BOTTOKEN"
+   Channels: {"global": "000000000000000000"}
+   ```
+
+4. Players who run `/discord` get the invite after `DiscordInviteLink` in the same file, so put one there that never expires. Whoever types `!ip` on Discord gets `yourserveripchange.me`, so change that to your Minecraft server's address.
+
+5. Restart your Minecraft server.
+
+</Steps>
+
+Your bot is online now, and chat goes both ways. The channel's topic says how many are playing, and whoever types `playerlist` in it gets their names.
+
+## Choosing what else goes to Discord
+The channel also hears when players join, leave, die or make an advancement, and when your server starts and stops. To give one of these a channel of its own, add it to `Channels` in `config.yml`, such as `{"global": "…", "deaths": "…"}`. {/* words: join messages, leave messages, death messages */}
+
+<Rows>
+
+| Name | | In `messages.yml` |
+| --- | --- | --- |
+| `join` | Who joins. | `MinecraftPlayerJoinMessage` and `MinecraftPlayerFirstJoinMessage` |
+| `leave` | Who leaves. | `MinecraftPlayerLeaveMessage` |
+| `deaths` | How players die. | `MinecraftPlayerDeathMessage` |
+| `awards` | The advancements they make. | `MinecraftPlayerAchievementMessage` |
+| `status` | That your server has started, or stopped. | |
+
+</Rows>
+
+To keep one out of Discord altogether, open `messages.yml`, beside `config.yml`, and set `Enabled` to `false` under the name it has there. Either takes a restart. {/* words: turn off join messages, turn off death messages */}
+
+## Running commands from Discord
+As DiscordSRV comes, everyone with a role named Owner or Developer on your Discord server can run any command on your Minecraft server, by typing it after `!c` in the channel:
+
+```
+!c whitelist add <player>
+```
+
+To choose the roles yourself, change these lines in `config.yml`, which all begin with `DiscordChatChannelConsoleCommand`. Then restart your server.
+
+<Rows>
+
+| Setting | |
+| --- | --- |
+| `…RolesAllowed` | The roles that can run commands. |
+| `…WhitelistBypassRoles` | Of these, the ones that can run any command. |
+| `…Whitelist` | The commands that the others can run. |
+| `…Enabled` | `false` turns commands from Discord off. |
+
+</Rows>
+
+## Letting in only members of your Discord server
+<Steps>
+
+1. On the **Files** page, open `linking.yml`, beside `config.yml`. Under `Require linked account to play`, set `Enabled` to `true`. {/* words: Discord whitelist, verify */}
+
+2. Below that, change `Bypass names: [Scarsz, Vankka]` to `Bypass names: []`. These two made the plugin, and would get in without being members.
+
+3. Restart your Minecraft server.
+
+</Steps>
+
+Whoever joins is now turned away with a code of four numbers, and asked to give it to your bot on Discord. From then on they get in, for as long as they're a member. Players on your [whitelist](/minecraft/java-edition/whitelist/) get in without it.
+
+:::caution
+If Discord stops taking the bot's token, or you turn off one of its intents, DiscordSRV turns itself off, and anyone gets in. After **Reset Token**, put the new token in `config.yml` and restart your server right away.
+:::
+
+## When Discord and the game don't hear each other
+<Rows>
+
+| The console says | |
+| --- | --- |
+| No bot token has been set in the config<br />An invalid length bot token (…) has been set in the config<br />The bot token is invalid | What `config.yml` has after `BotToken` isn't your bot's token. On the bot's **Bot** page, select **Reset Token**, put the new one there, and restart your server. {/* words: DiscordSRV is disabled: your bot token is invalid */} |
+| … bot is missing one or more of the following intents | On the bot's **Bot** page, turn on **Server Members Intent** and **Message Content Intent**, then restart your server. |
+| The bot is not a part of any Discord servers. | Do the last two steps of [making the bot](#making-the-bot), then restart your server. |
+| Could not send message in channel … because the bot does not have the "…" permission | Only some members can see the channel. In its settings, under **Permissions**, add the bot to them. |
+
+</Rows>
+
+If it says none of these, and the game doesn't hear Discord, **Message Content Intent** is off on the bot's **Bot** page. If Discord doesn't hear the game either, `config.yml` has another channel's ID. {/* words: messages not showing, Discord bot not working */}
