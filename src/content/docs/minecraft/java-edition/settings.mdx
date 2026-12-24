@@ -28,7 +28,7 @@ Your Java Edition server's settings are in two places: `server.properties`, for 
 
 </Steps>
 
-QuackPlane sets `server-ip`, `server-port` and the query settings each time your server starts, so changes to those don't stick. {/* words: server port, query port */}
+QuackPlane sets `server-ip`, `server-port` and the query settings each time your server starts, so changes to those don't stick. {/* words: server port, query port, default port, bind port */}
 
 <Rows>
 
@@ -74,6 +74,8 @@ execute in minecraft:the_end run gamerule keep_inventory true
 | --- | --- | --- |
 | `keep_inventory` | Players keep their items and experience when they die. | `keepInventory` {/* words: keep inventory on, lost items, keep items when you die */} |
 | `mob_griefing` | Mobs change blocks: creepers destroy them when they blow up, endermen pick them up. | `mobGriefing` {/* words: mobgriefing, creepers */} |
+| `spawn_monsters` | Monsters appear in the dark. | `spawnMonsters` {/* words: no monsters, hostile mobs, stop mobs from spawning, disable mob spawning, mobs off */} |
+| `spawn_mobs` | Mobs appear by themselves, animals too. | `doMobSpawning` {/* words: domobspawning, no mobs, no animals */} |
 | `tnt_explodes` | TNT explodes. | `tntExplodes` {/* words: TNT, disable TNT, explosions */} |
 | `fire_spread_radius_around_player` | How far from players, in blocks, fire spreads and burns blocks away. `0` stops it. | `doFireTick`, `false` to stop it |
 | `pvp` | Players can hurt each other. | {/* words: disable pvp, turn off pvp */} |
@@ -91,7 +93,7 @@ execute in minecraft:the_end run gamerule keep_inventory true
 
 </Rows>
 
-Before Minecraft 1.21.9, PvP, command blocks and the Nether weren't game rules: they were set with `pvp`, `enable-command-block` and `allow-nether` in `server.properties`.
+Before Minecraft 1.21.9, monsters, PvP, command blocks and the Nether weren't game rules: they were set with `spawn-monsters`, `pvp`, `enable-command-block` and `allow-nether` in `server.properties`.
 
 To close the End on a Paper server, stop it, set `enable-end` to `false` in `config/paper-global.yml`, and start it again. Its portals then do nothing, and what's been built there waits until you open it again. Up to Minecraft 26.3, it's `allow-end` in `bukkit.yml`. {/* words: disable the end, end off */}
 

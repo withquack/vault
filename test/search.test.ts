@@ -20,6 +20,7 @@ const gameOf = (url: string) => url.replace(/[^/]+\/$/, '');
 const among: Record<string, string[]> = {
 	'minecraft/java-edition/bedrock-friends': [
 		'bedrock friends', 'bedrockfriends', 'cross play', 'mcpe', 'whitelist bedrock player',
+		'allow bedrock players',
 	],
 	'minecraft/java-edition/bedrock-friends#letting-a-friend-in': ['fwhitelist'],
 	'minecraft/java-edition/bedrock-friends#when-your-server-doesnt-know-a-friend': [
@@ -258,10 +259,12 @@ const among: Record<string, string[]> = {
 		'i died and lost my items', 'dont lose items when you die', 'keep my stuff when i die', 'disable tnt', 'stop creepers from destroying blocks',
 		'random tick speed', 'make crops grow faster', 'disable the end',
 		'how to enable keep inventory', 'how to disable nether',
+		'stop mobs from spawning', 'disable mob spawning', 'no monsters', 'doMobSpawning',
 	],
 	'minecraft/java-edition/settings#changing-serverproperties': [
 		'color in motd', 'cant build', 'cant build at spawn', 'slots', 'i cant place blocks', "friends can't build",
 		'hibernate', 'Server empty for 60 seconds, pausing', 'rename server', 'view distance',
+		'default port', 'failed to bind port',
 	],
 	'minecraft/java-edition/settings#having-players-agree-to-your-rules': ['code of conduct', 'server rules', 'rules before joining'],
 	'minecraft/java-edition/settings or minecraft/java-edition/operators': ['gamemode', 'stop rain'],
@@ -332,6 +335,7 @@ const among: Record<string, string[]> = {
 		"[Scripting] [Honking Geese] TypeError: cannot read property 'honk' of undefined at <anonymous> (main.js:2:36)",
 		"[Watchdog] Unhandled critical exception of type 'Hang' in behavior pack 'Honking Geese'",
 		"[Watchdog] Out of memory exception in 'Honking Geese'",
+		'server keeps crashing', 'server crash',
 	],
 	'minecraft/bedrock-edition/allowlist': ['allow list', 'whitelist', 'ban', 'password', 'let only friends join'],
 	'minecraft/bedrock-edition/allowlist#turning-the-allowlist-on-or-off': [
@@ -522,6 +526,7 @@ const anywhere: Record<string, string[]> = {
 		'connection timed out', 'outdated client', 'unknown host', 'invalid session', 'you are not white-listed',
 		'Connection refused: no further information', 'Failed to verify username!', 'The server is full!',
 		'You are banned from this server',
+		'how to host a minecraft server',
 	],
 	'minecraft/java-edition/inviting#when-minecraft-wont-let-them-in': [
 		'my friends cannot join', 'connection lost', 'disconnected',
