@@ -43,46 +43,24 @@ On the **Worlds** page, select the old world in the list, then **Play this one**
 On the **Worlds** page, select the world in the list, then **Delete**, then **Delete it**. QuackPlane takes a backup first. The world your server plays can't be deleted, so choose another one to play before you do.
 
 ## Resetting the Nether or the End
-Its ores, fortresses, End cities and dragon come back as they first were, and the Overworld stays as it is. What players built or stored there goes for good, so take a backup first: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
+Its ores, fortresses, End cities and dragon come back as they first were, and the rest of the world stays as it is. What players built or stored there goes.
+
+On the **Worlds** page, select the world in the list. Beside **The Nether** or **The End**, select **Reset**, then **Reset the Nether** or **Reset the End**. QuackPlane takes a backup first, and restarts your server if it's playing that world. Whoever was there joins again at the world's spawn. {/* words: delete nether, new nether, regenerate */}
+
+## Resetting a dimension of a mod or data pack
+The dimension's land comes back as it first was. What players built or stored there goes. {/* words: mining dimension, Twilight Forest, Aether */}
 
 <Steps>
 
-1. Have everyone come back to the Overworld. Whoever leaves the game in the Nether or the End may come back in midair or inside rock.
+1. Have everyone come back to the Overworld. Whoever leaves the game in the dimension may come back in midair or inside rock.
 
-2. Stop your Minecraft server.
+2. On QuackPlane's **Backups** page, select **Back up now**, then **Back up**. Then stop your Minecraft server.
 
-3. On the **Files** page, open the folder of the world your server plays, which is `world` unless you've chosen another, then `dimensions`, then `minecraft`. Delete `the_nether` or `the_end`.
+3. On the **Files** page, open the folder of the world your server plays, which is `world` unless you've chosen another, then `dimensions`, then the folder with the mod's or pack's own name. Delete the dimension's folder there. On Paper before Minecraft 26.1, it's beside `world` instead, and named after both, as in `world_aether_the_aether`.
 
 4. Start your Minecraft server.
 
 </Steps>
-
-The [border](/minecraft/java-edition/settings/#setting-a-world-border) you set there starts over too. On a Paper server, so do its [game rules](/minecraft/java-edition/settings/#changing-game-rules).
-
-A dimension that a mod or data pack adds starts over the same way. It's in `dimensions` too, in a folder with the mod's or pack's own name.
-
-Before Minecraft 26.1, the folders have other names.
-
-<Rows>
-
-| | |
-| --- | --- |
-| Paper | `world_nether` and `world_the_end`, beside `world`. |
-| Fabric, NeoForge and Forge | `DIM-1` for the Nether and `DIM1` for the End, in `world`. |
-
-</Rows>
-
-On Fabric, NeoForge and Forge before 26.1, an End whose dragon was killed comes back without a dragon, and without the portal home. So keep its main island:
-
-<Steps>
-
-1. Before you delete `DIM1`, open `region` in it, and download `r.0.0.mca`, `r.0.-1.mca`, `r.-1.0.mca` and `r.-1.-1.mca`.
-
-2. Once it's deleted, make a new folder `DIM1`, with a folder `region` in it, and upload the four files there.
-
-</Steps>
-
-Four end crystals on the exit portal, one on each side, then bring the dragon back.
 
 ## Resetting unused land
 A world keeps all the land players have ever come near, so it gets bigger and bigger. To make it smaller, take away the land where nobody has stayed, and your server gets its storage back. When someone goes there again, that land is made anew, with everything your server's Minecraft version has. {/* words: prune, trim, unused chunks, reset chunks, MCA Selector */}

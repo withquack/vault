@@ -1,0 +1,26 @@
+---
+title: Fixing a Laggy Server
+description: When creatures jump about, hits land late or doors take a while to open on your Valheim server, let the player with the fastest computer take over.
+summary: Stop creatures from jumping about, and doors from opening late
+words: lag, lagging, lag spikes, desync, delay, rubberbanding, slow, stutter, freezing, performance, optimize, mobs teleport, monsters jump around, slow doors, slow chests
+sidebar:
+  order: 7
+---
+import Rows from '../../../theme/Rows.astro';
+
+In Valheim, your server leaves most of the work to the players. Whoever comes to a place first moves its creatures for everyone there, on their own computer, until they leave. If that computer or its connection is slow, creatures jump about, hits land late, and doors and chests take a while to open, for all the others.
+
+## When everyone at a place lags
+Let the player with the fastest computer and connection stay there, and have everyone else go 200 meters away, such as through a portal. Within two seconds, that player's computer takes over, and keeps the place when the others come back. Next time, let that player go there first.
+
+## When only one player lags
+On a computer, they press F2 in Valheim. It shows their frames per second, and their ping: how long your server's answers take. {/* words: fps, ping */}
+
+<Rows>
+
+| F2 shows | |
+| --- | --- |
+| Under 30 frames per second | Their computer can't draw the game fast enough. In Valheim's settings, under **Graphics**, they lower **Draw distance**, or the **Graphics preset**. If it's only so at your base, too much stands there: build the next one 200 meters away or more, as their computer draws all that's nearer. {/* words: low fps, fps drops, base lag, big base, too many pieces, view distance, render distance, simulation distance */} |
+| A ping over 100 ms | Their connection is slow or unsteady. A cable instead of Wi-Fi often helps. {/* words: high ping */} |
+
+</Rows>

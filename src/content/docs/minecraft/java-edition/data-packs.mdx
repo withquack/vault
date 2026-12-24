@@ -12,17 +12,17 @@ import Rows from '../../../../theme/Rows.astro';
 A data pack changes how a world plays, such as its recipes, its mobs or the land itself. Every Java Edition server on Minecraft 1.13 or newer takes them, with or without plugins or mods, and players don't have to install anything.
 
 :::caution
-Choose a pack's file for exactly the Minecraft version your server runs. One for another version can keep your server from starting. Before Minecraft 26.1, a pack that makes land, such as Terralith, [can't be taken off its world again](#removing-a-data-pack).
+Before Minecraft 26.1, a pack that makes land, such as Terralith, [can't be taken off its world again](#removing-a-data-pack).
 :::
 
 ## Installing a data pack
 <Steps>
 
-1. Download a pack from [Modrinth](https://modrinth.com/datapacks) or [Vanilla Tweaks](https://vanillatweaks.net/picker/datapacks/). On Modrinth, its files are under **Versions**: take the one with **Data Pack** as its platform.
+1. Download a pack for exactly the Minecraft version your server runs, from [Modrinth](https://modrinth.com/datapacks) or [Vanilla Tweaks](https://vanillatweaks.net/picker/datapacks/). On Modrinth, its files are under **Versions**: take one with **Data Pack** as its platform.
 
 2. Leave the `.zip` file as it is, unless its name ends in `UNZIP_ME`, as Vanilla Tweaks has it. Unzip that one: it holds a `.zip` file for each pack you picked.
 
-3. On QuackPlane's **Files** page, open the folder of the world your server plays, which is `world` unless you've chosen another, then `datapacks`. Upload the pack's `.zip` file there. When updating a pack, delete its old file first.
+3. On QuackPlane's **Files** page, open the folder of the world your server plays, which is `world` unless you've chosen another, then `datapacks`. Upload the pack's `.zip` file there. When updating a pack, delete its old file first. {/* words: datapacks folder, where do datapacks go */}
 
 4. Restart your Minecraft server.
 
@@ -51,15 +51,12 @@ If the pack makes land, leave it in any world played with it before Minecraft 26
 Delete the pack's `.zip` file from `datapacks`, and restart your server.
 
 ## When a pack doesn't load
-If a pack keeps your server from starting, the end of its log on the **Console** page says which, with a button that opens the pack's folder.
-
 <Rows>
 
 | The console says | |
 | --- | --- |
-| Overworld settings missing<br />No key preset in MapLike…<br />Failed to get element ResourceKey[minecraft:… | The pack or mod that made your world's land is gone. A line above it says which. Upload the pack's file for your server's Minecraft version to `datapacks` again, or [add the mod](/minecraft/java-edition/mods/#adding-a-mod) again, then start your server. |
+| Failed to load datapacks, can't proceed with server load<br />Overworld settings missing<br />No key preset in MapLike[…<br />Failed to get element ResourceKey[minecraft:… | A pack doesn't work on your server, or the pack or mod that made your world's land is gone. The last line of the log says which, and the button under it leads to where you put it right. If there's no button, [look for another cause](/minecraft/java-edition/crashes/#when-quackplane-cant-tell-why). |
 | Missing data pack … | This pack or mod was in your world, and is gone. If your server starts without it, it says so only once. |
-| Failed to load datapacks, can't proceed with server load | The red lines above it say why. If they name a pack's file, it isn't for your server's Minecraft version: put the one that is in its place, or delete it from `datapacks`, then start your server. If they don't, [something else is wrong](/minecraft/java-edition/crashes/). |
 | Recoverable errors when loading section … | The pack or mod that this land was made with is gone. Each piece of land says so once, as its biomes turn into plains. The blocks and items of a mod are lost there. |
 | Missing metadata in pack file/… | The file isn't a pack itself, but holds one in a folder, or several. Unzip it, and upload what's in it. |
 

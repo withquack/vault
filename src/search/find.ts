@@ -41,7 +41,7 @@ export interface Found {
 
 /** Words that say how something is asked, not what: "won't start" and "doesn't start" are one thing. */
 const asked = new Set(
-	'a able after also am an and anybody anyone anything are as at be been best between but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need needs no not of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial us use used uses using very want was way ways we what whats when where which who why will with wont would you your'.split(
+	'a able after also am an and anybody anyone anything are as at be been best between but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need needs no not now of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial us use used uses using very want was way ways we what whats when where which who why will with wont would you your'.split(
 		' '
 	)
 );
@@ -85,6 +85,7 @@ const forms = new Map(
 		loses: 'lost',
 		losing: 'lost',
 		sent: 'send',
+		slowly: 'slow',
 		stole: 'steal',
 		stolen: 'steal',
 		taken: 'take',

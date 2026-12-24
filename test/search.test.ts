@@ -72,14 +72,13 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/java-edition/data-packs#starting-a-new-world-with-a-pack': ['terralith'],
 	'minecraft/java-edition/data-packs#removing-a-data-pack': ['remove data pack', 'uninstall datapack'],
+	'minecraft/java-edition/data-packs#installing-a-data-pack': ['where do datapacks go'],
 	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load': [
 		'Failed to load datapacks', 'Missing metadata in pack file/x.zip', '[12:36:33] [main/WARN]: Missing data pack file/graves.zip', 'Missing data pack mod:terralith',
 		'Failed to get element ResourceKey[minecraft:worldgen/biome / a:b]; Failed to get element ResourceKey[minecraft:dimension_type / a:b]',
-		'Recoverable errors when loading section [-127, -4, -201]: (Unknown registry key in ResourceKey[minecraft:root / minecraft:worldgen/biome]: a:b -> using default)',
-	],
-	'minecraft/java-edition/data-packs#when-a-pack-doesnt-load or minecraft/java-edition/crashes#when-quackplane-cant-tell-why': [
 		'java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Overworld settings missing',
 		'WorldGenSettings: Failed to get element ResourceKey[minecraft:worldgen/noise_settings / a:b]; No key preset in MapLike[{biomes:[{biome:"a:b"',
+		'Recoverable errors when loading section [-127, -4, -201]: (Unknown registry key in ResourceKey[minecraft:root / minecraft:worldgen/biome]: a:b -> using default)',
 	],
 	'minecraft/java-edition/griefing': [
 		'grief', 'griefer', 'griefing', 'anti grief', 'protect my house', 'fabric grief protection', 'griefprevention',
@@ -146,7 +145,7 @@ const among: Record<string, string[]> = {
 		'cpu', 'spark', 'optimize server', 'mods for performance', 'my server is very laggy', 'server froze',
 		'server is frozen',
 	],
-	'minecraft/java-edition/lag#when-only-one-player-lags': ['high ping', 'fps'],
+	'minecraft/java-edition/lag#when-only-one-player-lags': ['high ping', 'fps', 'fps drops'],
 	'minecraft/java-edition/lag#checking-your-server': [
 		'tick time', "Can't keep up! Is the server overloaded? Running 6903ms or 138 ticks behind",
 		"The server can't keep up, so the game goes at 78% of its speed.",
@@ -181,6 +180,7 @@ const among: Record<string, string[]> = {
 		'my house is gone',
 	],
 	'minecraft/java-edition/new-world#making-a-new-world': ['find seed', 'where do i find the seed', 'super flat'],
+	'minecraft/java-edition/new-world#resetting-a-dimension-of-a-mod-or-data-pack': ['reset mining dimension', 'reset twilight forest', 'reset a dimension'],
 	'minecraft/java-edition/new-world#resetting-the-nether-or-the-end': [
 		'reset nether', 'reset the end', 'delete nether', 'ender dragon', 'respawn the dragon', 'new end cities',
 	],
@@ -370,6 +370,10 @@ const among: Record<string, string[]> = {
 	'terraria/inviting#setting-a-password': ['change password'],
 	'terraria/inviting#keeping-someone-out': ['unban'],
 	'terraria/inviting#when-terraria-wont-let-them-in': ['slots', "can't connect", 'lost connection', 'Automatic port forwarding failed for this crossplay session.', 'upnp'],
+	'terraria/lag': [
+		'lag', 'server is laggy', 'lag spikes', 'rubberbanding', 'desync', 'enemies skipping', 'slow motion', 'high ping', 'low fps',
+		'fps drops', 'frame skip', 'performance',
+	],
 	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9', 'download mods'],
 	'terraria/mods#updating-and-removing-mods': ['uninstall mod', 'update tmodloader', 'tmodloader version'],
 	'terraria/mods#changing-a-mods-settings': ['mod config', 'mod settings', "Can't save because changes would require a reload"],
@@ -399,7 +403,7 @@ const among: Record<string, string[]> = {
 	'hytale/operators#giving-a-player-some-of-the-commands': ['ranks', 'permissions', 'moderator'],
 	'hytale/settings': ['pvp', 'laggy', 'fall damage', 'set spawn'],
 	'hytale/settings#changing-fall-damage-and-the-length-of-a-day': ['longer days'],
-	'hytale/settings#changing-the-servers-settings': ['view distance', 'slots'],
+	'hytale/settings#changing-the-servers-settings': ['view distance', 'slots', 'lag spikes', 'performance'],
 	'hytale/settings#turning-off-the-death-penalty': ['keep inventory', 'keep items on death', 'death penalty', 'i died and lost my items'],
 	'hytale/settings#changing-how-the-world-plays': ['always day'],
 	'hytale/updating': ['update', '0.8.3'],
@@ -414,6 +418,10 @@ const among: Record<string, string[]> = {
 	],
 	'valheim/inviting#when-valheim-wont-let-them-in': ['slots', 'player limit', 'max players', 'more than 10 players', 'auto restart'],
 	'valheim/inviting#changing-the-password-and-who-can-join': ['change the name of the server', 'password too short', 'steam only server'],
+	'valheim/lag': [
+		'lag', 'server is laggy', 'lag spikes', 'rubberbanding', 'desync', 'mobs teleport', 'chest opens slowly', 'doors open slowly',
+	],
+	'valheim/lag#when-only-one-player-lags': ['high ping', 'low fps', 'fps drops', 'base lag', 'draw distance', 'simulation distance'],
 	'valheim/modifiers': [
 		'difficulty', 'world modifiers', 'preset', 'hardcore', 'creative mode', 'raids', 'no raids', 'portals',
 		'ore through portals', 'no map', 'death penalty', 'keep items on death', 'more resources', 'free building',
@@ -624,7 +632,7 @@ test('a result shows the sentence about the word that says most, the row that is
 	assert.match(shown('slots', 'java-edition'), /^max-players: /);
 	assert.match(shown('setworldspawn', 'java-edition'), /^To change it, run setworldspawn /);
 	assert.equal(shown('addon not working', 'bedrock-edition'), 'When an add-on doesn’t work');
-	assert.equal(shown('reset nether', 'java-edition'), 'Resetting the Nether or the End');
+	assert.match(shown('reset nether', 'java-edition'), /select Reset, then Reset the Nether or Reset the End/);
 	assert.equal(shown('cant join', 'java-edition'), 'When Minecraft won’t let them in');
 });
 

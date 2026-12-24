@@ -1,0 +1,22 @@
+---
+title: Fixing a Laggy Server
+description: When enemies jump about or the game goes in slow motion on your Terraria server, see with F10 where it comes from, and put it right.
+summary: Stop enemies from jumping about, and the game from going in slow motion
+words: lag, lagging, lag spikes, desync, delay, rubberbanding, slow, stutter, freezing, performance, optimize, monsters teleport
+sidebar:
+  order: 6
+---
+import Rows from '../../../theme/Rows.astro';
+
+A Terraria server has little to do. In our tests, one without mods kept its full speed with eight players and 200 enemies at once. So when a player lags, it's most often their own computer or connection.
+
+On a computer, they press F10 in Terraria to see which. A line at the bottom then shows how fast the game runs for them, in "ups", and how long your server's answers take, in "ms". {/* words: fps, ping */}
+
+<Rows>
+
+| F10 shows | |
+| --- | --- |
+| Under 55 ups | It should be 60. Their computer can't keep up, so the whole game goes slower for them than on your server, and enemies jump. In Terraria's settings, under **Video**, they select **Frame Skip Subtle** until it says **Frame Skip On**: the game then keeps its pace, and leaves out pictures instead. {/* words: slow motion, low fps, fps drops, frame skip */} |
+| Over 100 ms | Their connection is slow or unsteady. A cable instead of Wi-Fi often helps. {/* words: high ping */} |
+
+</Rows>
