@@ -12,7 +12,7 @@ import Rows from '../../../theme/Rows.astro';
 Friends join your Valheim server with its address and its password, from PC, Mac, Xbox, PlayStation 5 or Nintendo Switch 2.
 
 ## Sending your friends the address
-Send them your server's address with `:2456` after it, such as `203.0.113.61:2456`, from the top of its pages in QuackPlane. The password is **Server Password** on the **Settings** page, under **Software**. Then they do this:
+Send them your server's address with `:2456` after it, such as `203.0.113.61:2456`, from the top of its pages in QuackPlane. The password is **Server Password** on the **Settings** page, under **Game settings**. Then they do this: {/* words: port, port 2456, default port, default password */}
 
 <Steps>
 
@@ -24,10 +24,10 @@ Send them your server's address with `:2456` after it, such as `203.0.113.61:245
 
 </Steps>
 
-A join code works in place of the address. Anyone playing on your server sees it in the pause menu. It changes when your server restarts, and sometimes while it runs, but the address never does.
+A join code works in place of the address. Anyone playing on your server sees it in the pause menu. It changes when your server restarts, and sometimes while it runs, but the address never does. {/* words: join code changed, find join code */}
 
 ## Changing the password and who can join
-These are on QuackPlane's **Settings** page, under **Software**. Select **Save**, and restart your server.
+These are on QuackPlane's **Settings** page, under **Game settings**. Select **Save**, and restart your server.
 
 <Rows>
 
@@ -36,25 +36,24 @@ These are on QuackPlane's **Settings** page, under **Software**. Select **Save**
 | **Server Password** | 5 to 20 characters. While **Public Server** is on, it can't be part of the **World Name** on the same page: your server then says `Error bad password` on its console and stops. {/* words: change password, password too short */} |
 | **Server Name** | Your server's name in Valheim's list. {/* words: change name, rename server */} |
 | **Enable Crossplay** | Off, only friends on Steam can join, there's no join code, and your server needs port 2457 too: open it under **Ports**, on the same page. {/* words: Steam only server */} |
-| **Public Server** | Off, your server isn't in Valheim's list. Friends can still join with the address. {/* words: public server, community list, server list */} |
+| **Public Server** | Off, your server isn't in Valheim's list. Friends can still join with the address. {/* words: public server, community list, server list, not showing up */} |
 
 </Rows>
 
 To let in only the players you choose, see [Setting Up a Whitelist](/valheim/whitelist/).
 
 ## When Valheim won't let them in
-{/* words: can't join */}
+{/* words: can't join, not working, connection issues */}
 <Rows>
 
 | Valheim says | |
 | --- | --- |
-| This server is running an older version of Valheim that is incompatible with your version. | Restart your server. It updates Valheim as it starts. {/* words: update server, incompatible version */} |
+| This server is running an older version of Valheim that is incompatible with your version. | Their Valheim has updated and your server hasn't. [Update your server](/valheim/updating/). {/* words: incompatible version */} |
 | You're running an older version of Valheim that is incompatible with this server. | They update Valheim, then join again. |
 | Wrong password | The password has a typo, or you've changed it. |
 | Banned | They aren't on your server's [whitelist](/valheim/whitelist/), or they're on its ban list. |
 | Server full | Ten players are on, the most Valheim allows. {/* words: slots, more players, more than 10 players, player limit, max players */} |
-| Failed to connect | Nothing answers at the address. Your server is stopped or still starting, or the address has a typo. {/* words: can't connect, failed to connect */} |
+| Failed to connect | Nothing answers at the address. Your server is stopped or still starting, or the address has a typo. {/* words: can't connect */} |
+| A red X beside your server | Valheim's list takes it to be stopped, sometimes wrongly. If it runs, they close Valheim and open it again, or join with the address. {/* words: red x, server offline */} |
 
 </Rows>
-
-To have your server restart every morning, so it keeps up with Valheim's updates, select **New schedule** on QuackPlane's **Schedules** page. {/* words: scheduled restart, automatic restart, auto restart, daily restart, restart every day */}

@@ -41,7 +41,7 @@ export interface Found {
 
 /** Words that say how something is asked, not what: "won't start" and "doesn't start" are one thing. */
 const asked = new Set(
-	'a able after also am an and anybody anyone anything are as at be been best between but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need needs no not now of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial us use used uses using very want was way ways we what whats when where which who why will with wont would you your'.split(
+	'a able after also am an and anybody anyone anything are as at be been best between but by can cannot cant did didnt disable disabled do does doesnt dont enable enabled everybody everyone everything explain for from get gets getting got guide had has have he help her him his how i if im in increase into is isnt it its just keeps like many me mine more much my need needs no not now of on or our please possible randomly really see she should show so somebody someone something still suddenly that the their them then there these they this to too tried try trying tutorial unable us use used uses using very want was way ways we what whats when where which who why will with wont would you your yourself myself'.split(
 		' '
 	)
 );
@@ -171,8 +171,14 @@ interface Line {
 /** A text as its words in a row, to find a phrase in it whatever its capitals and marks. */
 const spoken = (text: string) => ` ${(text.match(written) ?? []).map((word) => termsOf(word)[0]).join(' ')} `;
 
-/** The same, with all that says no as one word: "won't start", "doesn't start" and "not starting" are one thing. */
-const meantBy = (text: string) => spoken(text).replace(/ (?:cannot|cant|didnt|doesnt|dont|isnt|wont)(?= )/g, ' not');
+/**
+ * The same, with all that says no as one word, and without "the" and "my": "won't start", "doesn't start" and "unable
+ * to start" are one thing, and so are "turn off whitelist" and "turn off the whitelist".
+ */
+const meantBy = (text: string) =>
+	spoken(text)
+		.replace(/ (?:cannot|cant|didnt|doesnt|dont|isnt|wont|unabl to)(?= )/g, ' not')
+		.replace(/ (?:the|a|an|my|our|your)(?= )/g, '');
 
 /** Whether a list of numbers is higher than another, by the first in which they differ. One that isn't there is 0. */
 const higher = (one: number[], other: number[]) => {
@@ -196,11 +202,34 @@ const makingOf = (name: string) => {
 	return own.length > 1 ? own : all;
 };
 
+/** Where it is asked about, which goes without saying here: "on my Minecraft server". */
+const place = new Set(['server', 'servers', 'minecraft', 'mc']);
+
 /** What a question asks about, from its first such word to its last: "how do I change to creative" has "change to creative". */
 const askedIn = (query: string) => {
-	const all = meantBy(query).trim().split(' ');
-	const own = [...all.keys()].filter((at) => counts(all[at]));
-	return own.length > 1 ? ` ${all.slice(own[0], own[own.length - 1] + 1).join(' ')} ` : meantBy(query);
+	const all = query.match(written) ?? [];
+	const denies = (at: number) => meantBy(all[at]) === ' not ';
+	const own = [...all.keys()].filter((at) => denies(at) || !(asked.has(bare(all[at])) || place.has(bare(all[at]))));
+	const last = own[own.length - 1];
+	// What isn't so stands behind the "can't".
+	return own.length > 1 ? meantBy(all.slice(own[0], last + (denies(last) ? 2 : 1)).join(' ')) : meantBy(query);
+};
+
+/** The words that only open a question, as "how do I" does, and those that only end one. */
+const opens = new Set([...place, ...'a can could did do does how i in is my on please possible should the to we what when where why will would you'.split(' ')]);
+const ends = new Set([...place, ...'a at for from in my myself of on our the this to your yourself'.split(' ')]);
+
+/**
+ * A question without those, whole and shorter by each at its end: "how do I log in to Hytale on my server" has "log in",
+ * and then "log".
+ */
+const plainly = (query: string) => {
+	const all = query.match(written) ?? [];
+	let [first, last] = [0, all.length];
+	while (first < last && opens.has(bare(all[first]))) first += 1;
+	const forms = [all.slice(first, last)];
+	while (first < last && ends.has(bare(all[last - 1]))) forms.push(all.slice(first, --last));
+	return forms.map((words) => meantBy(words.join(' ')));
 };
 
 /** What a text says isn't so, each by its next word. */
@@ -356,7 +385,13 @@ export function searcher(guides: Guide[]) {
 		const phrase = spoken(text);
 		// What was typed as it may stand among what a guide is called: in its own words, without those that only ask, or two
 		// as the one they make.
-		const names = [meantBy(query), askedIn(query), ...(two.length ? [spoken(two.join(' '))] : [])];
+		const plain = plainly(query);
+		const names = [
+			meantBy(query),
+			askedIn(query),
+			...plain.filter((words) => /\S \S/.test(words)),
+			...(two.length ? [spoken(two.join(' '))] : []),
+		];
 		const denied = deniedIn(query);
 		// Most of what was asked, by worth; or, where no guide has that, what comes closest.
 		const most = Math.max(...guideHas.map(({ worth }) => worth)) >= total * 0.6 ? 0.6 : 0.4;
@@ -372,7 +407,9 @@ export function searcher(guides: Guide[]) {
 			.map(({ score, worth, named }, guide) => {
 				const passages = lines[guide].flat();
 				const quoted = Math.max(0, ...passages.map(quotes));
-				const together = quoted > 0 || (typed.length > 1 && names.some((name) => called[guide].includes(name)));
+				const calledSo = called[guide].split('|').some((said) => plain.includes(said) || names.includes(said));
+				const together =
+					quoted > 0 || (typed.length > 1 && (calledSo || names.some((name) => called[guide].includes(name))));
 				// Four words in a row, or a whole message, are no accident.
 				const sure = quoted > 0 && (typed.length > 3 || passages.some((line) => answered(line).length > 0));
 				const weight = sure ? 100 : together ? 3 : 1;
@@ -381,7 +418,7 @@ export function searcher(guides: Guide[]) {
 					weight,
 					score: worth < total * most && !quoted ? 0 : score * (worth / total) ** 2 * weight,
 					named: named.size === terms.length,
-					calledSo: called[guide].split('|').some((said) => names.includes(said)),
+					calledSo,
 					home: here !== '' && guides[guide].url.startsWith(here),
 					quoted: quoted > 0,
 					said: sure ? quoted : 0,
@@ -409,7 +446,14 @@ export function searcher(guides: Guide[]) {
 		}
 		const best = Math.max(...[...firsts.values()].map(({ score }) => score));
 		for (const hit of firsts.values()) hit.score = best;
-		ranked.sort((a, b) => Number(b.home) - Number(a.home) || b.said - a.said || b.score - a.score);
+		// Of two that quote as much of it, the one that is called just that comes first.
+		ranked.sort(
+			(a, b) =>
+				Number(b.home) - Number(a.home) ||
+				b.said - a.said ||
+				Number(b.said > 0 && b.calledSo) - Number(a.said > 0 && a.calledSo) ||
+				b.score - a.score
+		);
 		const close = !ranked.some(({ guide, quoted }) => quoted || guideHas[guide].terms.size === terms.length);
 		// What only brushes the words, beside a guide that is about them, is left out.
 		const enough = (home: boolean) => Math.max(...ranked.filter((hit) => hit.home === home).map(({ score }) => score)) / 5;
@@ -455,13 +499,14 @@ export function searcher(guides: Guide[]) {
 				const whole = { url, title, game, tone, text: mark(summary) };
 				if (named) return whole;
 
-				// The passage that quotes the most, where that is sure, then the one that has the most of the words, with its
-				// section's title and what else it is called. A section is about what its title has all of, a passage about what
-				// it is called, and what was typed with a "can't" about what can't be. Of two with as many, the one that has more
-				// of them itself, then the one whose words are worth more, as "hardcore mode" is about hardcore, then the row that
-				// is named so, then the one in a section that is named so, unless it is for when something fails, then the
-				// guide's opening, which says what the guide is about, then the one that says the game's name, where that was
-				// typed, then the one in the section that fits better.
+				// The passage that quotes the most, where that is sure, then the one that quotes just that, as “Timed out” is not
+				// “Connection timed out”, then the one that has the most of the words, with its section's title and what else it
+				// is called. A section is about what its title has all of, a passage about what it is called, and what was typed
+				// with a "can't" about what can't be. Of two with as many, the one that has more of them itself, then the one
+				// whose words are worth more, as "hardcore mode" is about hardcore, then the row that is named so, then the one
+				// in a section that is named so, unless it is for when something fails, then the guide's opening, which says what
+				// the guide is about, then the one that says the game's name, where that was typed, then the one in the section
+				// that fits better.
 				let best = { rank: [] as number[], count: 0, own: 0, section: 0, passage: '', called: false };
 				sections.forEach(({ id, heading = '' }, section) =>
 					lines[guide][section].forEach((line) => {
@@ -475,6 +520,7 @@ export function searcher(guides: Guide[]) {
 							Number(denied !== '' && line.denied.includes(denied));
 						const rank = [
 							sure && quotes(line),
+							Number(line.messages.includes(phrase)),
 							count,
 							own,
 							worth,

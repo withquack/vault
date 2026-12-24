@@ -2,7 +2,7 @@
 title: Fixing a Crashed Server
 description: Find out why your Minecraft server crashed or won't start, and put it right, whether it's a mod, the memory or the world.
 summary: Find out why your server crashed or won't start, and put it right
-words: keeps crashing, crash loop, keeps restarting, exit code, won't start, server won't start, stuck on starting, server down, server offline, server stopped by itself, server restarted, memory, more memory, storage, disk space, change size, restarts all the time, server broken
+words: crash, not working, keeps crashing, crash loop, keeps restarting, exit code, won't start, server won't start, stuck on starting, server down, server offline, server stopped by itself, server restarted, memory, more memory, storage, disk space, change size, restarts all the time, server broken
 says:
   - Incompatible mods found!
   - Some of your mods are incompatible with the game or each other!
@@ -17,6 +17,8 @@ says:
   - Unable to read or access the world gen settings file!
   - Failed to load world data. World files may be corrupted.
   - "Failed to load configuration file: …"
+  - "Error: Unable to access jarfile …"
+  - It crashed again at …, so it stays down
 sidebar:
   order: 11
 ---
@@ -42,7 +44,7 @@ A world played without a mod loses the blocks and items that came from it. Befor
 
 </Rows>
 
-To get more memory and storage, select **Change size** on the **Settings** page, under **Size**. {/* words: ram, more ram, upgrade plan */}
+To get more memory and storage, select **Change size** on the **Settings** page, under **Size**. {/* words: ram, more ram, allocate ram, upgrade plan */}
 
 ## When QuackPlane can't tell why
 If you've just added or changed something, such as a mod, that's most likely what's wrong. Turn it off or change it back, then start your server. Otherwise, its log says why.

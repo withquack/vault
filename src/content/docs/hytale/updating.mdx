@@ -6,21 +6,17 @@ words: version, upgrade, outdated, can't connect
 sidebar:
   order: 7
 ---
-import { Steps } from '@astrojs/starlight/components';
 
-Players can only join a Hytale server that runs the same version as their game. When Hytale updates, update your server too.
-
-## Updating your server
-<Steps>
-
-1. Take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
-
-2. On QuackPlane's **Settings** page, under **Software**, check that **Auto Update** is on and **Server Version** is `latest`, as they are on a new server.
-
-3. Restart your Hytale server. It downloads the newest version as it starts.
-
-</Steps>
-
-To have your server restart every morning, and so update by itself, select **New schedule** on the **Schedules** page. {/* words: automatic */}
+Players can only join a Hytale server that runs the same version as their game. So QuackPlane updates your server automatically: at night, after its backup, if nobody is online. Your worlds, mods and settings stay as they are. {/* words: automatic */}
 
 Some mods stop working after a Hytale update until their makers update them. If your server doesn't start then, [find the mod that stops it](/hytale/crashes/#when-its-a-mod).
+
+## Updating right away
+When a newer Hytale is out, your server's **Console** page says so, under its log. Select **Back up and update** there. It takes a few minutes, and everyone online loses their connection. {/* words: latest */}
+
+A server that's stopped needs no update: it downloads the newest Hytale as it starts.
+
+## Staying on one version
+On QuackPlane's **Settings** page, under **Game settings**, set **Auto Update** to **Off**, and select **Save**. Players with a newer Hytale can't join until you turn it on again. {/* words: turn off auto, disable */}
+
+To undo an update, stop your server, and restore the backup from before it, on the **Backups** page. Then set **Auto Update** to **Off** before you start your server, or it updates again. {/* words: downgrade, older version, restore, rollback */}

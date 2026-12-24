@@ -2,7 +2,7 @@
 title: Inviting Friends
 description: Send your friends your Terraria server's address, set a password, and see what to do when Terraria won't let them in.
 summary: Get friends onto your server from PC, console or phone
-words: invite, add server, password, crossplay, Xbox, PlayStation, PS5, Switch, mobile, port 7777, Journey, PS4
+words: invite, add server, password, crossplay, Xbox, PlayStation, PS5, Switch, mobile, Android, iPhone, port 7777, Journey, PS4
 sidebar:
   order: 1
 ---
@@ -21,7 +21,7 @@ Send them your server's address, from the top of its pages in QuackPlane, and th
 
 1. In Terraria, select **Multiplayer**, then choose a character.
 
-2. Select **Add Server**, at the bottom. Enter the address, the port `7777` and the password, and select **Add**.
+2. Select **Add Server**, at the bottom. Enter the address, the port `7777` and the password, and select **Add**. {/* words: port, default port, find port */}
 
 3. Select **Join** beside your server in the list. It stays there for next time.
 
@@ -30,16 +30,19 @@ Send them your server's address, from the top of its pages in QuackPlane, and th
 On Xbox and PlayStation, the **Online** and **Crossplay** buttons at the top right have to be on, and joining takes the console's own subscription for playing online.
 
 ## Keeping someone out
-Terraria has no admins, so you do this from your server's **Console** page. Run `kick` with a player's name to send them off, or `ban` to keep them out too. A ban is by IP address: it keeps out everyone who plays from their home, and no longer holds once their address changes. If they come back, change the [password](#setting-a-password). {/* words: kick, ban, admin, OP */}
+Terraria has no admins, so you do this from your server's **Console** page. Run `kick` with a player's name to send them off, or `ban` to keep them out too. A ban is by IP address: it keeps out everyone who plays from their home, and no longer holds once their address changes. If they come back, change the [password](#setting-a-password). {/* words: kick, ban, kick command, ban command, admin, OP */}
 
 To let a banned player back in, open `banlist.txt` on the **Files** page, and delete the line with their name and the one under it, their IP address. {/* words: unban */}
 
 ## When Terraria won't let them in
-{/* words: can't join, can't connect, connection lost */}
+{/* words: can't join, not working, connection issues */}
 <Rows>
 
 | Terraria says | |
 | --- | --- |
+| Connecting to 203.0.113.61:7777 | If it stays there, nothing answers at the address. Your server is stopped or still starting, or the address or the port has a typo. {/* words: can't connect, stuck on connecting */} |
+| Found server | If it stays there, your server has stopped answering. Restart it. |
+| Lost connection | Their connection broke off. They join again. If it keeps happening, a cable instead of Wi-Fi often helps. If everyone loses it at once, your server has stopped, and its log on the **Console** page says why. {/* words: connection lost, keeps disconnecting, disconnected */} |
 | You are not using the same version as this server. | One of the two is older. They update their game, or you [update your server](/terraria/updating/). {/* words: same version, different version */} |
 | Only Non-Journey characters may enter a Non-Journey server. | They chose a Journey character. They join with another one. |
 | Only Journey characters may enter a Journey server. | Your world is a Journey world. They join with a character made for Journey. |

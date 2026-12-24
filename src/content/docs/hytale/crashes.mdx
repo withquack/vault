@@ -2,7 +2,7 @@
 title: Fixing a Crashed Server
 description: Find out why your Hytale server crashed or won't start, and put it right, whether it's a mod, a setting or its memory.
 summary: Find out why your server crashed or won't start, and put it right
-words: failed to boot, not booting, boot error, won't start, server won't start, not starting, failed to start, stuck on starting, crash loop, restart loop, server down, server stopped by itself, not working after update, server errors
+words: crash, failed to boot, not booting, boot error, won't start, server won't start, not starting, failed to start, stuck on starting, crash loop, restart loop, server down, server stopped by itself, not working, not working after update, server errors
 says:
   - Failed to boot HytaleServer!
   - Server failed to boot.
@@ -16,22 +16,24 @@ sidebar:
 import { Steps } from '@astrojs/starlight/components';
 import Rows from '../../../theme/Rows.astro';
 
-If your Hytale server won't start, or crashes while it runs, the lines with `SEVERE` in them on QuackPlane's **Console** page say why. Most often it's a mod: an update of Hytale can break the mods made for the one before, and one broken mod stops the whole server.
+If your Hytale server won't start, or crashed and stays down, the end of its log on QuackPlane's **Console** page says why, as far as QuackPlane can tell. The button under the log puts it right, or leads to where you can.
+
+Most often it's a mod: an update of Hytale can break the mods made for the one before, and one broken mod stops the whole server.
 
 :::caution
 A world played without a mod can lose the blocks and items that came from it. Before you start your server without one, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
 :::
 
 ## When it's a mod
-To play on without the mods that fail, set **Ignore Broken Mods** to **On** on QuackPlane's **Settings** page, under **Software**, select **Save**, and start your server. Turn it off again once the mods work, or you won't notice when one is missing.
+To play on without the mods that fail, set **Ignore Broken Mods** to **On** on QuackPlane's **Settings** page, under **Game settings**, select **Save**, and start your server. Turn it off again once the mods work, or you won't notice when one is missing.
 
-To put a mod right, find what the console says below. It names a mod with its maker first, such as `Goose:GeeseMzing`. The mods are on QuackPlane's **Files** page, in the `Server` folder, under `mods`.
+To put a mod right, find what the console says below, in the lines with `SEVERE` in them. It names a mod with its maker first, such as `Goose:GeeseMzing`. The mods are on QuackPlane's **Files** page, in the `Server` folder, under `mods`.
 
 <Rows>
 
 | The console says | |
 | --- | --- |
-| Failed to setup plugin …<br />Failed to start …<br />Failed to load plugin …<br />Mod … failed to load. Check for mod updates or contact the mod author. | The mod doesn't work with your server's version of Hytale. [Update it](/hytale/mods/#installing-and-updating-mods). If there's no newer version yet, delete its file. {/* words: NoSuchMethodError, NoClassDefFoundError, broken mod */} |
+| Failed to setup plugin …<br />Failed to start …<br />Failed to load plugin …<br />Mod … failed to load. Check for mod updates or contact the mod author. | The mod doesn't work with your server's version of Hytale. [Update it](/hytale/mods/#installing-and-updating-mods). If there's no newer version yet, delete its file. {/* words: NoSuchMethodError, NoClassDefFoundError, broken mod, failed as it started */} |
 | Exception in thread … potentially caused by …<br />at ThirdParty(…)//… | The mod named there crashed your world, or your whole server. Update it, or delete its file. {/* words: world crashed */} |
 | Tried to load duplicate plugin: …<br />Duplicate asset pack … | The mod is there twice, such as its old file beside the new one. Delete the older file. |
 | Failed to load '…' because the dependency '…' could not be found!<br />Missing required dependencies: | The first mod named there needs the second. Install that one too. {/* words: missing dependency */} |
@@ -65,6 +67,8 @@ Undo what you changed last, such as a mod you've added. If that doesn't help, fi
 
 3. If it starts now, it's one of the mods. Stop it, delete the new `mods` folder, and rename `mods-off` back to `mods`. Then turn off one mod at a time, the newest first, until your server starts: open the mod's file, select **Rename**, and put `.off` at the end of its name. {/* words: disable a mod, turn off a mod */}
 
-4. If it doesn't start without mods either, go back to the newest backup from before it first failed. On the **Backups** page, select that one, then **Restore**, then **Restore this backup**. Whatever players have built since is lost. {/* words: restore, corrupted world, broken world */}
+4. If it doesn't start without mods either, rename `mods-off` back to `mods`, and have your server download Hytale again: on the **Settings** page, under **Software**, select **Set up again**, then **Back up and set up again**. Your worlds, mods and settings stay. Then start your server. {/* words: reinstall, broken files, corrupted files, unable to access jarfile */}
+
+5. If that doesn't help either, go back to the newest backup from before it first failed. On the **Backups** page, select that one, then **Restore**, then **Restore this backup**. Whatever players have built since is lost. {/* words: restore, corrupted world, broken world */}
 
 </Steps>

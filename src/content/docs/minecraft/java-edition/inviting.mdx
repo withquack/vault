@@ -42,17 +42,20 @@ A friend can also join without the link. Send them your server's address, from t
 If you have your own domain, an `A` record that points to your server's address lets friends enter a name instead, such as `play.example.com`. On Cloudflare, set the record to **DNS only**. {/* words: own domain, custom domain, subdomain */}
 
 ## When Minecraft won't let them in
-{/* words: can't join, connection lost, disconnected */}
+{/* words: can't join, connection issues */}
 <Rows>
 
 | Minecraft says | |
 | --- | --- |
 | You are not white-listed on this server! | They aren't on the [whitelist](/minecraft/java-edition/whitelist/), or they play under another name than the one you added. On the **Players** page, under **Turned away**, select **Let in** beside the name they tried with. {/* words: not white-listed */} |
 | Incompatible client!<br />Outdated client!<br />Outdated server! | Their Minecraft isn't your server's version. They play the one the message ends with, or you [change your server's](/minecraft/java-edition/version/) or [let other versions join](/minecraft/java-edition/version/#letting-other-versions-join). |
-| Can't connect to server<br />Connection refused | Nothing answers at the address. Your server is stopped, [crashed](/minecraft/java-edition/crashes/) or still starting, or the address has a typo. {/* words: can't connect, failed to connect to the server */} |
+| Can't connect to server<br />Connection refused | Nothing answers at the address. Your server is stopped, [crashed](/minecraft/java-edition/crashes/) or still starting, or the address has a typo. {/* words: can't connect, failed to connect to the server, getsockopt */} |
 | Connection timed out | Their network keeps them from your server, as many school and work networks do. Another one works, such as their phone's hotspot. |
+| Timed out<br />Disconnected<br />Internal Exception: java.net.SocketException: Connection reset | Their connection broke off. They join again. If it keeps happening, a cable instead of Wi-Fi often helps. If everyone loses it at once, [your server has crashed](/minecraft/java-edition/crashes/). {/* words: connection lost, end of stream, keeps disconnecting */} |
 | Can't resolve hostname<br />Unknown host | The address has a typo. If it's on your own domain, the `A` record isn't there yet, or has a typo. |
 | Failed to verify username!<br />Invalid session (Try restarting your game and the launcher) | Minecraft couldn't check their account. They quit Minecraft, log out of the launcher and in again, then join. |
+| Authentication servers are down. Please try again later. Sorry!<br />The authentication servers are currently not reachable. Please try again. | Minecraft's own login servers don't answer, so nobody can join any server. Wait until they do. |
+| You logged in from another location | Their account joined once more, from another computer or a second game. If that wasn't them, someone else has their password: they change it at [account.microsoft.com](https://account.microsoft.com). |
 | Multiplayer is disabled. Please check your Microsoft account settings. | A child's account can't join until a parent lets it join multiplayer games, at [account.xbox.com/settings](https://account.xbox.com/settings). Then they restart Minecraft. {/* words: kids, child can't join */} |
 | The server is full! | Every place is taken. [`max-players`](/minecraft/java-edition/settings/) sets how many there are. |
 | You are banned from this server. | You or an operator banned them. You can [unban them](/minecraft/java-edition/whitelist/#keeping-one-player-out). |

@@ -50,12 +50,14 @@ const among: Record<string, string[]> = {
 		"Could not execute entrypoint stage 'main' due to errors, provided by 'geeseclient' at 'geese.Client'!",
 		'Mod geesemissing requires curios 5.3 or above', 'server restarts all the time', 'my server broke',
 		'server is broken',
+		'server not working', 'unable to access jarfile',
 	],
 	'minecraft/java-edition/crashes#when-memory-or-storage-runs-out': [
 		'out of memory', 'disk full', 'disk space', 'out of disk space', 'storage full', 'memory', 'more memory',
 		'change size', 'java.lang.OutOfMemoryError: Java heap space',
 		'The server ran out of memory, all 4 GiB of it, at 04:03:22, and is started again',
 		"The server's storage is full, 20 of 20 GiB, so it was stopped at 04:17:39", 'ram', 'more ram',
+		'how to allocate more ram',
 	],
 	'minecraft/java-edition/crashes#when-quackplane-cant-tell-why': [
 		'neruina', "The server crashed, and QuackPlane can't tell why", 'Encountered an unexpected exception',
@@ -137,6 +139,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/inviting#joining-with-the-address': ['own domain', 'ip address'],
 	'minecraft/java-edition/inviting#when-minecraft-wont-let-them-in': [
 		'server full', "people can't join", "can't join", "child can't join",
+		'timed out', 'connection reset', 'getsockopt', 'keeps disconnecting', 'you logged in from another location',
 	],
 	'minecraft/java-edition/inviting or minecraft/java-edition/bedrock-friends': ["my friend can't join my server"],
 	'minecraft/java-edition/lag': [
@@ -144,6 +147,7 @@ const among: Record<string, string[]> = {
 		'lag', 'laggy', 'server lagging', 'lag spikes', 'my server is slow', 'fix lag', 'block lag', 'rubber banding',
 		'cpu', 'spark', 'optimize server', 'mods for performance', 'my server is very laggy', 'server froze',
 		'server is frozen',
+		'optimization',
 	],
 	'minecraft/java-edition/lag#when-only-one-player-lags': ['high ping', 'fps', 'fps drops'],
 	'minecraft/java-edition/lag#checking-your-server': [
@@ -155,6 +159,7 @@ const among: Record<string, string[]> = {
 		'chunky', 'pregenerate world', 'pregen', 'make land', 'stop making land', 'generate chunks beforehand',
 		'chunks loading slowly',
 	],
+	'minecraft/java-edition/lag#giving-the-game-less-to-do': ['optimization mods'],
 	'minecraft/java-edition/modpacks': [
 		'mod pack', 'mod packs', 'install modpack', 'fabric modpack', 'forge modpack', 'all the mods', 'rlcraft',
 		'building a mod pack',
@@ -179,7 +184,7 @@ const among: Record<string, string[]> = {
 		'lost world', 'my world is gone', 'my builds are gone', 'what i built is gone',
 		'my house is gone', 'switch between two worlds',
 	],
-	'minecraft/java-edition/new-world#making-a-new-world': ['find seed', 'where do i find the seed', 'super flat'],
+	'minecraft/java-edition/new-world#making-a-new-world': ['find seed', 'where do i find the seed', 'super flat', 'generate new world'],
 	'minecraft/java-edition/new-world#resetting-a-dimension-of-a-mod-or-data-pack': ['reset mining dimension', 'reset twilight forest', 'reset a dimension'],
 	'minecraft/java-edition/new-world#resetting-the-nether-or-the-end': [
 		'reset nether', 'reset the end', 'delete nether', 'ender dragon', 'respawn the dragon', 'new end cities',
@@ -188,8 +193,9 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/operators': [
 		'op', 'operater', 'admin', 'make my friend admin', 'give items', 'took op away', 'unknown command',
 		'tp Goose<--[HERE] Unknown or incomplete command, see below for error',
+		'how to op myself',
 	],
-	'minecraft/java-edition/operators#making-a-player-an-operator': ['give op', 'who gave him op'],
+	'minecraft/java-edition/operators#making-a-player-an-operator': ['give op', 'who gave him op', 'how to make yourself admin'],
 	'minecraft/java-edition/operators#using-commands': [
 		'commands', 'use commands', 'make it day', 'tp', 'command list', 'creative mode', 'survival mode', 'change to creative',
 		'find a village', 'force load chunks', 'private messages', 'restart my server every day', 'auto message', 'autosave', 'spectator mode', 'reset a player',
@@ -225,6 +231,7 @@ const among: Record<string, string[]> = {
 		'server icon not showing', 'afk kick', 'idle timeout', 'always day', 'stop fire spreading', 'locator bar',
 		'disable nether', 'world border', 'worldborder', 'keep inventory not working in nether',
 		'how to turn on command blocks', 'i cant break blocks near spawn',
+		'options',
 	],
 	'minecraft/java-edition/software': [
 		'change software', 'server type', 'server jar', 'modloader', 'change from paper to fabric', 'change to paper',
@@ -239,6 +246,7 @@ const among: Record<string, string[]> = {
 	'minecraft/java-edition/settings#changing-game-rules': [
 		'i died and lost my items', 'dont lose items when you die', 'keep my stuff when i die', 'disable tnt', 'stop creepers from destroying blocks',
 		'random tick speed', 'make crops grow faster', 'disable the end',
+		'how to enable keep inventory', 'how to disable nether',
 	],
 	'minecraft/java-edition/settings#changing-serverproperties': [
 		'color in motd', 'cant build', 'cant build at spawn', 'slots', 'i cant place blocks', "friends can't build",
@@ -265,7 +273,7 @@ const among: Record<string, string[]> = {
 		'kick someone', 'ban someone', 'ban player', 'unban', 'password', 'server password', 'only friends',
 		'kick a player',
 	],
-	'minecraft/java-edition/whitelist#letting-players-in': ['offline mode', 'cracked players'],
+	'minecraft/java-edition/whitelist#letting-players-in': ['offline mode', 'cracked players', 'how to turn off whitelist'],
 	'minecraft/java-edition/whitelist#keeping-one-player-out': ['ban'],
 	'minecraft/java-edition/whitelist or minecraft/java-edition/operators': ['kick player'],
 	'minecraft/java-edition/worlds': [
@@ -327,6 +335,7 @@ const among: Record<string, string[]> = {
 	],
 	'minecraft/bedrock-edition/inviting#when-minecraft-wont-let-them-in': [
 		'play with my kids', "can't join", "child can't join",
+		'connection issues',
 	],
 	'minecraft/bedrock-edition/new-world': ['new world', 'new seed', 'realistic seed'],
 	'minecraft/bedrock-edition/new-world#going-back-to-the-old-world': [
@@ -347,12 +356,14 @@ const among: Record<string, string[]> = {
 	'minecraft/bedrock-edition/settings#changing-game-rules': ['daylight cycle', 'always day', 'random tick speed', 'show days played', 'turn on coordinates'],
 	'minecraft/bedrock-edition/settings#changing-serverproperties': [
 		'player limit', 'slots', 'increase simulation distance',
+		'vibrant visuals', 'shaders',
 	],
 	'minecraft/bedrock-edition/settings#setting-the-spawn-point': ['set spawn', 'spawn point'],
 	'minecraft/bedrock-edition/updating': ['update server', 'auto update', '26.71'],
 	'minecraft/bedrock-edition/updating#updating-right-away': ['latest version', 'server too old'],
 	'minecraft/bedrock-edition/updating#staying-on-one-version': [
 		'server version', 'downgrade', 'turn off auto update',
+		'rollback',
 	],
 	'minecraft/bedrock-edition/updating or minecraft/bedrock-edition/inviting': ['outdated server'],
 	'minecraft/bedrock-edition/lag': [
@@ -380,23 +391,24 @@ const among: Record<string, string[]> = {
 		'use commands', 'skip the night', 'send a message to all players',
 		'welcome message', 'god mode', 'give items', 'spawn a boss', 'restart every day',
 	],
-	'terraria/inviting': ['playstation', 'server password', 'kick', 'whitelist', 'how to join on ps4'],
+	'terraria/inviting': ['playstation', 'server password', 'kick', 'whitelist', 'how to join on ps4', 'android'],
 	'terraria/inviting#setting-a-password': ['change password'],
-	'terraria/inviting#keeping-someone-out': ['unban'],
-	'terraria/inviting#when-terraria-wont-let-them-in': ['slots', "can't connect", 'lost connection', 'Automatic port forwarding failed for this crossplay session.', 'upnp'],
+	'terraria/inviting#keeping-someone-out': ['unban', 'kick command'],
+	'terraria/inviting#when-terraria-wont-let-them-in': ['slots', "can't connect", 'lost connection', 'Automatic port forwarding failed for this crossplay session.', 'upnp', 'stuck on connecting', 'found server', 'connection issues'],
+	'terraria/inviting#sending-your-friends-the-address': ['default port', 'port'],
 	'terraria/lag': [
 		'lag', 'server is laggy', 'lag spikes', 'rubberbanding', 'desync', 'enemies skipping', 'slow motion', 'high ping', 'low fps',
 		'fps drops', 'frame skip', 'performance',
 	],
-	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9', 'download mods'],
+	'terraria/mods': ['calamity mod', 'workshop mods', 'mod pack', '1.4.4.9', 'download mods', 'plugins'],
 	'terraria/mods#updating-and-removing-mods': ['uninstall mod', 'update tmodloader', 'tmodloader version'],
 	'terraria/mods#changing-a-mods-settings': ['mod config', 'mod settings', "Can't save because changes would require a reload"],
 	'terraria/updating': ['update server', 'auto update'],
-	'terraria/updating#staying-on-one-version': ['downgrade', 'turn off auto update'],
+	'terraria/updating#staying-on-one-version': ['downgrade', 'turn off auto update', 'rollback'],
 	'terraria/new-world': ['expert mode', 'master mode', 'world size', 'special seeds', 'make a big world'],
 	'terraria/new-world#making-a-new-world': ['drunk world', 'not the bees', 'journey mode', 'change difficulty of the world'],
 	'terraria/new-world#choosing-corruption-or-crimson': ['corruption', 'crimson', 'evil'],
-	'terraria/worlds': ['download world to my pc', 'move my world to the server'],
+	'terraria/worlds': ['download world to my pc', 'move my world to the server', 'existing world'],
 	'terraria/worlds#moving-from-another-host': ['another host', 'migrate server', 'move my server'],
 	'terraria/worlds#downloading-your-servers-world': ['download world'],
 	'terraria/worlds#when-your-world-doesnt-load': [
@@ -407,6 +419,7 @@ const among: Record<string, string[]> = {
 	'hytale/inviting#sending-friends-the-address': ['add server', 'how do friends join', 'join by ip'],
 	'hytale/inviting#when-hytale-wont-let-them-in': [
 		'server full', 'version mismatch', 'world not loading', 'wrong password', "can't join",
+		'waiting for chunks', 'keeps disconnecting',
 	],
 	'hytale/inviting#connecting-your-hytale-account': ['log in', 'needs a Hytale login', 'log in with another account', 'hytale account'],
 	'hytale/crashes': ["won't start", 'server not starting', 'crash', 'server keeps crashing', 'which mod crashes the server', 'failed to boot', 'Failed to boot HytaleServer!'],
@@ -416,8 +429,9 @@ const among: Record<string, string[]> = {
 	'hytale/mods#removing-a-mod': ['uninstall mod'],
 	'hytale/new-world': ['new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over'],
 	'hytale/new-world#going-back-to-the-old-world': ['lost world', 'how do i change the world', 'what i built is gone'],
+	'hytale/new-world#making-a-new-world': ['generate new world'],
 	'hytale/operators': ['operator', 'uuid'],
-	'hytale/operators#using-commands': ['commands', 'make it day', 'teleport', 'send message', 'give items', 'spawn a mob', 'warps', 'daily restart'],
+	'hytale/operators#using-commands': ['commands', 'make it day', 'teleport', 'send message', 'give items', 'spawn a mob', 'warps', 'daily restart', 'voice chat'],
 	'hytale/operators#giving-a-player-some-of-the-commands': ['ranks', 'permissions', 'moderator'],
 	'hytale/lag': ['lag', 'laggy', 'lag spikes', 'performance', 'my server is slow'],
 	'hytale/lag#checking-your-server': ['tps', 'world perf'],
@@ -429,9 +443,11 @@ const among: Record<string, string[]> = {
 	'hytale/settings#turning-off-the-death-penalty': ['keep inventory', 'keep items on death', 'death penalty', 'i died and lost my items'],
 	'hytale/settings#changing-how-the-world-plays': ['always day'],
 	'hytale/updating': ['update', '0.8.3'],
+	'hytale/updating#staying-on-one-version': ['rollback', 'downgrade', 'stop auto update'],
+	'hytale/updating#updating-right-away': ['back up and update'],
 	'hytale/whitelist': ['whitelist', 'white list'],
 	'hytale/whitelist#keeping-one-player-out': ['ban', 'kick', 'unban', 'keep a player out'],
-	'hytale/worlds': ['import save', 'move my world to the server'],
+	'hytale/worlds': ['import save', 'move my world to the server', 'existing world'],
 	'hytale/worlds#moving-from-another-host': ['another host', 'migrate server', 'move my server'],
 	'hytale/worlds#downloading-your-servers-world': ['download world'],
 	'valheim/admins or valheim/whitelist': ['steam id'],
@@ -439,8 +455,9 @@ const among: Record<string, string[]> = {
 	'valheim/inviting': [
 		'password', 'crossplay', 'cross play', 'cross-play', 'ps5', 'public server', 'server list', "can't connect",
 	],
-	'valheim/inviting#when-valheim-wont-let-them-in': ['slots', 'player limit', 'max players', 'more than 10 players', 'auto restart'],
-	'valheim/inviting#changing-the-password-and-who-can-join': ['change the name of the server', 'password too short', 'steam only server'],
+	'valheim/inviting#when-valheim-wont-let-them-in': ['slots', 'player limit', 'max players', 'more than 10 players', 'red x', 'unable to connect'],
+	'valheim/inviting#changing-the-password-and-who-can-join': ['change the name of the server', 'password too short', 'steam only server', 'not showing up'],
+	'valheim/inviting#sending-your-friends-the-address': ['default port', 'port'],
 	'valheim/lag': [
 		'lag', 'server is laggy', 'lag spikes', 'rubberbanding', 'desync', 'mobs teleport', 'chest opens slowly', 'doors open slowly',
 	],
@@ -460,10 +477,13 @@ const among: Record<string, string[]> = {
 	'valheim/mods#when-your-server-doesnt-start': ["won't start", 'server not starting', 'stuck on starting'],
 	'valheim/new-world': ['new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over', 'deep north', 'new biomes'],
 	'valheim/whitelist': ['ban'],
-	'valheim/worlds': ['world upload', 'move my world to the server'],
+	'valheim/worlds': ['world upload', 'move my world to the server', 'existing world'],
 	'valheim/worlds#when-your-world-doesnt-load': ['lost world', 'world gone', 'world got corrupted'],
 	'valheim/worlds#moving-from-another-host': ['another host', 'migrate server', 'move my server'],
-	'valheim/worlds#downloading-your-servers-world': ['download world'],
+	'valheim/worlds#downloading-your-servers-world': ['download world', 'save location'],
+	'valheim/updating': ['update server'],
+	'valheim/updating#updating-automatically': ['auto update', 'auto restart', 'restart every day'],
+	'valheim/updating#staying-on-one-version': ['rollback'],
 };
 
 /** What is typed anywhere else. Where the games' guides have one name, Java Edition's is first, as the site has them. */
@@ -594,7 +614,7 @@ const anywhere: Record<string, string[]> = {
 	'valheim/admins#using-cheats': ['devcommands', 'valheim cheats', 'valheim spawn items'],
 	'valheim/inviting': ['valheim password', 'join code', 'joincode'],
 	'valheim/inviting#changing-the-password-and-who-can-join': ['Error bad password:Invalid password'],
-	'valheim/inviting#when-valheim-wont-let-them-in': ['valheim update', 'how to update valheim server'],
+	'valheim/updating': ['valheim update', 'how to update valheim server'],
 	'valheim/worlds#when-your-world-doesnt-load': [
 		'Failed to load world with name "Quackcraft", data error MissingDB.', 'World load failed mid-file. Exiting without save. Check backups!',
 	],
