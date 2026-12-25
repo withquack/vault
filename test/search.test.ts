@@ -22,14 +22,15 @@ const among: Record<string, string[]> = {
 		'bedrock friends', 'bedrockfriends', 'cross play', 'mcpe', 'whitelist bedrock player',
 		'allow bedrock players',
 	],
-	'minecraft/java-edition/bedrock-friends#letting-a-friend-in': ['fwhitelist'],
-	'minecraft/java-edition/bedrock-friends#when-your-server-doesnt-know-a-friend': [
-		"The server doesn't know Quack Nobody9 yet. Turn the whitelist off until they have joined once, then tick Whitelist in their row.",
+	'minecraft/java-edition/bedrock-friends#letting-a-friend-in': [
+		'fwhitelist', 'Turn the whitelist off until they join',
+		"The server doesn't know Quack Nobody9 yet. They have to join once with the whitelist off, and anyone with the address can join meanwhile.",
 	],
 	'minecraft/java-edition/bedrock-friends#when-a-friend-cant-join': [
 		"Phones and tablets can't join Goose Island right now", 'Encountered a problem while downloading or applying resource pack.',
 	],
 	'minecraft/java-edition/choosing-plugins': [
+		'mc server plugin suggestions',
 		'best plugins', 'recommended plugins', 'must have plugins', 'good plugins', 'which plugins',
 	],
 	'minecraft/java-edition/choosing-plugins#for-survival': [
@@ -138,7 +139,7 @@ const among: Record<string, string[]> = {
 		"can't connect", 'how do i add friends', 'invite link', 'join link', 'server address', 'child account',
 		'add people', 'best way to invite friends', 'trying to join',
 	],
-	'minecraft/java-edition/inviting#joining-with-the-address': ['own domain', 'ip address'],
+	'minecraft/java-edition/inviting#joining-with-the-address': ['own domain', 'ip address', 'which address do i give my friends'],
 	'minecraft/java-edition/inviting#when-minecraft-wont-let-them-in': [
 		'server full', "people can't join", "can't join", "child can't join",
 		'timed out', 'connection reset', 'getsockopt', 'keeps disconnecting', 'you logged in from another location',
@@ -286,6 +287,7 @@ const among: Record<string, string[]> = {
 		'*** You are running an outdated version of Minecraft, which is 1 release and 12 builds behind!',
 	],
 	'minecraft/java-edition/whitelist': [
+		'mc whitelist', 'how to whitelist someone on my mc server',
 		'make the server private',
 		'whitelist', 'whitlist', 'white list', 'white-list', 'whitelist off', 'private server', 'online mode',
 		'kick someone', 'ban someone', 'ban player', 'unban', 'password', 'server password', 'only friends',
@@ -422,7 +424,7 @@ const among: Record<string, string[]> = {
 	'terraria/inviting#setting-a-password': ['change password'],
 	'terraria/inviting#keeping-someone-out': ['unban', 'kick command'],
 	'terraria/inviting#when-terraria-wont-let-them-in': ['slots', "can't connect", 'lost connection', 'Automatic port forwarding failed for this crossplay session.', 'upnp', 'stuck on connecting', 'found server', 'connection issues'],
-	'terraria/inviting#sending-your-friends-the-address': ['default port', 'port'],
+	'terraria/inviting#sending-your-friends-the-address': ['what is my server ip', 'default port', 'port'],
 	'terraria/lag': [
 		'lag', 'server is laggy', 'lag spikes', 'rubberbanding', 'desync', 'enemies skipping', 'slow motion', 'high ping', 'low fps',
 		'fps drops', 'frame skip', 'performance',
@@ -448,7 +450,7 @@ const among: Record<string, string[]> = {
 		'world got corrupted',
 	],
 	'hytale/inviting': ["can't connect", 'server asks for authentication'],
-	'hytale/inviting#sending-friends-the-address': ['add server', 'how do friends join', 'join by ip'],
+	'hytale/inviting#sending-friends-the-address': ['what is my server ip', 'add server', 'how do friends join', 'join by ip'],
 	'hytale/inviting#when-hytale-wont-let-them-in': [
 		'server full', 'version mismatch', 'world not loading', 'wrong password', "can't join",
 		'waiting for chunks', 'keeps disconnecting',
@@ -489,7 +491,7 @@ const among: Record<string, string[]> = {
 	],
 	'valheim/inviting#when-valheim-wont-let-them-in': ['slots', 'player limit', 'max players', 'more than 10 players', 'red x', 'unable to connect'],
 	'valheim/inviting#changing-the-password-and-who-can-join': ['change the name of the server', 'password too short', 'steam only server', 'not showing up'],
-	'valheim/inviting#sending-your-friends-the-address': ['default port', 'port'],
+	'valheim/inviting#sending-your-friends-the-address': ['what is my server ip', 'default port', 'port'],
 	'valheim/lag': [
 		'lag', 'server is laggy', 'lag spikes', 'rubberbanding', 'desync', 'mobs teleport', 'chest opens slowly', 'doors open slowly',
 	],

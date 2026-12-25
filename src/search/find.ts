@@ -140,6 +140,10 @@ const termsOf = (word: string): string[] => {
 
 const tokenize = (text: string) => (text.match(written) ?? []).flatMap(termsOf);
 
+/** "mc server" is a Minecraft server, but "mc pack" is .mcpack, and Better MC a modpack. What ends in it may be MCPE typed so far. */
+const inFull = (query: string) =>
+	query.replace(/(better )?\bmc(?=\s+(?!addon|mmo|pack|pe\b)\S)/gi, (mc, better) => (better ? mc : 'Minecraft'));
+
 /** A word as it is typed so far, without the marks inside it. */
 const solid = (word: string) => bare(word).replace(/[-._]/g, '');
 
@@ -333,7 +337,8 @@ export function searcher(guides: Guide[]) {
 		return index.search(term, { fuzzy: sofar.length < 8 ? 1 : 2, prefix: term === sofar });
 	};
 
-	return (text: string, from = ''): Found => {
+	return (typedIn: string, from = ''): Found => {
+		const text = inFull(typedIn);
 		// A game's name beside what is looked for says among whose guides: "hytale ban" is "ban" typed in Hytale's.
 		const name = (text.match(written) ?? []).find((word) => folders.has(termsOf(word)[0])) ?? '';
 		const rest = text.replace(name, ' ');
