@@ -302,6 +302,7 @@ const among: Record<string, string[]> = {
 		'upload world', 'upload my world', 'world folder', 'copy my singleplayer world', 'add a map', 'custom map',
 		'inventory lost after moving world', 'i brought my world', 'move server world to singleplayer',
 	],
+	'minecraft/java-edition/worlds#zipping-a-singleplayer-world': ['rar', 'map is a rar file', 'upload rar world'],
 	'minecraft/java-edition/worlds#moving-a-world-from-another-server': [
 		'transfer my world to the server', 'migrate server', 'nether missing', 'aternos', 'move from aternos', 'old host', 'another host',
 	],
