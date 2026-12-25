@@ -18,19 +18,23 @@ On QuackPlane's **Settings** page, under **Game settings**, check **Mods**, and 
 
 1. On [Thunderstore](https://thunderstore.io/c/valheim/), open the mod's page, and select **Download**. Download the mods under **Required** too, but not BepInExPack Valheim, which your server has already.
 
-2. Extract each `.zip` file, and find the mod's `.dll` file. It's often in a folder called `plugins`.
+2. Extract each `.zip` file. Each mod is then a folder.
 
-3. On QuackPlane's **Files** page, open the `BepInEx` folder, then `plugins`, and upload the `.dll` files.
+3. On QuackPlane's **Files** page, open the `BepInEx` folder, then `plugins`, and drag the mods' folders onto the page. That uploads everything in them.
 
    <FileTree>
 
    - **BepInEx/**
      - config/
      - **plugins/**
-       - GeeseMzing.dll mod you uploaded
+       - Honkworks-GeeseMzing-1.0.0/ mod you uploaded
+         - GeeseMzing.dll
+         - manifest.json
    - worlds_local/
 
    </FileTree>
+
+   If there's a `config` or `patchers` folder in a mod's folder, go back to `BepInEx`, and drag that one onto the page too.
 
 4. Restart your Valheim server. Its console names each mod as it loads, such as `Loading [Geese-mzing 1.0.0]`.
 
@@ -42,7 +46,7 @@ If the mod is one players need too, each of them installs the same version in th
 On the **Files** page, open the `BepInEx` folder, then `config`, and edit the `.cfg` file named after the mod. The mod makes it the first time your server starts with it. Restart your server afterwards.
 
 ## Updating and removing mods
-To update a mod, upload its new `.dll` file in place of the old one. To remove it, delete the file. Both take effect when your server restarts.
+To update a mod, delete its folder, and upload the new version's. To remove it, delete the folder, and anything it brought to `patchers`. Both take effect when your server restarts.
 
 :::caution
 A world played without a mod can lose what came from it. Before you remove one, take a backup: on QuackPlane's **Backups** page, select **Back up now**, then **Back up**.
