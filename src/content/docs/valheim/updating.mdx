@@ -9,10 +9,19 @@ sidebar:
 
 Valheim updates itself on players' devices, and they often can't join a server that's behind. Your server gets the newest Valheim each time it starts. Your worlds, mods and settings stay as they are.
 
-Some mods stop working after a Valheim update until their makers update them. If your server doesn't start then, [play without mods for a while](/valheim/mods/#when-your-server-doesnt-start).
+Some mods stop working after a Valheim update until their makers update them. If your server doesn't start then, [play without mods for a while](/valheim/mods/#when-your-server-doesnt-start), or [go back to the version before](#staying-on-one-version).
 
 ## Updating right away
 When a newer Valheim is out, your server's **Console** page says so, under its log. Select **Back up and update** there. It takes about two minutes, and everyone online loses their connection. {/* words: latest */}
 
 ## Updating automatically
 Valheim doesn't tell QuackPlane whether anyone is online, so your server isn't updated by itself. To have it restart every morning, and so update, select **New schedule** on the **Schedules** page. {/* words: automatic, scheduled restart, automatic restart, auto restart, daily restart, restart every day */}
+
+## Staying on one version
+When a newer Valheim is out, your server's **Console** page has a button beside **Back up and update** that keeps the version you have, such as **Stay on 1.0.21**. {/* words: stop auto, turn off auto, disable */}
+
+To go back to an older version, choose it as the **Version** on the **Settings** page, under **Software**. Select **Apply the change**, then **Back up and change**. You can go back to the version before the newest, or to 0.221.12, the last one before Valheim 1.0. That one can't open a world played on 1.0, so your server makes a new world, and keeps the old one beside it. {/* words: downgrade, old version, pre 1.0 */}
+
+Your server then stays on that version until you choose **The newest** there. Players with a newer Valheim may not be able to join, but on Steam they can go back too. They right-click Valheim in their library, select **Properties**, then **Game Versions & Betas**, and choose `default_old` for the version before the newest, or `default_pre1_0` for 0.221.12. {/* words: beta branch, previous stable */}
+
+On an older version, what came with a newer one can be lost from the world. To undo an update, restore the backup from before it instead, on the **Backups** page. Everything is then as it was, and your server doesn't put the same update on again, only the next one. {/* words: restore, rollback, revert */}

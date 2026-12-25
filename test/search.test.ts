@@ -477,8 +477,9 @@ const among: Record<string, string[]> = {
 	'hytale/settings#changing-settings-on-the-settings-page': ['view distance', 'slots', 'motd', 'maxviewradius'],
 	'hytale/settings#turning-off-the-death-penalty': ['keep inventory', 'keep items on death', 'death penalty', 'i died and lost my items'],
 	'hytale/settings#changing-how-the-world-plays': ['always day'],
-	'hytale/updating': ['update', '0.8.3', 'stop auto update'],
+	'hytale/updating': ['update', '0.8.3'],
 	'hytale/updating#updating-right-away': ['back up and update'],
+	'hytale/updating#staying-on-one-version': ['stop auto update', 'downgrade', 'older version', 'patchline', 'undo update'],
 	'hytale/whitelist': ['whitelist', 'white list'],
 	'hytale/whitelist#keeping-one-player-out': ['ban', 'kick', 'unban', 'keep a player out'],
 	'hytale/worlds': ['import save', 'move my world to the server', 'existing world'],
@@ -519,6 +520,7 @@ const among: Record<string, string[]> = {
 	'valheim/worlds#downloading-your-servers-world': ['download world', 'save location'],
 	'valheim/updating': ['update server'],
 	'valheim/updating#updating-automatically': ['auto update', 'auto restart', 'restart every day'],
+	'valheim/updating#staying-on-one-version': ['stop auto update', 'downgrade', 'older version', 'default_old', 'undo update', 'stay on 1.0.21'],
 };
 
 /** What is typed anywhere else. Where the games' guides have one name, Java Edition's is first, as the site has them. */
