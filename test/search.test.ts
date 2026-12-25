@@ -459,7 +459,7 @@ const among: Record<string, string[]> = {
 	'hytale/inviting#connecting-your-hytale-account': ['log in', 'needs a Hytale login', 'log in with another account', 'hytale account'],
 	'hytale/crashes': ["won't start", 'server not starting', 'crash', 'server keeps crashing', 'which mod crashes the server', 'failed to boot', 'Failed to boot HytaleServer!'],
 	'hytale/crashes#when-its-a-mod': ['duplicate plugin', 'Tried to load duplicate plugin: Goose:GeeseMzing', 'failed to setup plugin'],
-	'hytale/crashes#when-it-isnt-a-mod': ['out of memory'],
+	'hytale/crashes#when-it-isnt-a-mod': ['out of memory', 'Failed to load world: default'],
 	'hytale/mods': ['mod', 'plugins'],
 	'hytale/mods#removing-a-mod': ['uninstall mod'],
 	'hytale/new-world': ['new world', 'seed', 'world seed', 'reset world', 'delete world', 'start over'],

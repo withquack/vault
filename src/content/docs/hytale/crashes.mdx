@@ -43,13 +43,14 @@ Find what the console says below, in the lines with `SEVERE` in them. It names a
 </Rows>
 
 ## When it isn't a mod
-A mistake in a settings file, or too little memory, stops a server as well.
+A mistake in a settings file, a world that doesn't load, or too little memory keeps players out as well.
 
 <Rows>
 
 | The console says | |
 | --- | --- |
-| Failed to load from primary file …, trying backup file<br />Failed to read server config!<br />Unexpected character: … | A settings file has a mistake in it, such as a missing comma. It's the one named there, or one of the mod named beside it, in a folder such as `mods/Goose_GeeseMzing`. Correct it, or delete it to have it made again as it first was. {/* words: config error */} |
+| Failed to load from primary file …, trying backup file<br />Failed to read server config!<br />Unexpected character: … | A settings file has a mistake in it, such as a missing comma. It's the one named there, or one of the mod named beside it, in a folder such as `mods/Goose_GeeseMzing`. Correct it, or delete it to have it made again as it first was. But never delete your world's own, in `universe/worlds/default`: new land would no longer fit onto the old. Your server uses its copy from before the mistake. {/* words: config error */} |
+| Failed to load world: default<br />Version … is newer than expected version … | Your server runs, but without its world, so nobody can join. If you've just uploaded the world, it may be from a newer Hytale: [update your server](/hytale/updating/#updating-right-away). If not, restore the newest backup from before, on the **Backups** page. |
 | java.lang.OutOfMemoryError | Your server ran out of memory. [Give it less to do](/hytale/lag/#giving-your-server-less-to-do), and remove mods you can do without. If it still runs out, get more: on QuackPlane's **Settings** page, under **Size**, select **Change size**. {/* words: out of memory, memory leak */} |
 
 </Rows>
